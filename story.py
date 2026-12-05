@@ -87,8 +87,8 @@ Fixed cast (original characters, simple mannequin dummies):
 One set only: a living room with a sofa, a table, stairs, a window, a blue front door, and an old painting of a bearded old man on the back wall that can swing open to reveal a dark stone tunnel.
 Idea for this episode: {topic}.
 Rules:
-- 9 to 13 shots. First shot must hook in under 2 seconds (a question or shocking line). Last shot: a twist or punchline, then the narrator asks viewers to comment what happens next.
-- Every shot has exactly one spoken line in natural spoken Urdu (Urdu script, simple words, max 14 words). speaker is N (narrator), A or B.
+- 8 to 11 shots, total spoken time 40-55 seconds. First shot must hook in under 2 seconds (a question or shocking line). Last shot: a twist or punchline, then the narrator asks viewers to comment what happens next.
+- Every shot has exactly one spoken line in natural spoken Urdu (Urdu script, simple words, max 10 words). speaker is N (narrator), A or B.
 - act must be one of {ACTS}; to (only for walk/run) one of {SPOTS}; cam one of {CAMS}; light one of {LIGHTS}; who is A or B (the one acting).
 - Vary cameras; use close for reactions, wide to set the scene, low/top for suspense.
 Return JSON only:
@@ -103,9 +103,9 @@ shots = ep["shots"]
 print(json.dumps(ep, ensure_ascii=False, indent=1)[:3000])
 
 VOICE = {"N": "Charon", "A": "Puck", "B": "Fenrir"}
-STYLE = {"N": "Say in Urdu, slow, mysterious storyteller voice:",
-         "A": "Say in Urdu, curious young voice:",
-         "B": "Say in Urdu, funny nervous uncle voice:"}
+STYLE = {"N": "Say in Urdu, mysterious storyteller voice, natural brisk pace:",
+         "A": "Say in Urdu, curious excited young voice, quick:",
+         "B": "Say in Urdu, funny nervous uncle voice, quick:"}
 
 
 def tts(text, spk, path):
@@ -143,9 +143,15 @@ for i, s in enumerate(shots):
     if s["act"] in ("walk", "run") and s.get("to") not in SPOTS:
         s["act"] = "look"
     path = f"{OUT}/audio/{i:02d}.wav"
-    d = tts(s["line"], s.get("speaker", "N"), path)
+    tts(s["line"], s.get("speaker", "N"), path + ".raw.wav")
+    # trim silence at both ends and speed up a little (pitch kept)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".raw.wav", "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.12",
+                    "-ac", "1", "-ar", "24000", path], check=True)
+    with wave.open(path) as w:
+        d = w.getnframes() / w.getframerate()
     s["audio"] = path
-    s["dur"] = round(max(d + 0.35, 1.8), 2)
+    s["dur"] = round(max(d + 0.3, 1.6), 2)
     print(i, s["speaker"], round(d, 2), s["line"])
     fixed.append(s)
     time.sleep(1)
