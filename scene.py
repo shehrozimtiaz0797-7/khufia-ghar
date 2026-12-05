@@ -41,11 +41,11 @@ for vt in ("AgX", "Filmic", "Standard"):
         break
     except Exception:
         pass
-scn.view_settings.look = "None"
+
 world = bpy.data.worlds.new("w") ; scn.world = world
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.65, 0.8, 1)
-world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
+world.node_tree.nodes["Background"].inputs[1].default_value = 0.12
 
 
 def mat(name, color, rough=0.6, metal=0.0, emit=None, noise=None):
@@ -126,8 +126,8 @@ def empty(name, loc, parent=None):
 W, D, H = 7.0, 6.0, 3.0      # room: x -3.5..3.5, y -3..3, z 0..3 ; camera side is -y (front wall left open)
 M = {
     "floor": mat("floor", (0.42, 0.22, 0.10), 0.45, noise=(3.0, 0.65, (1, 12, 1))),
-    "wall": mat("wall", (0.86, 0.84, 0.78), 0.9, noise=(8.0, 0.92)),
-    "wall2": mat("wall2", (0.62, 0.72, 0.80), 0.9, noise=(8.0, 0.92)),
+    "wall": mat("wall", (0.72, 0.62, 0.48), 0.9, noise=(8.0, 0.92)),
+    "wall2": mat("wall2", (0.30, 0.45, 0.55), 0.9, noise=(8.0, 0.92)),
     "wood": mat("wood", (0.36, 0.17, 0.07), 0.5, noise=(4.0, 0.6, (1, 10, 1))),
     "trim": mat("trim", (0.93, 0.93, 0.9), 0.4),
     "rug": mat("rug", (0.72, 0.28, 0.18), 0.95, noise=(25, 0.75)),
@@ -188,13 +188,13 @@ lampshade = cyl("lampshade", (3.0, 2.4, 1.65), 0.22, 0.3, mat("shade", (1.0, 0.8
 
 # ---------------------------------------------------------------- lights
 bpy.ops.object.light_add(type="AREA", location=(0, -1.0, H - 0.05))
-ceil_light = bpy.context.object; ceil_light.data.size = 3.0; ceil_light.data.energy = 900; ceil_light.data.color = (1.0, 0.93, 0.82)
+ceil_light = bpy.context.object; ceil_light.data.size = 3.0; ceil_light.data.energy = 380; ceil_light.data.color = (1.0, 0.93, 0.82)
 bpy.ops.object.light_add(type="AREA", location=(-W / 2 + 0.4, 0.8, 1.7), rotation=(0, math.radians(90), 0))
-win_light = bpy.context.object; win_light.data.size = 1.2; win_light.data.energy = 250; win_light.data.color = (0.8, 0.88, 1.0)
+win_light = bpy.context.object; win_light.data.size = 1.2; win_light.data.energy = 160; win_light.data.color = (0.8, 0.88, 1.0)
 bpy.ops.object.light_add(type="POINT", location=(3.0, 2.3, 1.6))
 lamp = bpy.context.object; lamp.data.energy = 120; lamp.data.color = (1.0, 0.7, 0.4); lamp.data.shadow_soft_size = 0.3
 bpy.ops.object.light_add(type="AREA", location=(0, -4.5, 2.2), rotation=(math.radians(70), 0, 0))
-fill = bpy.context.object; fill.data.size = 4; fill.data.energy = 300
+fill = bpy.context.object; fill.data.size = 4; fill.data.energy = 110
 
 # ---------------------------------------------------------------- characters: original "dummy" figures built from shapes
 SKIN = mat("dummy_skin", (0.93, 0.76, 0.52), 0.55)
@@ -284,7 +284,7 @@ def walk(p, f0, f1, target, run=False):
     r = p["root"]
     start = Vector(r.location[:]); end = Vector((target[0], target[1], 0))
     d = end - start
-    ang = math.atan2(-d.x, d.y) if d.length > 0.01 else r.rotation_euler.z
+    ang = math.atan2(d.x, -d.y) if d.length > 0.01 else r.rotation_euler.z
     key(r, "rotation_euler", f0, Euler((0, 0, r.rotation_euler.z)))
     key(r, "rotation_euler", min(f0 + 6, f1), Euler((0, 0, ang)))
     key(r, "location", f0, start)
@@ -356,7 +356,7 @@ def point(p, f0, f1):
 def face(p, f, target):
     r = p["root"]
     d = Vector((target[0], target[1], 0)) - Vector((r.location.x, r.location.y, 0))
-    key(r, "rotation_euler", f, Euler((0, 0, math.atan2(-d.x, d.y))))
+    key(r, "rotation_euler", f, Euler((0, 0, math.atan2(d.x, -d.y))))
 
 
 def open_thing(hinge, f0, f1, deg):
@@ -377,30 +377,36 @@ def aim(loc, target, f, lens=28):
     cam_data.lens = lens; cam_data.keyframe_insert("lens", frame=f)
 
 
-def shot_camera(kind, who_loc, f0, f1):
-    x, y = who_loc
-    head = (x, y, 1.55)
+def shot_camera(kind, who, f0, f1):
+    r = who["root"]
+    x, y = r.location.x, r.location.y
+    z = r.rotation_euler.z
+    fw = Vector((math.sin(z), -math.cos(z), 0))      # where the face looks
+    sd = Vector((math.cos(z), math.sin(z), 0))
+    P = Vector((x, y, 0))
+    def C(v):  # keep the camera inside the room
+        return (max(-3.3, min(3.3, v.x)), max(-5.5, min(2.8, v.y)), v.z)
     if kind == "wide":
         a = (x * 0.3, -5.2, 2.4); b = (x * 0.3 + 0.3, -4.9, 2.3); t = (x * 0.5, y * 0.6 + 0.6, 1.2); lens = 24
     elif kind == "close":
-        a = (x + 0.25, y - 1.0, 1.6); b = (x + 0.18, y - 0.85, 1.58); t = head; lens = 45
+        a = C(P + fw * 1.05 + sd * 0.25 + Vector((0, 0, 1.62))); b = C(P + fw * 0.9 + sd * 0.2 + Vector((0, 0, 1.6))); t = (x, y, 1.55); lens = 40
     elif kind == "low":
-        a = (x + 0.9, y - 1.6, 0.35); b = (x + 0.8, y - 1.5, 0.4); t = (x, y, 1.2); lens = 22
+        a = C(P + fw * 1.7 + sd * 0.8 + Vector((0, 0, 0.35))); b = C(P + fw * 1.6 + sd * 0.7 + Vector((0, 0, 0.4))); t = (x, y, 1.2); lens = 22
     elif kind == "top":
-        a = (x + 0.5, y - 1.5, 2.85); b = (x + 0.45, y - 1.3, 2.8); t = (x, y, 0.8); lens = 22
+        a = C(P + fw * 1.4 + sd * 0.5 + Vector((0, 0, 2.85))); b = C(P + fw * 1.2 + sd * 0.45 + Vector((0, 0, 2.8))); t = (x, y, 0.8); lens = 22
     elif kind == "over":
-        a = (x - 0.5, y - 0.9, 1.75); b = (x - 0.45, y - 0.8, 1.75); t = (x + 0.2, y + 2.0, 1.4); lens = 30
+        a = C(P - fw * 0.9 + sd * 0.45 + Vector((0, 0, 1.8))); b = C(P - fw * 0.8 + sd * 0.4 + Vector((0, 0, 1.78))); t = tuple(P + fw * 2.5 + Vector((0, 0, 1.3))); lens = 28
     else:  # medium
-        a = (x + 0.6, y - 2.2, 1.6); b = (x + 0.45, y - 2.0, 1.6); t = (x, y, 1.25); lens = 32
+        a = C(P + fw * 2.3 + sd * 0.6 + Vector((0, 0, 1.55))); b = C(P + fw * 2.1 + sd * 0.45 + Vector((0, 0, 1.55))); t = (x, y, 1.2); lens = 32
     aim(a, t, f0, lens); aim(b, t, f1, lens)
 
 
 def lights(kind, f0, f1):
     def setk(l, f, e):
         l.data.energy = e; l.data.keyframe_insert("energy", frame=f)
-    base = {"ceil": 900, "win": 250, "lamp": 120, "fill": 300}
+    base = {"ceil": 380, "win": 160, "lamp": 120, "fill": 110}
     if kind == "dark":
-        vals = {"ceil": 40, "win": 40, "lamp": 160, "fill": 60}
+        vals = {"ceil": 15, "win": 25, "lamp": 140, "fill": 30}
     else:
         vals = base
     for f in (f0, f1):
@@ -408,7 +414,7 @@ def lights(kind, f0, f1):
     if kind == "flicker":
         f = f0
         while f < f1:
-            setk(ceil_light, f, random.choice([900, 30, 600, 10])); f += random.randint(2, 6)
+            setk(ceil_light, f, random.choice([380, 10, 250, 5])); f += random.randint(2, 6)
     for o in (ceil_light, win_light, lamp, fill):
         for fc in (o.data.animation_data.action.fcurves if o.data.animation_data else []):
             for k in fc.keyframe_points:
@@ -452,8 +458,8 @@ for s in SHOTS["shots"]:
             open_thing(door_hinge, f0 + n // 3, f1, 85)
     else:
         idle(p, f0, f1)
-    loc = p["root"].location
-    shot_camera(s.get("cam", "medium"), (loc.x, loc.y), f0, f1)
+    scn.frame_set(f1)
+    shot_camera(s.get("cam", "medium"), p, f0, f1)
     lights(s.get("light", "normal"), f0, f1)
     marks.append((f0, f1))
     f = f1 + 1
