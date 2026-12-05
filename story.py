@@ -1,7 +1,7 @@
 """Khufia Ghar: writes one episode with Gemini (Urdu), makes the voice with Gemini TTS,
 and saves work/shots.json + work/audio/*.wav + work/meta.json.
 Env: GEMINI_API_KEY. Optional: TOPIC (idea override), EPISODE (number)."""
-import os, json, base64, wave, time, random, re, urllib.request, urllib.error
+import os, json, base64, wave, time, random, re, subprocess, urllib.request, urllib.error
 
 KEY = os.environ["GEMINI_API_KEY"]
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -114,11 +114,23 @@ def tts(text, spk, path):
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE.get(spk, "Charon")}}}}}
     r = call_any(TTSS, body)
     part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
-    pcm = base64.b64decode(part["data"])
-    rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "rate=24000")).group(1))
+    print("  audio", part.get("mimeType"), len(part["data"]))
+    raw = base64.b64decode(part["data"])
+    mime = part.get("mimeType", "")
+    if raw[:4] == b"RIFF":  # already a WAV file
+        open(path, "wb").write(raw)
+        with wave.open(path) as w:
+            return w.getnframes() / w.getframerate()
+    if raw[:3] == b"ID3" or raw[:2] in (b"\xff\xfb", b"\xff\xf3") or "mp3" in mime or "mpeg" in mime:
+        open(path + ".mp3", "wb").write(raw)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".mp3", "-ac", "1", "-ar", "24000", path], check=True)
+        with wave.open(path) as w:
+            return w.getnframes() / w.getframerate()
+    m = re.search(r"rate=(\d+)", mime)
+    rate = int(m.group(1)) if m else 24000
     with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
-    return len(pcm) / 2 / rate
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(raw)
+    return len(raw) / 2 / rate
 
 
 fixed = []
