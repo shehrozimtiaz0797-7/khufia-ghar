@@ -13,6 +13,9 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SHOTS = json.load(open(argv[0])) if argv and argv[0].endswith(".json") else None
 OUT = argv[1] if len(argv) > 1 else "out"
 PREVIEW = "--preview" in argv
+RANGE = None
+if "--range" in argv:
+    k = argv.index("--range"); RANGE = (int(argv[k + 1]), int(argv[k + 2]))
 os.makedirs(OUT, exist_ok=True)
 random.seed(3)
 
@@ -41,7 +44,12 @@ for vt in ("AgX", "Filmic", "Standard"):
         break
     except Exception:
         pass
-
+for lk in ("AgX - Punchy", "AgX - Medium High Contrast", "Medium High Contrast"):
+    try:
+        scn.view_settings.look = lk
+        break
+    except Exception:
+        pass
 world = bpy.data.worlds.new("w") ; scn.world = world
 world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.65, 0.8, 1)
@@ -140,7 +148,9 @@ M = {
     "stone": mat("stone", (0.32, 0.30, 0.28), 0.95, noise=(12, 0.5)),
 }
 box("floor", (0, 0, -0.05), (W, D, 0.1), M["floor"])
-box("back_wall", (0, D / 2, H / 2), (W, 0.15, H), M["wall"])
+box("back_wall_l", ((-W / 2 - 1.1) / 2, D / 2, H / 2), (W / 2 - 1.1, 0.15, H), M["wall"])
+box("back_wall_r", ((W / 2 - 0.1) / 2, D / 2, H / 2), (W / 2 + 0.1, 0.15, H), M["wall"])
+box("back_wall_top", (-0.6, D / 2, (2.0 + H) / 2), (1.0, 0.15, H - 2.0), M["wall"])
 box("left_wall", (-W / 2, 0, H / 2), (0.15, D, H), M["wall2"])
 box("right_wall_a", (W / 2, 1.5, H / 2), (0.15, 3.0, H), M["wall"])
 box("right_wall_b", (W / 2, -2.2, H / 2), (0.15, 1.6, H), M["wall"])
@@ -165,17 +175,21 @@ for i in range(10):
     box(f"step{i}", (-2.9, 2.4 - i * 0.28 * 0 + 0, 0.1 + i * 0.27), (1.0, 0.34, 0.2), M["wood"]).location.y = 2.6 - i * 0.30
 box("stair_rail", (-2.35, 1.2, 1.9), (0.05, 3.1, 0.05), M["wood"]).rotation_euler.x = math.atan2(2.7, 3.0)
 # hidden passage behind the painting: dark hole in the back wall + a stone tunnel
-box("passage_hole", (-0.6, D / 2 + 0.02, 1.45), (0.95, 0.2, 1.25), M["dark"])
-box("tunnel_floor", (-0.6, D / 2 + 1.2, 0.85), (0.95, 2.2, 0.05), M["stone"])
+box("passage_hole_dark", (-0.6, D / 2 + 3.1, 1.0), (1.2, 0.05, 2.0), M["dark"])
+box("tunnel_floor", (-0.6, D / 2 + 1.6, 0.0), (1.4, 3.2, 0.1), M["stone"])
+for tx in (-1.35, 0.15):
+    box("tunnel_wall", (tx, D / 2 + 1.6, 1.0), (0.12, 3.2, 2.0), M["stone"])
+box("tunnel_roof", (-0.6, D / 2 + 1.6, 2.05), (1.6, 3.2, 0.1), M["stone"])
+box("tunnel_end", (-0.6, D / 2 + 3.2, 1.0), (1.6, 0.1, 2.0), M["stone"])
 # the painting swings open on a hinge at its left edge
-paint_hinge = empty("paint_hinge", (-1.1, D / 2 - 0.12, 1.45))
-box("frame", (0.5, 0, 0), (1.08, 0.06, 1.36), M["gold"], parent=paint_hinge, bevel=0.02)
-pic = box("picture", (0.5, -0.035, 0), (0.92, 0.01, 1.2), M["canvas"], parent=paint_hinge)
+paint_hinge = empty("paint_hinge", (-1.1, D / 2 - 0.12, 1.0))
+box("frame", (0.5, 0, 0), (1.1, 0.06, 2.06), M["gold"], parent=paint_hinge, bevel=0.02)
+pic = box("picture", (0.5, -0.035, 0), (0.94, 0.01, 1.9), M["canvas"], parent=paint_hinge)
 # a simple "old man" portrait on the canvas: head + beard blobs (original, not from any show)
-sphere("portrait_head", (0.5, -0.05, 0.15), 0.2, mat("skin_p", (0.85, 0.68, 0.48), 0.7), parent=paint_hinge, scale=(1, 0.25, 1.15))
-sphere("portrait_beard", (0.5, -0.05, -0.15), 0.22, mat("beard", (0.85, 0.83, 0.78), 0.9), parent=paint_hinge, scale=(1, 0.2, 1.3))
+sphere("portrait_head", (0.5, -0.05, 0.4), 0.22, mat("skin_p", (0.85, 0.68, 0.48), 0.7), parent=paint_hinge, scale=(1, 0.25, 1.15))
+sphere("portrait_beard", (0.5, -0.05, 0.02), 0.24, mat("beard", (0.85, 0.83, 0.78), 0.9), parent=paint_hinge, scale=(1, 0.2, 1.3))
 for ex in (0.43, 0.57):
-    sphere("portrait_eye", (ex, -0.1, 0.2), 0.025, M["dark"], parent=paint_hinge)
+    sphere("portrait_eye", (ex, -0.1, 0.46), 0.028, M["dark"], parent=paint_hinge)
 # furniture
 box("sofa_base", (1.6, -0.6, 0.25), (1.8, 0.8, 0.5), M["sofa"], bevel=0.05)
 box("sofa_back", (1.6, -0.2, 0.65), (1.8, 0.2, 0.8), M["sofa"], bevel=0.05)
@@ -195,6 +209,9 @@ bpy.ops.object.light_add(type="POINT", location=(3.0, 2.3, 1.6))
 lamp = bpy.context.object; lamp.data.energy = 120; lamp.data.color = (1.0, 0.7, 0.4); lamp.data.shadow_soft_size = 0.3
 bpy.ops.object.light_add(type="AREA", location=(0, -4.5, 2.2), rotation=(math.radians(70), 0, 0))
 fill = bpy.context.object; fill.data.size = 4; fill.data.energy = 110
+
+bpy.ops.object.light_add(type="POINT", location=(-0.6, D / 2 + 2.6, 1.7))
+tl = bpy.context.object; tl.data.energy = 40; tl.data.color = (0.5, 1.0, 0.6)
 
 # ---------------------------------------------------------------- characters: original "dummy" figures built from shapes
 SKIN = mat("dummy_skin", (0.93, 0.76, 0.52), 0.55)
@@ -245,7 +262,7 @@ def make_dummy(name, suit, hat=None):
 
 CAST = {"A": make_dummy("A", (0.12, 0.33, 0.78)), "B": make_dummy("B", (0.75, 0.2, 0.16), hat=(0.1, 0.1, 0.12))}
 SPOTS = {"center": (0.2, -0.6), "door": (2.45, 2.2), "painting": (-0.6, 2.35), "stairs": (-2.3, 1.6),
-         "window": (-2.7, 0.8), "sofa": (1.6, -1.1), "table": (0.2, -0.4), "tunnel": (-0.6, 4.0)}
+         "window": (-2.7, 0.8), "sofa": (1.6, -1.1), "table": (0.2, -0.4), "tunnel": (-0.6, 4.6)}
 CAST["A"]["root"].location = (0.2, -0.8, 0)
 CAST["B"]["root"].location = (1.9, -1.4, 0)
 CAST["B"]["root"].rotation_euler.z = math.radians(30)
@@ -430,6 +447,7 @@ if not SHOTS:
 FPS = SHOTS.get("fps", FPS); scn.render.fps = FPS
 f = 1
 marks = []
+STATE = {"open": False}
 for s in SHOTS["shots"]:
     p = CAST.get(s.get("who", "A"), CAST["A"])
     n = max(int(s.get("dur", 3) * FPS), FPS)
@@ -438,7 +456,20 @@ for s in SHOTS["shots"]:
     other = CAST["B" if p is CAST["A"] else "A"]
     idle(other, f0, f1)
     if act in ("walk", "run") and to:
-        walk(p, f0, f1 - 2, (to[0], to[1] - 0.55), run=act == "run")
+        if s.get("to") == "tunnel":
+            if not STATE["open"]:
+                open_thing(paint_hinge, f0, f0 + 10, -80); STATE["open"] = True
+            mid = f0 + (f1 - f0) // 2
+            walk(p, f0, mid, (-0.6, 2.2), run=act == "run")
+            walk(p, mid, f1 - 2, (-0.6, 4.3), run=act == "run")
+        else:
+            tgt = (to[0], to[1] - 0.55)
+            if p["root"].location.y > 3.0:  # come back out of the tunnel first
+                mid = f0 + (f1 - f0) // 2
+                walk(p, f0, mid, (-0.6, 2.2), run=act == "run")
+                walk(p, mid, f1 - 2, tgt, run=act == "run")
+            else:
+                walk(p, f0, f1 - 2, tgt, run=act == "run")
     elif act == "look":
         look_around(p, f0, f1)
     elif act == "scared":
@@ -452,8 +483,8 @@ for s in SHOTS["shots"]:
     elif act in ("push_painting", "open_door", "search_wall"):
         tgt = {"push_painting": "painting", "open_door": "door", "search_wall": "painting"}[act]
         face(p, f0, SPOTS[tgt]); reach(p, f0, f1)
-        if act == "push_painting":
-            open_thing(paint_hinge, f0 + n // 3, f1, -80)
+        if act == "push_painting" and not STATE["open"]:
+            open_thing(paint_hinge, f0 + n // 3, f1, -80); STATE["open"] = True
         elif act == "open_door":
             open_thing(door_hinge, f0 + n // 3, f1, 85)
     else:
@@ -474,7 +505,13 @@ if PREVIEW:  # one still from the middle of every shot
         scn.frame_set((a + b) // 2)
         scn.render.filepath = os.path.join(OUT, f"shot_{i:02d}.png")
         bpy.ops.render.render(write_still=True)
+elif "--info" in argv:
+    pass
 else:
-    scn.render.filepath = os.path.join(OUT, "f_")
+    if RANGE:
+        scn.frame_start, scn.frame_end = max(RANGE[0], 1), min(RANGE[1], f - 1)
+    scn.render.image_settings.file_format = "JPEG"
+    scn.render.image_settings.quality = 94
+    scn.render.filepath = os.path.join(OUT, "f_####")
     bpy.ops.render.render(animation=True)
 print("DONE frames", scn.frame_start, scn.frame_end)
