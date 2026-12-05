@@ -7,7 +7,7 @@ on:
         default: ""
       samples:
         description: "cycles samples"
-        default: "16"
+        default: "10"
 permissions:
   contents: write
 concurrency: episode
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
-      matrix: { shard: [0, 1, 2, 3, 4, 5] }
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -51,10 +51,10 @@ jobs:
         run: |
           R=$(python3 -c "
           import json; d=json.load(open('work/shots.json')); fps=d.get('fps',24)
-          t=sum(max(int(s['dur']*fps),fps) for s in d['shots']); n=6; k=${{ matrix.shard }}
+          t=sum(max(int(s['dur']*fps),fps) for s in d['shots']); n=12; k=${{ matrix.shard }}
           a=1+t*k//n; b=t*(k+1)//n; print(a,b)")
           echo "range $R"
-          sed -i "s/scn.cycles.samples = 8 if PREVIEW else 20/scn.cycles.samples = 8 if PREVIEW else ${{ inputs.samples || 16 }}/" scene.py
+          sed -i "s/scn.cycles.samples = 8 if PREVIEW else 20/scn.cycles.samples = 8 if PREVIEW else ${{ inputs.samples || 10 }}/" scene.py
           time blender -b -P scene.py -- work/shots.json frames --range $R 2>&1 | grep -E "Error|Traceback|DONE|Saved: .*0(0|5)0\." | tail -40
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
