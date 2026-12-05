@@ -13,10 +13,21 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: bl
+        with:
+          path: blender-4.2.3-linux-x64
+          key: blender-4.2.3
       - name: Blender 4.2 LTS
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null
-          curl -sSL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ
+          if [ ! -x blender-4.2.3-linux-x64/blender ]; then
+            F=blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/$F https://mirror.clarkson.edu/blender/release/Blender4.2/$F; do
+              for t in 1 2; do curl -fsSL --retry 3 -o $F "$u" && xz -t $F && break 2; sleep 5; done
+            done
+            tar -xJf $F && rm $F
+          fi
           echo "$PWD/blender-4.2.3-linux-x64" >> $GITHUB_PATH
       - name: Render one still per shot
         run: |
