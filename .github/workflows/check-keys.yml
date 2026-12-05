@@ -1,0 +1,26 @@
+name: Check keys
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: YouTube token -> which channel (no secrets printed)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node -e '
+          (async () => {
+            const t = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams({ client_id: process.env.YT_CLIENT_ID, client_secret: process.env.YT_CLIENT_SECRET, refresh_token: process.env.YT_REFRESH_TOKEN, grant_type: "refresh_token" }) }).then(r => r.json());
+            if (!t.access_token) { console.log("YouTube token FAILED:", t.error, t.error_description); process.exitCode = 1; }
+            else {
+              console.log("Token scopes:", t.scope);
+              const c = await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: "Bearer " + t.access_token } }).then(r => r.json());
+              console.log("Channel:", (c.items || []).map(i => i.snippet.title + " " + (i.snippet.customUrl || "")).join(", ") || JSON.stringify(c).slice(0, 300));
+            }
+            const g = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + process.env.GEMINI_API_KEY);
+            console.log("Gemini key:", g.ok ? "OK" : "FAILED " + g.status);
+          })();'
