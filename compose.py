@@ -25,6 +25,11 @@ NAMES = {"A": "گڈو", "B": "چاچا بھولا", "N": ""}
 COL = {"A": (120, 190, 255), "B": (255, 120, 110), "N": (255, 225, 90)}
 
 
+def load(path):
+    im = Image.open(path).convert("RGBA")
+    return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
+
+
 def ur(t):
     return get_display(arabic_reshaper.reshape(t))
 
@@ -108,13 +113,13 @@ k = 0
 last = None
 for i, (a, b) in enumerate(starts):
     for fr in range(a, b + 1):
-        im = Image.open(f"{fdir}/f_{fr:04d}.{EXT}").convert("RGBA")
+        im = load(f"{fdir}/f_{fr:04d}.{EXT}")
         if fr <= int(2.6 * FPS):
             im.alpha_composite(tcard)
         im.alpha_composite(caps[i])
         k += 1
         im.convert("RGB").save(f"{work}/out/{k:05d}.jpg", quality=92)
-        last = Image.open(f"{fdir}/f_{fr:04d}.{EXT}").convert("RGBA")
+        last = load(f"{fdir}/f_{fr:04d}.{EXT}")
 dark = Image.new("RGBA", (W, H), (0, 0, 0, 140))
 for j in range(END):
     im = last.copy(); im.alpha_composite(dark); im.alpha_composite(ecard)
