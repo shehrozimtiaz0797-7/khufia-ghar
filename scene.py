@@ -510,6 +510,10 @@ elif "--info" in argv:
 else:
     if RANGE:
         scn.frame_start, scn.frame_end = max(RANGE[0], 1), min(RANGE[1], f - 1)
+    scn.render.resolution_percentage = 75  # 540x960, upscaled in compose
+    scn.render.use_persistent_data = True
+    scn.cycles.use_adaptive_sampling = True
+    scn.cycles.max_bounces = 3
     scn.render.image_settings.file_format = "JPEG"
     scn.render.image_settings.quality = 94
     scn.render.filepath = os.path.join(OUT, "f_####")
