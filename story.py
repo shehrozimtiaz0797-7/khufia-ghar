@@ -34,16 +34,38 @@ def models():
 
 
 ALL = models()
-def pick(prefs, need):
-    for p in prefs:
-        if p in ALL:
-            return p
-    c = [m for m in ALL if need(m)]
-    return sorted(c)[-1] if c else prefs[0]
+print("available:", ALL)
 
-TEXT = pick(["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"], lambda m: "flash" in m and "tts" not in m and "image" not in m and "live" not in m)
-TTS = pick(["gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts"], lambda m: "tts" in m)
-print("models:", TEXT, TTS)
+
+def ver(m):
+    v = re.findall(r"(\d+(?:\.\d+)?)", m)
+    return float(v[0]) if v else 0.0
+
+
+def ranked(prefs, need):
+    c = sorted([m for m in ALL if need(m)], key=lambda m: (-ver(m), "lite" in m, "preview" in m, m))
+    return [p for p in prefs if p in ALL] + [m for m in c if m not in prefs]
+
+
+TEXTS = ranked(["gemini-flash-latest"], lambda m: "flash" in m and not any(x in m for x in ("tts", "image", "live", "audio", "embed", "thinking")))
+TTSS = ranked([], lambda m: "tts" in m)
+print("text models:", TEXTS[:5], "tts models:", TTSS[:5])
+
+
+def call_any(names, body):
+    last = None
+    for m in names:
+        try:
+            r = call(m, body)
+            if names[0] != m:
+                names.remove(m); names.insert(0, m)
+            return r
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (400, 403, 404):
+                continue
+            raise
+    raise last
 
 ACTS = ["walk", "run", "look", "scared", "laugh", "fall", "point", "push_painting", "open_door", "search_wall", "idle"]
 SPOTS = ["center", "door", "painting", "stairs", "window", "sofa", "table", "tunnel"]
@@ -73,7 +95,7 @@ Return JSON only:
 {{"title_ur": "...", "title_en": "short English hook title under 60 chars", "description_ur": "2 lines", "tags": ["..."],
  "shots": [{{"speaker": "N", "line": "...", "who": "A", "act": "walk", "to": "painting", "cam": "wide", "light": "normal"}}]}}"""
 
-r = call(TEXT, {"contents": [{"parts": [{"text": PROMPT}]}],
+r = call_any(TEXTS, {"contents": [{"parts": [{"text": PROMPT}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}})
 txt = r["candidates"][0]["content"]["parts"][0]["text"]
 ep = json.loads(txt)
@@ -90,7 +112,7 @@ def tts(text, spk, path):
     body = {"contents": [{"parts": [{"text": f"{STYLE.get(spk, STYLE['N'])} {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE.get(spk, "Charon")}}}}}
-    r = call(TTS, body)
+    r = call_any(TTSS, body)
     part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
     pcm = base64.b64decode(part["data"])
     rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "rate=24000")).group(1))
