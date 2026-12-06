@@ -1,0 +1,38 @@
+name: Sim story test (English 2D)
+on:
+  workflow_dispatch:
+    inputs:
+      story: { default: "sim/story.json" }
+      voice: { default: "en-US-AndrewNeural" }
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools + font (Poppins, OFL)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install -q --break-system-packages edge-tts numpy pillow
+          mkdir -p sim/fonts
+          for f in Poppins-ExtraBold Poppins-Bold; do curl -fsSL -o sim/fonts/$f.ttf "https://github.com/google/fonts/raw/main/ofl/poppins/$f.ttf" || true; done
+          ls -la sim/fonts
+      - name: Voice with word timings
+        working-directory: sim
+        run: python3 voice.py ../${{ inputs.story }} timing.json ${{ inputs.voice }}
+      - name: Render video
+        working-directory: sim
+        run: time python3 sim.py ../${{ inputs.story }} timing.json video.mp4
+      - name: Mix audio
+        working-directory: sim
+        run: python3 mix.py ../${{ inputs.story }} timing.json video.mp4 final.mp4
+      - name: Save to the episodes branch (review only)
+        run: |
+          D=sim-$(date -u +%Y%m%d-%H%M)
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && git clone -q --depth 1 -b episodes "$U" wt
+          mkdir -p /tmp/wt/$D && cp $GITHUB_WORKSPACE/sim/final.mp4 $GITHUB_WORKSPACE/sim/timing.json /tmp/wt/$D/
+          cd /tmp/wt && git add $D && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$D" && git push -q origin HEAD:episodes
+          echo "saved $D"
