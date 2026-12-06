@@ -1,0 +1,115 @@
+{
+ "fps": 24,
+ "shots": [
+  {
+   "speaker": "N",
+   "line": "کیا اس پرانی تصویر میں کوئی چھپا ہے؟",
+   "who": "A",
+   "act": "point",
+   "to": null,
+   "cam": "close",
+   "light": "flicker",
+   "audio": "work/audio/00.wav",
+   "dur": 6.97
+  },
+  {
+   "speaker": "B",
+   "line": "گڈو، مجھے اس بابا جی سے ڈر لگتا ہے!",
+   "who": "B",
+   "act": "scared",
+   "to": null,
+   "cam": "medium",
+   "light": "normal",
+   "audio": "work/audio/01.wav",
+   "dur": 5.96
+  },
+  {
+   "speaker": "A",
+   "line": "چاچا ٹھہرو، یہ تصویر تو خود ہل رہی ہے!",
+   "who": "A",
+   "act": "walk",
+   "to": "painting",
+   "cam": "low",
+   "light": "normal",
+   "audio": "work/audio/02.wav",
+   "dur": 5.66
+  },
+  {
+   "speaker": "N",
+   "line": "تصویر ہٹتے ہی ایک تاریک سرنگ کھل گئی!",
+   "who": "A",
+   "act": "push_painting",
+   "to": null,
+   "cam": "wide",
+   "light": "dark",
+   "audio": "work/audio/03.wav",
+   "dur": 9.06
+  },
+  {
+   "speaker": "B",
+   "line": "ارے باپ رے، اندر سے تیز ہوائیں آئیں!",
+   "who": "B",
+   "act": "scared",
+   "to": null,
+   "cam": "close",
+   "light": "dark",
+   "audio": "work/audio/04.wav",
+   "dur": 4.86
+  },
+  {
+   "speaker": "A",
+   "line": "چلو چاچا، اندر شاید کوئی بڑا خزانہ ہو!",
+   "who": "A",
+   "act": "look",
+   "to": null,
+   "cam": "over",
+   "light": "flicker",
+   "audio": "work/audio/05.wav",
+   "dur": 2.38
+  },
+  {
+   "speaker": "B",
+   "line": "خزانہ نہیں، وہاں بھوت کا ناشتہ بنیں گے!",
+   "who": "B",
+   "act": "run",
+   "to": "sofa",
+   "cam": "medium",
+   "light": "dark",
+   "audio": "work/audio/06.wav",
+   "dur": 2.88
+  },
+  {
+   "speaker": "A",
+   "line": "چاچا بھولا تو ڈر کے مارے گر پڑے!",
+   "who": "B",
+   "act": "fall",
+   "to": null,
+   "cam": "low",
+   "light": "normal",
+   "audio": "work/audio/07.wav",
+   "dur": 1.92
+  },
+  {
+   "speaker": "N",
+   "line": "اچانک سرنگ سے عجیب پراسرار آوازیں آنے لگیں!",
+   "who": "A",
+   "act": "scared",
+   "to": null,
+   "cam": "close",
+   "light": "flicker",
+   "audio": "work/audio/08.wav",
+   "dur": 3.65
+  },
+  {
+   "speaker": "N",
+   "line": "کیا گڈو اندر جائے گا؟ کمنٹس میں بتائیں!",
+   "who": "B",
+   "act": "idle",
+   "to": null,
+   "cam": "wide",
+   "light": "normal",
+   "audio": "work/audio/09.wav",
+   "dur": 3.02
+  }
+ ]
+}
