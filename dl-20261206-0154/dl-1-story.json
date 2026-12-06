@@ -1,0 +1,350 @@
+{
+ "title": "What If The Ocean Rises 30 Metres?",
+ "description": "A catastrophic 30-metre sea level rise is coming in 35 days.\nCan your family turn your house into a submarine bunker?",
+ "tags": [
+  "survival",
+  "days left",
+  "what if",
+  "ocean rise",
+  "flood survival",
+  "sea level rise",
+  "animation",
+  "apocalypse",
+  "tsunami",
+  "underwater base",
+  "bunker build",
+  "shorts"
+ ],
+ "days": 35,
+ "budget": 85000,
+ "days_label": "UNTIL FLOOD",
+ "steps": [
+  "BARRIER",
+  "SEAL",
+  "POWER",
+  "RATIONS",
+  "SIGNAL"
+ ],
+ "keywords": {
+  "ocean": [
+   110,
+   180,
+   255
+  ],
+  "rising": [
+   120,
+   220,
+   240
+  ],
+  "submerged": [
+   110,
+   180,
+   255
+  ],
+  "sandbags": [
+   245,
+   196,
+   40
+  ],
+  "airtight": [
+   200,
+   140,
+   255
+  ],
+  "solar": [
+   245,
+   196,
+   40
+  ],
+  "water": [
+   110,
+   180,
+   255
+  ],
+  "sonar": [
+   120,
+   220,
+   240
+  ],
+  "knocking": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "The ocean is rising 30 metres in 35 days, and your coastal town will be completely submerged.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 0.15,
+      "rain": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $85,000 and a family of 4 to prepare before the deep water swallows everything.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: BARRIER. Massive tidal surges will smash against the lower floor first.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Stack industrial sandbags around your perimeter for $6,000 to deflect the initial wave crests.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "sandbags": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 6000
+    },
+    {
+     "type": "days",
+     "value": 29
+    }
+   ]
+  },
+  {
+   "text": "Step two: SEAL. Once the water passes the roofline, any opening will drown you instantly.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Reinforce all windows with heavy wooden boards for $4,000.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 4000
+    },
+    {
+     "type": "days",
+     "value": 23
+    }
+   ]
+  },
+  {
+   "text": "Install an airtight steel safe door to seal the reinforced basement shelter for $18,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 18
+    }
+   ]
+  },
+  {
+   "text": "Step three: POWER. The electric grid will short out underwater on day 1.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Mount waterproof solar panels on the chimney for $15,000 and hook up basement battery banks for $12,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 27000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step four: RATIONS. The ocean turns tap water toxic and destroys all grocery stores.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Store 5,000 litres of clean water in basement tanks for $8,000, and stock canned food for $9,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true,
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 17000
+    },
+    {
+     "type": "days",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "text": "Step five: SIGNAL. You will be living 10 metres below surface level when it ends.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "text": "Mount a tall radio antenna and exterior cameras for $10,000 to detect naval rescue teams.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "antenna": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 10000
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A colossal wall of dark ocean slams over your house, burying it under 30 metres of water.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 1.0,
+      "lightning": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "At 2:00 AM, heavy metallic knocking reverberates against the steel door. Something outside is turning the latch.",
+   "cam": "basement",
+   "overlay": {
+    "type": "clock",
+    "text": "2:00",
+    "sub": "DAY 36"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you open it?",
+   "cam": "door",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN IT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "KEEP SEALE",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHAT LURKS IN THE DEEP?"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "the ocean rising 30 metres",
+ "model": "gemini-flash-latest"
+}

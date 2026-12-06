@@ -1,0 +1,309 @@
+{
+ "title": "What If The Ocean Rises 30 Metres In 30 Days?",
+ "description": "A 30-metre sea rise will swallow the entire coast in 30 days.\nCan your family bunker down before the waves hit?",
+ "tags": [
+  "survival",
+  "days left",
+  "ocean rise",
+  "flood survival",
+  "animation",
+  "apocalypse",
+  "underwater house",
+  "survival shelter",
+  "what if",
+  "sea level rise",
+  "bunker build"
+ ],
+ "days": 30,
+ "budget": 130000,
+ "days_label": "UNTIL FLOOD",
+ "steps": [
+  "BARRIER",
+  "POWER",
+  "RATIONS",
+  "COMMS"
+ ],
+ "keywords": {
+  "ocean": [
+   110,
+   180,
+   255
+  ],
+  "flood": [
+   120,
+   220,
+   240
+  ],
+  "barrier": [
+   240,
+   140,
+   40
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "rations": [
+   120,
+   220,
+   120
+  ],
+  "comms": [
+   200,
+   140,
+   255
+  ],
+  "bunker": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "The ocean is rising 30 metres, and your coastal town will be completely submerged in 30 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 0.15,
+      "rain": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have 4 family members to protect and a budget of $130,000 to save your home.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: BARRIER. Surging sea water will smash through ground-level doors and windows first.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You reinforce all lower windows with heavy wooden boards and stack dense sandbag walls outside.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true,
+      "sandbags": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "To guarantee a watertight bunker, install a reinforced steel safe door to seal the basement.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 24000
+    },
+    {
+     "type": "days",
+     "value": 19
+    }
+   ]
+  },
+  {
+   "text": "Step two: POWER. The electrical grid will drown instantly once tidal waters reach the power substation.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Mount high-efficiency solar panels on the roof and hook them up to a massive battery bank downstairs.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 38000
+    },
+    {
+     "type": "days",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "text": "Step three: RATIONS. Saltwater will poison city pipes, leaving you stranded with zero clean drinking water.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Fill massive water storage tanks and pack the basement shelves with a year's supply of canned food.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true,
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 26000
+    },
+    {
+     "type": "days",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "text": "Step four: COMMS. You will be cut off from civilization unless you can monitor the surface and transmit.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Set up waterproof exterior cameras and a long-range roof antenna to track naval rescue boats.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "cameras": true,
+      "antenna": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 20000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A colossal wall of dark water engulfs the neighborhood, turning your house into an underwater fortress.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 1.0,
+      "lightning": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "Through the murky camera feed, something massive with glowing yellow eyes circles your living room window.",
+   "cam": "living",
+   "overlay": {
+    "type": "clock",
+    "text": "02:14",
+    "sub": "DAY 35"
+   },
+   "events": []
+  },
+  {
+   "text": "Then, a heavy metallic knock echoes against the basement safe door. Do you open it?",
+   "cam": "basement",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN IT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY INSID",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHAT WAS KNOCKING UNDERWATER"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "the ocean rising 30 metres",
+ "model": "gemini-flash-latest"
+}

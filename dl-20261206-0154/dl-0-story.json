@@ -1,0 +1,356 @@
+{
+ "title": "What If the Ocean Rose 30 Metres?",
+ "description": "The ocean rises 30 metres in 30 days.\nCan your suburban house survive the ultimate flood?",
+ "tags": [
+  "survival",
+  "flood",
+  "ocean rising",
+  "sea level rise",
+  "days left",
+  "animation",
+  "what if",
+  "apocalypse",
+  "prepper",
+  "bunker",
+  "tsunami",
+  "science fiction"
+ ],
+ "days": 30,
+ "budget": 100000,
+ "days_label": "UNTIL FLOOD",
+ "steps": [
+  "SEAL",
+  "POWER",
+  "DRINK",
+  "SURVIVE"
+ ],
+ "keywords": {
+  "seal": [
+   110,
+   180,
+   255
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "drink": [
+   120,
+   220,
+   240
+  ],
+  "survive": [
+   120,
+   220,
+   120
+  ],
+  "flood": [
+   110,
+   180,
+   255
+  ],
+  "ocean": [
+   120,
+   220,
+   240
+  ],
+  "danger": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "In 30 days, the ocean will rise 30 metres and drown your entire town.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 0.15,
+      "rain": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $100,000 to protect your family of 4 before the waters hit.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: SEAL. The lower floors must resist thousands of tons of sea pressure.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Fortify your exterior walls with heavy-duty sandbags for $12,000.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 12000
+    },
+    {
+     "type": "set",
+     "values": {
+      "sandbags": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "Weld a watertight steel vault door to seal the basement for $18,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 19
+    }
+   ]
+  },
+  {
+   "text": "Step two: POWER. When the grid drowns, you will freeze in complete darkness.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Bolt marine-grade solar panels onto the roof for $15,000.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 14
+    }
+   ]
+  },
+  {
+   "text": "Wire a high-capacity battery bank in the basement for $14,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "text": "Step three: DRINK. Saltwater will instantly burst and contaminate city pipes.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Drill a sealed water well deep beneath the basement floor for $16,000.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 16000
+    },
+    {
+     "type": "set",
+     "values": {
+      "well": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "text": "Fill heavy-duty freshwater storage tanks for $8,000.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 8000
+    },
+    {
+     "type": "set",
+     "values": {
+      "tanks": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Step four: SURVIVE. You might be trapped above the surface for months.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Stock a year of canned food and mount a radio antenna for $14,000.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "antenna": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A 30 metre ocean tide slams across the land, submerging everything.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 1.0,
+      "rain": 1.0,
+      "lightning": true
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "At 3:00 AM, something massive scrapes against your upstairs bedroom window.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "3:00",
+    "sub": "DAY 1 FLOOD"
+   },
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "text": "A diver's helmet taps the glass from the pitch-black water. Do you let them in?",
+   "cam": "wide",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN WINDO",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "KEEP CLOSE",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: DEEP OCEAN CREATURES"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "the ocean rising 30 metres",
+ "model": "gemini-flash-latest"
+}
