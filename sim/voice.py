@@ -12,9 +12,9 @@ os.makedirs("audio", exist_ok=True)
 
 async def speak(text, path):
     try:
-        com = edge_tts.Communicate(text, VOICE, rate="+8%", boundary="WordBoundary")
+        com = edge_tts.Communicate(text, VOICE, rate="+12%", boundary="WordBoundary")
     except TypeError:  # older edge-tts: word boundaries are the default
-        com = edge_tts.Communicate(text, VOICE, rate="+8%")
+        com = edge_tts.Communicate(text, VOICE, rate="+12%")
     audio, words = bytearray(), []
     async for ch in com.stream():
         if ch["type"] == "audio":
