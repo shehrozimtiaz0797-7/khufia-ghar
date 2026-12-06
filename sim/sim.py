@@ -59,9 +59,12 @@ class World:
         night = st.get("night", 0.0)
         # sky gradient
         top = lerpc(C["sky_top"], C["night_top"], night); bot = lerpc(C["sky_bot"], C["night_bot"], night)
-        heat = st.get("heat", 0.0)
+        heat = max(st.get("heat", 0.0), st.get("fire", 0.0) * 0.8)
         if heat:
             top = lerpc(top, (200, 90, 40), heat); bot = lerpc(bot, (250, 170, 70), heat)
+        ash = st.get("ash", 0.0)
+        if ash:
+            top = lerpc(top, (90, 88, 86), ash); bot = lerpc(bot, (140, 136, 130), ash)
         for i in range(0, 1100, 10):
             d.rectangle(self.R(0, i, WW, i + 10), fill=lerpc(top, bot, i / 1100))
         # city skyline far away
@@ -270,8 +273,8 @@ class World:
 
 PROPS = ["insulation", "stove", "wood", "pipe_broken", "well", "food", "garden", "battery", "turbine_pole", "fun", "boards", "sandbags",
          "fence", "tanks", "generator", "solar", "antenna", "cameras", "first_aid", "safe_door", "ac"]
-MODS = ["snow", "night", "heat", "flood"]          # 0..1, drawn into the world
-DYN = ["rain", "zombies", "ufo", "lightning"]     # drawn per frame
+MODS = ["snow", "night", "heat", "flood", "ash", "fire"]  # 0..1, drawn into the world
+DYN = ["rain", "zombies", "ufo", "lightning", "swarm"]  # drawn per frame
 WORLD_KEYS = PROPS + MODS
 
 
@@ -449,6 +452,9 @@ def render(story_path, timing_path, out, preview=None):
         sc = OW / cw
         def W2S(wx, wy):
             return ((wx - x0) * sc, (wy - y0) * sc)
+
+        def indoors(wx, wy):  # keep weather out of the cut-away house
+            return 400 < wx < 1200 and wy > 400 + abs(wx - 800) * 0.64 - 40 and wy < 1110
         d = ImageDraw.Draw(frame)
         # turbine blades (dynamic)
         if s.get("turbine_pole"):
@@ -475,6 +481,8 @@ def render(story_path, timing_path, out, preview=None):
                     break
                 wy = (fy + t * sp_) % 1100
                 wx = (fx + math.sin(t + j) * 20) % WW
+                if indoors(wx, wy):
+                    continue
                 px, py = W2S(wx, wy)
                 if 0 <= px < OW and 0 <= py < OH:
                     rr = r * sc + 1
@@ -483,6 +491,8 @@ def render(story_path, timing_path, out, preview=None):
             rr = random.Random(int(t * 30))
             for j in range(int(140 * min(1, s["rain"]))):
                 wx, wy = rr.random() * WW, rr.random() * 1100
+                if indoors(wx, wy):
+                    continue
                 px, py = W2S(wx, wy)
                 d.line([px, py, px - 6 * sc, py + 40 * sc], fill=(170, 200, 240, 180), width=max(1, int(3 * sc)))
         if s.get("zombies"):
@@ -504,6 +514,37 @@ def render(story_path, timing_path, out, preview=None):
             for j in range(5):
                 lx = ux - 90 * sc + j * 45 * sc
                 d.ellipse([lx - 7 * sc, uy - 4 * sc, lx + 7 * sc, uy + 10 * sc], fill=(255, 220, 80) if (int(t * 6) + j) % 2 else (255, 120, 80))
+        if s.get("fire", 0) > 0.01:
+            fr_ = s["fire"]
+            for side in ((0, 400), (1200, WW)):
+                for j in range(int((side[1] - side[0]) / 36)):
+                    fx = side[0] + j * 36 + 18
+                    hh = (60 + 120 * fr_) * (0.7 + 0.3 * math.sin(t * 9 + j * 1.7))
+                    bx, by = W2S(fx, 1100)
+                    d.polygon([(bx - 22 * sc, by), (bx, by - hh * sc), (bx + 22 * sc, by)], fill=(240, 120, 30))
+                    d.polygon([(bx - 12 * sc, by), (bx, by - hh * 0.6 * sc), (bx + 12 * sc, by)], fill=(255, 210, 60))
+        if s.get("swarm", 0) > 0.01:
+            rr = random.Random(7)
+            for j in range(int(400 * s["swarm"])):
+                bx0, by0 = rr.random() * WW, rr.random() * 900
+                wx = (bx0 + t * (60 + rr.random() * 60)) % WW
+                wy = by0 + math.sin(t * 3 + j) * 25
+                if indoors(wx, wy):
+                    continue
+                px, py = W2S(wx, wy)
+                if 0 <= px < OW and 0 <= py < OH:
+                    q = max(1.5, 4 * sc)
+                    d.ellipse([px - q, py - q * 0.6, px + q, py + q * 0.6], fill=(30, 26, 20))
+        if s.get("ash", 0) > 0.01:
+            for j, (fx, fy, r, sp_) in enumerate(flakes[:int(len(flakes) * s["ash"])]):
+                wy = (fy + t * sp_ * 0.6) % 1100
+                ax_ = (fx + math.sin(t * 0.7 + j) * 30) % WW
+                if indoors(ax_, wy):
+                    continue
+                px, py = W2S(ax_, wy)
+                if 0 <= px < OW and 0 <= py < OH:
+                    rr_ = r * sc + 1
+                    d.ellipse([px - rr_, py - rr_, px + rr_, py + rr_], fill=(120, 116, 112, 200))
         if s.get("lightning") and (int(t * 10) % 37) in (0, 2):
             frame.alpha_composite(Image.new("RGBA", (OW, OH), (255, 255, 255, 120)))
         # vignette-ish bottom shade for captions
