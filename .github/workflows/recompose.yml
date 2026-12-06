@@ -1,0 +1,32 @@
+name: Re-compose an episode (reuse rendered frames)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "episode run id whose frames to reuse", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-freefont-ttf >/dev/null
+          python3 -m pip install -q --break-system-packages arabic-reshaper python-bidi numpy pillow
+      - name: Compose
+        run: python3 compose.py work frames
+      - name: Save to the episodes branch
+        run: |
+          D=ep-$(date -u +%Y%m%d-%H%M)-re
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && git clone -q --depth 1 -b episodes "$U" wt
+          mkdir -p /tmp/wt/$D && cp $GITHUB_WORKSPACE/work/final.mp4 $GITHUB_WORKSPACE/work/meta.json $GITHUB_WORKSPACE/work/shots.json /tmp/wt/$D/
+          cd /tmp/wt && git add $D && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$D" && git push -q origin HEAD:episodes
+          echo "saved $D"
