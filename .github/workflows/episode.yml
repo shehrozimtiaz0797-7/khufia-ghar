@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 -m pip install -q --break-system-packages edge-tts
       - name: Write story + voice (Gemini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -74,7 +74,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-freefont-ttf >/dev/null
-          pip install -q arabic-reshaper python-bidi numpy pillow
+          python3 -m pip install -q --break-system-packages arabic-reshaper python-bidi numpy pillow
       - name: Compose
         run: python3 compose.py work frames
       - name: Save episode to the episodes branch (for review, not uploaded)
