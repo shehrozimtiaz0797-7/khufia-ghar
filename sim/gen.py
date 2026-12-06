@@ -34,7 +34,8 @@ PROPS = {
 }
 SLOTS = [["stove", "first_aid"], ["wood", "tanks", "generator"], ["battery", "safe_door"], ["turbine_pole"], ["garden"], ["fun"]]
 EFFECTS = {"snow": "0..1 snow amount", "night": "0..1 darkness", "heat": "0..1 orange heatwave sky", "flood": "0..1 flood water level outside",
-           "rain": "0 or 1 rain", "lightning": "true/false storm flashes", "zombies": "number 0..8 of zombies in the yard", "ufo": "true/false alien ship above"}
+           "rain": "0 or 1 rain", "lightning": "true/false storm flashes", "zombies": "number 0..8 of zombies in the yard", "ufo": "true/false alien ship above",
+           "fire": "0..1 flames burning in the yard", "swarm": "0..1 cloud of insects/bats/drones in the sky", "ash": "0..1 grey ash/smoke/fog sky with falling ash"}
 CAMS = ["wide", "house", "living", "basement", "roof", "well", "pipe", "garden", "door"]
 COLORS = {"red": [255, 80, 80], "yellow": [245, 196, 40], "blue": [110, 180, 255], "green": [120, 220, 120], "orange": [240, 140, 40],
           "purple": [200, 140, 255], "cyan": [120, 220, 240]}
@@ -72,8 +73,8 @@ Do not reuse these earlier titles or twists: {json.dumps(prev_titles)}
 
 Rules:
 - 15 to 18 segments. Each segment is ONE short spoken sentence or two (max 22 words), simple punchy English, numbers written as digits.
-- Segment 1 is the hook: the disaster + how many days. Segment 2 gives the budget and the family. Segment 3 is exactly "Here's the plan."
-- 4 or 5 steps. Each step starts with a segment "Step one: <label>." that explains the danger, then 1-2 segments of what you buy/build.
+- Segment 1 is the hook: the disaster + how many days. Segment 1 MUST set the effect that shows the danger (a little of it), and the "Day zero" segment sets it to the maximum, so viewers SEE the disaster. Segment 2 gives the budget and the family. Segment 3 is exactly "Here's the plan."
+- 4 or 5 steps, each step label is ONE word of max 9 letters (like HEAT, WATER, SHIELD). Each step starts with a segment "Step one: <label>." that explains the danger, then 1-2 segments of what you buy/build.
 - Near the end: a time-jump segment ("Day zero..."), then a creepy/funny twist segment shown with a clock overlay, then the last segment is a yes/no question.
 - Only use these props (set them true when bought): {json.dumps(PROPS)}
 - Only use these effects: {json.dumps(EFFECTS)}
@@ -133,7 +134,7 @@ def ask(prompt):
 
 def fix(st):
     st["days"] = int(st.get("days") or 30); st["budget"] = int(st.get("budget") or 100000)
-    st["steps"] = [str(x).upper()[:10] for x in st.get("steps", [])][:5] or ["PLAN"]
+    st["steps"] = [str(x).upper().split()[0].strip(",.&:")[:10] if str(x).strip() else "PLAN" for x in st.get("steps", [])][:5] or ["PLAN"]
     st["days_label"] = str(st.get("days_label", "DAYS LEFT")).upper()[:14]
     st["list_title"] = "THE PLAN"
     st["keywords"] = {k.lower(): COLORS.get(str(v).lower(), COLORS["yellow"]) for k, v in (st.get("keywords") or {}).items()}
@@ -157,7 +158,7 @@ def fix(st):
                         if slot is not None:
                             used_slot[slot] = k
                         vals[k] = bool(v)
-                    elif k in ("snow", "night", "heat", "flood", "rain"):
+                    elif k in ("snow", "night", "heat", "flood", "rain", "fire", "swarm", "ash"):
                         vals[k] = max(0.0, min(1.0, float(v)))
                     elif k == "zombies":
                         vals[k] = max(0, min(8, int(v)))
