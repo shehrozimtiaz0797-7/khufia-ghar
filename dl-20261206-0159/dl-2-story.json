@@ -1,0 +1,316 @@
+{
+ "title": "You Have 28 Days to Survive an Earthquake Swarm",
+ "description": "A deadly earthquake swarm is tearing the city apart.\nCan you fortify your home before the Big One strikes?",
+ "tags": [
+  "earthquake swarm",
+  "survival guide",
+  "prepper house",
+  "days left",
+  "animation",
+  "what if",
+  "disaster survival",
+  "bunker build",
+  "earthquake shelter",
+  "survival challenge",
+  "family survival",
+  "apocalypse"
+ ],
+ "days": 28,
+ "budget": 100000,
+ "days_label": "UNTIL BIG ONE",
+ "steps": [
+  "SHIELD",
+  "POWER",
+  "WATER",
+  "SURVIVAL"
+ ],
+ "keywords": {
+  "earthquake": [
+   240,
+   140,
+   40
+  ],
+  "collapse": [
+   255,
+   80,
+   80
+  ],
+  "boards": [
+   245,
+   196,
+   40
+  ],
+  "safe door": [
+   120,
+   220,
+   240
+  ],
+  "solar": [
+   245,
+   196,
+   40
+  ],
+  "battery": [
+   120,
+   220,
+   120
+  ],
+  "pipe": [
+   110,
+   180,
+   255
+  ],
+  "well": [
+   120,
+   220,
+   240
+  ],
+  "tanks": [
+   110,
+   180,
+   255
+  ],
+  "bunker": [
+   200,
+   140,
+   255
+  ]
+ },
+ "segments": [
+  {
+   "text": "An earthquake swarm is shattering your city, and the massive magnitude 9 hits in 28 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have 100000 dollars to protect your family of 4 before everything collapses.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: SHIELD. Tremors will crack walls and shatter windows across town.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You reinforce windows with heavy boards and bolt a reinforced steel safe door downstairs.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true,
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 25000
+    },
+    {
+     "type": "days",
+     "value": 22
+    }
+   ]
+  },
+  {
+   "text": "Step two: POWER. When city grids tear apart, you cannot survive in the dark.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You mount heavy-duty solar panels on the roof connected to a basement battery wall.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 29000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Step three: WATER. Underground seismic shifts will crush municipal pipes instantly.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You drill a private well deep into solid bedrock and install huge storage tanks.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true,
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 21500
+    },
+    {
+     "type": "days",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "text": "Step four: SURVIVAL. Trapped inside during aftershocks, you must stay alive alone.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "You stock years of canned food, a medical cabinet, and a rooftop emergency antenna.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "first_aid": true,
+      "antenna": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 20500
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero... the monster quake strikes, ripping the earth open in roaring chaos!",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 1.0,
+      "fire": 0.8
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "At midnight, your floor rumbles, but the shaking is coming from inside your basement.",
+   "cam": "basement",
+   "overlay": {
+    "type": "clock",
+    "text": "00:00",
+    "sub": "DAY 0"
+   },
+   "events": []
+  },
+  {
+   "text": "Something buried beneath the house was woken up by the quakes.",
+   "cam": "door",
+   "events": []
+  },
+  {
+   "text": "Do you open the bunker door to investigate?",
+   "cam": "wide",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "INVESTIGAT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY PUT",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: SURVIVING WHAT WOKE UP"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "an earthquake swarm under your city",
+ "model": "gemini-flash-latest"
+}

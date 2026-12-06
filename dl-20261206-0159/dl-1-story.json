@@ -1,0 +1,291 @@
+{
+ "title": "What If a Vanishing Fog Swallows Your Town?",
+ "description": "A mysterious fog makes anyone who touches it disappear.\nCan you seal your home and survive before day zero?",
+ "tags": [
+  "survival",
+  "days left",
+  "mysterious fog",
+  "animation",
+  "story",
+  "what if",
+  "apocalypse",
+  "survival shelter",
+  "bunker",
+  "horror story"
+ ],
+ "days": 30,
+ "budget": 80000,
+ "days_label": "UNTIL THE FOG",
+ "steps": [
+  "SEAL",
+  "POWER",
+  "WATER",
+  "BUNKER"
+ ],
+ "keywords": {
+  "fog": [
+   120,
+   220,
+   240
+  ],
+  "disappear": [
+   200,
+   140,
+   255
+  ],
+  "seal": [
+   245,
+   196,
+   40
+  ],
+  "power": [
+   240,
+   140,
+   40
+  ],
+  "water": [
+   110,
+   180,
+   255
+  ],
+  "bunker": [
+   120,
+   220,
+   120
+  ],
+  "knocks": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "A creeping fog is swallowing entire towns, and it hits your house in 30 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have a tight budget to keep your family of 4 from vanishing forever.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: SEAL. Breathing this mist makes people vanish into thin air.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You board up every window and pack airtight insulation into every wall crack.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true,
+      "insulation": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "Step two: POWER. The fog is so thick it completely blocks out all sunlight.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You install a heavy generator and a battery bank down in the basement.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "generator": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 22000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Step three: WATER. Nobody can step outside to fix broken city water pipes.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "You drill a deep underground well and connect huge indoor storage tanks.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 21000
+    },
+    {
+     "type": "days",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "text": "Step four: BUNKER. You must hide underground where the fog can never reach.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "You bolt on an airtight steel vault door and stack shelves of food.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 20000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero, the glowing silver fog rolls in and buries the entire neighbourhood.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 1.0,
+      "night": 0.4
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "Down in the dark basement, your family is safe and breathing clean air.",
+   "cam": "basement",
+   "events": []
+  },
+  {
+   "text": "At midnight, someone knocks violently on your front door, begging in your voice.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "0:00",
+    "sub": "DAY 31"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you open the door to look?",
+   "cam": "door",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN DOOR",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY INSID",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: THE ACID SKY"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "a mysterious fog that makes people disappear",
+ "model": "gemini-flash-latest"
+}

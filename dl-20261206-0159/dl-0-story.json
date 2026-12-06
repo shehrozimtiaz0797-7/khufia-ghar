@@ -1,0 +1,277 @@
+{
+ "title": "What If Gravity Got 10% Weaker Every Day?",
+ "description": "Gravity is vanishing across the globe. Can you anchor your family before Earth floats away?",
+ "tags": [
+  "survival",
+  "days left",
+  "what if",
+  "gravity",
+  "zero gravity",
+  "apocalypse",
+  "bunker",
+  "space disaster",
+  "animation",
+  "survival challenge",
+  "science fiction"
+ ],
+ "days": 30,
+ "budget": 120000,
+ "days_label": "UNTIL ZERO G",
+ "steps": [
+  "ANCHOR",
+  "POWER",
+  "WATER",
+  "BUNKER"
+ ],
+ "keywords": {
+  "gravity": [
+   120,
+   220,
+   240
+  ],
+  "anchor": [
+   240,
+   140,
+   40
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "water": [
+   110,
+   180,
+   255
+  ],
+  "bunker": [
+   200,
+   140,
+   255
+  ]
+ },
+ "segments": [
+  {
+   "text": "Earth's gravity is fading, and in 30 days, everything will float into the void.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have 120,000 dollars to anchor your family of 4 to the ground.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: ANCHOR. Falling upward will tear your house apart as weight vanishes.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Board up the exterior and seal every seam with reinforced heavy insulation.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true,
+      "insulation": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 33000
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "Step two: POWER. Drifting power lines and failing satellites will kill the city grid.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Bolt high-grade solar panels to the roof and wire a heavy basement battery bank.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 47000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Step three: WATER. Surface water will bubble upward and escape into the thinning sky.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Drill a deep sealed well underground and fill massive pressurized basement storage tanks.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true,
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 26000
+    },
+    {
+     "type": "days",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "text": "Step four: BUNKER. The upper floors will lose atmospheric pressure as air bleeds out.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Lock down behind an airtight vault door packed with years of heavy canned rations.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 11000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero. True zero gravity hits, and the neighborhood drifts away into space.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "ash": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "At midnight, something massive and metallic thuds heavily onto your floating basement roof.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "12:00",
+    "sub": "DAY 0"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you unlatch the hatch to let the survivor inside?",
+   "cam": "basement",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN HATCH",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY SEALE",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: ROGUE ASTEROID INCOMING"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "gravity getting weaker every day",
+ "model": "gemini-flash-latest"
+}
