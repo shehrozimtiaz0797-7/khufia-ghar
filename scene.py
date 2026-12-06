@@ -406,7 +406,7 @@ def shot_camera(kind, who, f0, f1):
     if kind == "wide":
         a = (x * 0.3, -5.2, 2.4); b = (x * 0.3 + 0.3, -4.9, 2.3); t = (x * 0.5, y * 0.6 + 0.6, 1.2); lens = 24
     elif kind == "close":
-        a = C(P + fw * 1.05 + sd * 0.25 + Vector((0, 0, 1.62))); b = C(P + fw * 0.9 + sd * 0.2 + Vector((0, 0, 1.6))); t = (x, y, 1.55); lens = 40
+        a = C(P + fw * 1.7 + sd * 0.3 + Vector((0, 0, 1.6))); b = C(P + fw * 1.5 + sd * 0.25 + Vector((0, 0, 1.58))); t = (x, y, 1.45); lens = 35
     elif kind == "low":
         a = C(P + fw * 1.7 + sd * 0.8 + Vector((0, 0, 0.35))); b = C(P + fw * 1.6 + sd * 0.7 + Vector((0, 0, 0.4))); t = (x, y, 1.2); lens = 22
     elif kind == "top":
