@@ -1,0 +1,96 @@
+name: Days Left daily (3 Shorts)
+on:
+  schedule:
+    - cron: "7 11 * * *"   # 19:07 MY: make 3 videos, scheduled to go public at 00:30, 02:50, 05:00 MY
+  workflow_dispatch:
+    inputs:
+      upload: { description: "upload to YouTube (true/false)", default: "false" }
+      slots: { description: "which slots", default: "[0,1,2]" }
+permissions:
+  contents: write
+concurrency: daysleft
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(github.event.inputs.slots || '[0,1,2]') }}
+    env:
+      SLOT: ${{ matrix.slot }}
+      DO_UPLOAD: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.upload }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools + font (Poppins, OFL)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install -q --break-system-packages edge-tts numpy pillow
+          mkdir -p sim/fonts
+          for f in Poppins-ExtraBold Poppins-Bold; do curl -fsSL -o sim/fonts/$f.ttf "https://github.com/google/fonts/raw/main/ofl/poppins/$f.ttf" || true; done
+          git fetch -q --depth 1 origin episodes && git show origin/episodes:dl-history.json > sim/history.json || echo "[]" > sim/history.json
+      - name: Story (Gemini)
+        working-directory: sim
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 gen.py story_today.json history.json
+      - name: Voice
+        working-directory: sim
+        run: python3 voice.py story_today.json timing.json en-US-AndrewNeural
+      - name: Render
+        working-directory: sim
+        run: python3 sim.py story_today.json timing.json video.mp4
+      - name: Mix
+        working-directory: sim
+        run: python3 mix.py story_today.json timing.json video.mp4 final.mp4
+      - name: Upload (scheduled public time)
+        if: env.DO_UPLOAD == 'true'
+        working-directory: sim
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          P=$(python3 -c "
+          import datetime as d
+          slots=['16:30','18:50','21:00']   # UTC = 00:30, 02:50, 05:00 Malaysia
+          h,m=map(int,slots[int('${{ matrix.slot }}')].split(':'))
+          now=d.datetime.now(d.timezone.utc); t=now.replace(hour=h,minute=m,second=0,microsecond=0)
+          t = t if t > now + d.timedelta(minutes=30) else t + d.timedelta(days=1)
+          print(t.strftime('%Y-%m-%dT%H:%M:%SZ'))")
+          echo "publish at $P"
+          python3 upload.py final.mp4 story_today.json "$P"
+      - name: Keep results
+        run: |
+          mkdir -p out && cp sim/story_today.json out/story.json && cp sim/final.mp4 out/final.mp4
+          [ -f sim/uploaded_id.txt ] && cp sim/uploaded_id.txt out/ || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "dl-${{ matrix.slot }}", path: out, retention-days: 7 }
+  record:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "dl-*", path: got }
+      - name: Save stories + history to the episodes branch
+        run: |
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 -b episodes "$U" wt
+          D=dl-$(date -u +%Y%m%d-%H%M)
+          mkdir -p wt/$D
+          python3 - "$D" <<'EOF'
+          import json, glob, os, sys, shutil, datetime
+          D = sys.argv[1]
+          h = json.load(open("wt/dl-history.json")) if os.path.exists("wt/dl-history.json") else []
+          for p in sorted(glob.glob("got/dl-*/story.json")):
+              slot = p.split("/")[1]
+              st = json.load(open(p))
+              vid = open(os.path.dirname(p) + "/uploaded_id.txt").read().strip() if os.path.exists(os.path.dirname(p) + "/uploaded_id.txt") else ""
+              h.append({"date": datetime.date.today().isoformat(), "slot": slot, "topic": st.get("topic"), "title": st.get("title"), "video": vid})
+              shutil.copy(p, f"wt/{D}/{slot}-story.json")
+              if not vid:  # not uploaded: keep the video for review
+                  shutil.copy(os.path.dirname(p) + "/final.mp4", f"wt/{D}/{slot}.mp4")
+          json.dump(h, open("wt/dl-history.json", "w"), indent=1)
+          EOF
+          cd wt && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$D" && git push -q origin HEAD:episodes
