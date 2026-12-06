@@ -30,8 +30,12 @@ def load(path):
     return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
 
 
+from PIL import features
+RAQM = features.check("raqm")  # Pillow with raqm shapes and orders Urdu itself
+
+
 def ur(t):
-    return get_display(arabic_reshaper.reshape(t))
+    return t if RAQM else get_display(arabic_reshaper.reshape(t))
 
 
 def wrap(text, font, maxw, d):
