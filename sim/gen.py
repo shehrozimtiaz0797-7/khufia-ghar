@@ -184,7 +184,7 @@ def fix(st):
         ov = s.get("overlay")
         if ov and ov.get("type") == "choice":
             opts = ov.get("options") or ["YES", "NO"]
-            ov["options"] = [[str(opts[0]).upper()[:10], [60, 170, 90]], [str(opts[1] if len(opts) > 1 else "NO").upper()[:10], [210, 50, 50]]]
+            ov["options"] = [[str(opts[0]).upper()[:14], [60, 170, 90]], [str(opts[1] if len(opts) > 1 else "NO").upper()[:14], [210, 50, 50]]]
             ov["next"] = str(ov.get("next", "")).upper()[:34]
             s["pause"] = 1.5
         elif ov and ov.get("type") == "clock":
@@ -201,6 +201,22 @@ def fix(st):
     # family visible + plan list shown
     segs[min(1, len(segs) - 1)]["events"].insert(0, {"type": "set", "values": {"family": True}})
     segs[min(2, len(segs) - 1)]["events"].insert(0, {"type": "set", "values": {"show_list": True}})
+    # make sure the disaster is visible: segment 1 shows a little of it, "Day zero" shows it fully
+    eff_keys = ("snow", "night", "heat", "flood", "rain", "fire", "swarm", "ash", "zombies", "ufo", "lightning")
+    has = lambda sg: any(e["type"] == "set" and any(k in e["values"] for k in eff_keys) for e in sg["events"])
+    tl = (st.get("topic", "") + " " + st.get("title", "")).lower()
+    rules = [(("fog", "ash", "smoke", "volcano", "toxic", "dust", "sand"), {"ash": 0.5}), (("fire", "wildfire", "heat", "sun "), {"fire": 0.4, "heat": 0.5}),
+             (("flood", "ocean", "tsunami", "sea ", "hurricane", "rain"), {"flood": 0.2, "rain": 1.0}), (("zombie", "vampire", "monster"), {"zombies": 3, "night": 0.4}),
+             (("alien", "ufo", "space"), {"ufo": True}), (("locust", "insect", "spider", "swarm", "bat", "drone", "robot"), {"swarm": 0.4}),
+             (("winter", "ice", "snow", "cold", "freez"), {"snow": 0.3}), (("dark", "night", "blackout", "never rose", "sun not"), {"night": 0.6}),
+             (("storm", "tornado", "thunder", "lightning"), {"rain": 1.0, "lightning": True})]
+    eff = next((v for keys, v in rules if any(k in tl for k in keys)), {"night": 0.3})
+    if segs and not has(segs[0]):
+        segs[0]["events"].insert(0, {"type": "set", "values": dict(eff)})
+    for sg in segs:
+        if sg["text"].lower().startswith("day zero") and not has(sg):
+            full = {k: (1.0 if isinstance(v, float) else (6 if k == "zombies" else v)) for k, v in eff.items()}
+            sg["events"].insert(0, {"type": "set", "values": full})
     if len(segs) >= 3 and not any((s.get("overlay") or {}).get("type") == "clock" for s in segs):
         m = re.search(r"(\d{1,2}:\d{2})", segs[-2]["text"])
         segs[-2]["overlay"] = {"type": "clock", "text": m.group(1) if m else "3:00", "sub": ""}
@@ -221,6 +237,7 @@ def check(st):
 
 for attempt in range(3):
     raw, model = ask(PROMPT)
+    raw["topic"] = topic
     try:
         st = fix(raw)
         ok, info = check(st)
