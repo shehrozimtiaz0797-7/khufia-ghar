@@ -1,0 +1,331 @@
+{
+ "title": "What If The Sun Never Rose For 6 Months?",
+ "description": "The sun vanishes for 6 months and eternal freezing darkness hits your home.\nCan you and your family survive the eternal night?",
+ "tags": [
+  "survival",
+  "endless night",
+  "days left",
+  "animation",
+  "apocalypse",
+  "prepper",
+  "cartoon",
+  "freeze",
+  "what if",
+  "darkness",
+  "youtube shorts"
+ ],
+ "days": 45,
+ "budget": 130000,
+ "days_label": "UNTIL DARKNESS",
+ "steps": [
+  "POWER",
+  "HEAT",
+  "FOOD",
+  "SECURITY"
+ ],
+ "keywords": {
+  "sun": [
+   245,
+   196,
+   40
+  ],
+  "darkness": [
+   200,
+   140,
+   255
+  ],
+  "freezing": [
+   120,
+   220,
+   240
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "heat": [
+   240,
+   140,
+   40
+  ],
+  "food": [
+   120,
+   220,
+   120
+  ],
+  "security": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "In 45 days, the sun will vanish below the horizon for 6 straight months of pitch black freeze.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 45
+    }
+   ]
+  },
+  {
+   "text": "You have 130000 dollars to prepare this house for your family of four.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: Power. Solar panels are completely useless in total darkness.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Mount a heavy wind turbine on the roof to catch Arctic gales, plus massive battery banks.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "turbine_pole": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 28000
+    },
+    {
+     "type": "days",
+     "value": 38
+    }
+   ]
+  },
+  {
+   "text": "Hook up an industrial diesel generator in the basement as your backup lifeline.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "generator": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 22000
+    },
+    {
+     "type": "days",
+     "value": 31
+    }
+   ]
+  },
+  {
+   "text": "Step two: Heat. Without sunlight, temperatures will plummet to minus 60 degrees.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Pack walls with triple-layer insulation and install a cast-iron wood stove with firewood.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "insulation": true,
+      "stove": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 31000
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "Step three: Food. Farmlands worldwide will die off within weeks.",
+   "cam": "garden",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Set up an indoor hydroponic garden upstairs with purple UV lights.",
+   "cam": "garden",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "garden": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 16000
+    },
+    {
+     "type": "days",
+     "value": 17
+    }
+   ]
+  },
+  {
+   "text": "Stack the basement with 6 months of canned food and emergency water tanks.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step four: Security. Desperate freezing survivors will roam the dark neighborhoods.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Erect a steel spiked fence, mount night-vision cameras, and install a vault door.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "fence": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "text": "Day zero. The sun sinks below the trees, and eternal blackness blankets the earth.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 1.0,
+      "snow": 0.8
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "Month three. Your home is warm, but your perimeter cameras suddenly detect movement outside.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "03:15",
+    "sub": "MONTH 3"
+   },
+   "events": []
+  },
+  {
+   "text": "A frostbitten child knocks on your steel door, claiming to have escaped a frozen shelter.",
+   "cam": "door",
+   "events": []
+  },
+  {
+   "text": "Do you open the door?",
+   "cam": "wide",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "LET THEM I",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "KEEP IT LO",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: THE ETERNAL BLIZZARD"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "the sun not rising for 6 months",
+ "model": "gemini-flash-latest"
+}

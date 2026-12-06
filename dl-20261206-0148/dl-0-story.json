@@ -1,0 +1,323 @@
+{
+ "title": "What If a Massive Wildfire Surrounds Your House?",
+ "description": "A raging wildfire is racing toward your house with only 7 days to prepare.\nCan you fireproof your home and survive the inferno?",
+ "tags": [
+  "wildfire survival",
+  "days left",
+  "survival guide",
+  "what if",
+  "animation",
+  "apocalypse survival",
+  "firestorm",
+  "prepping",
+  "disaster preparedness",
+  "shorts"
+ ],
+ "days": 7,
+ "budget": 80000,
+ "days_label": "UNTIL WILDFIRE",
+ "steps": [
+  "FIREBREAK",
+  "WATER & PO",
+  "TOXIC SMOK",
+  "BUNKER DOW"
+ ],
+ "keywords": {
+  "wildfire": [
+   240,
+   140,
+   40
+  ],
+  "flames": [
+   255,
+   80,
+   80
+  ],
+  "fence": [
+   120,
+   220,
+   240
+  ],
+  "well": [
+   110,
+   180,
+   255
+  ],
+  "generator": [
+   245,
+   196,
+   40
+  ],
+  "insulation": [
+   245,
+   196,
+   40
+  ],
+  "vault": [
+   200,
+   140,
+   255
+  ],
+  "smoke": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "A massive wildfire is raging across the valley, and it will surround your neighborhood in 7 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $80,000 to protect your family of four before the inferno traps everyone inside.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    },
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Step one: Firebreak. Flying embers and brush fires will ignite your yard in seconds.",
+   "cam": "wide",
+   "events": []
+  },
+  {
+   "text": "Erect a tall steel fence and stack sandbags around the perimeter to block creeping flames.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "fence": true,
+      "sandbags": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "text": "Step two: Water and power. City water mains will melt and burst under the intense heat.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Drill a private underground well and install massive water storage tanks to supply roof sprinklers.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true,
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 24000
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Add a diesel generator in the basement to ensure the pumps never lose electricity.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "spend",
+     "amount": 9000
+    },
+    {
+     "type": "days",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "text": "Step three: Toxic smoke. The air outside will turn into blistering poison that melts lungs.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "text": "Install fireproof wall insulation and sealed air conditioning units to cool and filter the air.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "insulation": true,
+      "ac": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Step four: Bunker down. When the firestorm hits, radiant heat will make the upper floors unlivable.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Stockpile canned food and lock your family behind a thick steel vault door.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 8500
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A wall of roaring flames sweeps over the house, turning noon into night.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 1.0,
+      "night": 0.8
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "Safe underground, your family waits in safety while firestorms obliterate everything above.",
+   "cam": "basement",
+   "events": []
+  },
+  {
+   "text": "At 3:00 AM, frantic pounding echoes against the glowing red front door.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "3:00",
+    "sub": "DAY 0"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you open it?",
+   "cam": "wide",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN IT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "IGNORE IT",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: FLASH FLOOD IN 5 DAYS"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "a wildfire surrounding your neighbourhood",
+ "model": "gemini-flash-latest"
+}

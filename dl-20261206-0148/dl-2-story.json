@@ -1,0 +1,345 @@
+{
+ "title": "You Have 25 Days to Survive a Trillion Locusts",
+ "description": "A biblical locust swarm is devouring every green thing on Earth.\nCan your family seal the house and survive?",
+ "tags": [
+  "survival",
+  "days left",
+  "locust swarm",
+  "locusts",
+  "apocalypse",
+  "animation",
+  "what if",
+  "prepper",
+  "bunker",
+  "shorts",
+  "cartoon",
+  "disaster"
+ ],
+ "days": 25,
+ "budget": 80000,
+ "days_label": "UNTIL SWARM",
+ "steps": [
+  "SEAL",
+  "FOOD",
+  "POWER",
+  "VENTILATIO"
+ ],
+ "keywords": {
+  "locusts": [
+   240,
+   140,
+   40
+  ],
+  "swarm": [
+   245,
+   196,
+   40
+  ],
+  "seal": [
+   110,
+   180,
+   255
+  ],
+  "food": [
+   120,
+   220,
+   120
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "air": [
+   120,
+   220,
+   240
+  ],
+  "crops": [
+   120,
+   220,
+   120
+  ]
+ },
+ "segments": [
+  {
+   "text": "A billion voracious locusts will black out the sky and strip the continent bare in 25 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have an 80,000 dollar budget to keep your family of 4 alive inside this home.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: seal. Swarms crawl through microscopic cracks and chew rubber window trims.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Bolt heavy wooden boards over all exterior windows and doors for 6,000 dollars.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 6000
+    },
+    {
+     "type": "days",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "text": "Pack the walls with airtight insulation and triple-pane glass for 14,000 dollars.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "insulation": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 17
+    }
+   ]
+  },
+  {
+   "text": "Step two: food. Every farm and grocery store outside will be completely vanished.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Stockpile rows of canned provisions in the basement for 18,000 dollars.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "text": "Set up an indoor grow garden upstairs under purple lights for 15,000 dollars.",
+   "cam": "garden",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "garden": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "text": "Step three: power. Billions of insects will crash power grids and down high-voltage wires.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Install an industrial battery wall downstairs for 12,000 dollars.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 12000
+    },
+    {
+     "type": "days",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "text": "Add a heavy diesel backup generator with fuel for 9,000 dollars.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "generator": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 9000
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Step four: ventilation. Insects choke outside vents, so you need sealed climate control.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Mount high-efficiency internal air-conditioning units for 4,000 dollars.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ac": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 4000
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A deafening black cloud blocks the sun, chewing relentlessly against your roof.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "night": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "text": "At midnight, a crunching scratching noise starts echoing inside your bathroom drainage pipes.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "0:00",
+    "sub": "DAY 14"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you unscrew the drain grate to check?",
+   "cam": "living",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "UNSCREW IT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "SEAL DRAIN",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: VOLCANIC WINTER"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "topic": "a swarm of locusts eating every crop",
+ "model": "gemini-flash-latest"
+}
