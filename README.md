@@ -1,28 +1,28 @@
-# Khufia Ghar (@khufiaghar)
+# Days Left (channel formerly "Khufia Ghar")
 
-Daily 3D-animated Urdu story Shorts (mystery + light horror + comedy). Everything is free:
-GitHub Actions for compute, Blender (open source) for 3D, Gemini API free tier for story and voice.
-Characters, set and music are made from code, so nothing is copied from anyone.
+English animated survival-story Shorts: "You have N days and $X to survive ...". Flat 2D cartoon cut-away house,
+countdown + budget HUD, step checklist, word-by-word captions, twist and a choice question at the end.
+Everything is original and free: art, music and sound effects are made in code; voice is the free Microsoft Edge voice;
+stories are written by Gemini (free tier); compute is GitHub Actions.
 
-## How one episode is made (`Make episode` workflow)
-1. **story** (`story.py`): Gemini writes the episode as a shot list (Urdu line, speaker, action, camera, light).
-   Gemini TTS speaks each line (narrator, Guddu, Chacha Bhola have different voices). Silence trimmed, voice slightly sped up.
-2. **render** (`scene.py`, 6 machines in parallel): Blender builds the house (living room, stairs, door,
-   painting that swings open to a stone tunnel) and the two original dummy characters, animates the shots and
-   renders 720x1280 frames with Cycles.
-3. **compose** (`compose.py`): Urdu captions with speaker tag, title hook at the start, subscribe end card,
-   an original music bed made from code (drone, heartbeat on dark shots, sting on flicker), loudness normalised.
-   The video is saved in the `episodes` branch for review. **Nothing is uploaded to YouTube yet.**
+## Daily automation (`.github/workflows/daily.yml`)
+- Runs every day at 06:07 Malaysia time and makes 3 videos in parallel (about 4 minutes).
+- Each slot gets a different topic (rotation of 45 disaster ideas, never repeating the last 40 used).
+- Uploaded as private with a scheduled publish time: **00:30, 02:50, 05:00 Malaysia** (same as Empire Maps).
+- Stories and a history (`dl-history.json`) are saved on the `episodes` branch.
+- Manual test: run the workflow with `upload=false`; the videos are then saved on the `episodes` branch for review.
 
-## Cast
-- **Guddu** (A): blue suit, curious.
-- **Chacha Bhola** (B): red suit and hat, gets scared, funny.
+## Files (`sim/`)
+- `gen.py` Gemini writes the story JSON (segments, cameras, props, effects, spends, days); it is validated and repaired.
+- `voice.py` narration with word timings (Edge TTS, en-US-AndrewNeural).
+- `sim.py` renders the video (house, family, 21 props, effects: snow, night, heat, flood, rain, lightning, fire, ash, swarm, zombies, UFO).
+- `mix.py` voice + original music + sound effects, loudness -14 LUFS.
+- `upload.py` YouTube upload with publishAt.
 
-## Rules
-- No copyrighted music, characters or clips. Family friendly.
-- Upload only after the owner approves the first test video; start with 1 video per day.
+## Older Urdu 3D pipeline (stopped)
+`scene.py`, `story.py`, `compose.py`, `episode.yml`: Blender 3D test. The owner did not like the result, so it is not used.
 
 ## Change log
-- 2026-12-06: repo created; key check workflow; scene builder + preview stills; full episode pipeline
-  (Gemini story + Urdu TTS, 6-way parallel Blender render, captions + original music); model auto-pick
-  because gemini-2.5-flash is retired for new keys.
+- 2026-12-06: Blender 3D Urdu test (rejected by owner). Switched to the 2D "simulation story" format, channel renamed to Days Left.
+  Built prop library + effects, Gemini story writer with checks, daily workflow with scheduled uploads.
+  First 3 uploads: Giant Spider Swarm (00:30 MY), Mega Tsunami (02:50), Month-Long Sandstorm (05:00), 7 Dec.
