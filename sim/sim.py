@@ -594,7 +594,10 @@ def render(story_path, timing_path, out, preview=None):
             for i, (lab, col) in enumerate(ov["options"]):
                 bx = OW / 2 - 290 + i * 300
                 d.rounded_rectangle([bx, 230, bx + 280, 320], 16, fill=tuple(col), outline=(255, 255, 255), width=4)
-                d.text((bx + 140, 275), lab, font=font(40), fill=(255, 255, 255), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
+                fs_ = 40
+                while fs_ > 18 and d.textlength(lab, font=font(fs_)) > 250:
+                    fs_ -= 2
+                d.text((bx + 140, 275), lab, font=font(fs_), fill=(255, 255, 255), anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0))
             d.rounded_rectangle([OW / 2 - 110, 345, OW / 2 + 110, 385], 20, fill=(230, 30, 40))
             d.text((OW / 2, 365), "+ SUBSCRIBE", font=font(20), fill=(255, 255, 255), anchor="mm")
             if ov.get("next"):
