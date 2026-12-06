@@ -1,7 +1,7 @@
 name: Days Left daily (3 Shorts)
 on:
   schedule:
-    - cron: "7 11 * * *"   # 19:07 MY: make 3 videos, scheduled to go public at 00:30, 02:50, 05:00 MY
+    - cron: "7 22 * * *"   # 06:07 MY: make 3 videos, scheduled to go public that night at 00:30, 02:50, 05:00 MY
   workflow_dispatch:
     inputs:
       upload: { description: "upload to YouTube (true/false)", default: "false" }
