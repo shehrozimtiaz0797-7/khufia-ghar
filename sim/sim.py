@@ -59,6 +59,9 @@ class World:
         night = st.get("night", 0.0)
         # sky gradient
         top = lerpc(C["sky_top"], C["night_top"], night); bot = lerpc(C["sky_bot"], C["night_bot"], night)
+        heat = st.get("heat", 0.0)
+        if heat:
+            top = lerpc(top, (200, 90, 40), heat); bot = lerpc(bot, (250, 170, 70), heat)
         for i in range(0, 1100, 10):
             d.rectangle(self.R(0, i, WW, i + 10), fill=lerpc(top, bot, i / 1100))
         # city skyline far away
@@ -184,6 +187,78 @@ class World:
                 for r in range(2):
                     d.rectangle(self.R(1050 + c * 13, 960 + r * 50, 1060 + c * 13, 1000 + r * 50), fill=[C["red"], C["yellow"], C["green"], (90, 140, 220)][(c + r) % 4])
             d.rectangle(self.R(1040, 1002, 1158, 1008), fill=C["wood"]); d.rectangle(self.R(1040, 1052, 1158, 1058), fill=C["wood"])
+        if st.get("boards"):  # planks over windows and door
+            for wx in (420, 1160):
+                for o in (940, 975, 1010):
+                    d.rectangle(self.R(wx - 18, o, wx + 38, o + 16), fill=(170, 116, 64), outline=(110, 70, 34), width=int(2 * k))
+            for o in (980, 1030):
+                d.rectangle(self.R(1150, o, 1196, o + 14), fill=(170, 116, 64))
+        if st.get("sandbags"):
+            for side in ((250, 405), (1195, 1350)):
+                for row in range(3):
+                    for i in range(int((side[1] - side[0]) // 40)):
+                        bx = side[0] + i * 40 + (row % 2) * 20
+                        if bx + 40 > side[1] + 10:
+                            continue
+                        d.rounded_rectangle(self.R(bx, 1072 - row * 26, bx + 40, 1098 - row * 26), int(10 * k), fill=(196, 176, 120), outline=(140, 120, 70), width=int(2 * k))
+        if st.get("fence"):
+            for side in ((40, 300), (1300, 1560)):
+                d.rectangle(self.R(side[0], 1000, side[1], 1010), fill=(90, 90, 96))
+                d.rectangle(self.R(side[0], 1050, side[1], 1060), fill=(90, 90, 96))
+                for fx in range(side[0], side[1] + 1, 26):
+                    d.rectangle(self.R(fx, 970, fx + 8, 1100), fill=(70, 70, 76))
+                    d.polygon([self.P(fx - 3, 972), self.P(fx + 4, 955), self.P(fx + 11, 972)], fill=(70, 70, 76))
+        if st.get("tanks"):
+            for i in range(3):
+                x0 = 565 + i * 72
+                d.rounded_rectangle(self.R(x0, 1330, x0 + 62, 1530), int(16 * k), fill=(60, 130, 210), outline=(30, 80, 150), width=int(3 * k))
+                d.rectangle(self.R(x0 + 6, 1380, x0 + 56, 1388), fill=(30, 80, 150)); d.rectangle(self.R(x0 + 6, 1460, x0 + 56, 1468), fill=(30, 80, 150))
+        if st.get("generator"):
+            d.rounded_rectangle(self.R(580, 1420, 760, 1530), int(10 * k), fill=(240, 190, 30), outline=(150, 110, 10), width=int(3 * k))
+            d.rectangle(self.R(600, 1440, 690, 1500), fill=(60, 60, 66))
+            for gy in range(1446, 1496, 10):
+                d.line(self.R(605, gy, 685, gy), fill=(120, 120, 126), width=int(2 * k))
+            d.ellipse(self.R(705, 1450, 740, 1485), fill=(220, 50, 50))
+            d.rectangle(self.R(740, 1135, 752, 1420), fill=(90, 90, 96))  # exhaust pipe up to the surface
+            d.rectangle(self.R(735, 1060, 757, 1135), fill=(90, 90, 96))
+        if st.get("solar"):
+            for i in range(4):
+                t0 = 0.12 + i * 0.2
+                ax, ay = lerp(380, 800, t0), lerp(650, 380, t0)
+                bx, by = lerp(380, 800, t0 + 0.17), lerp(650, 380, t0 + 0.17)
+                d.polygon([self.P(ax, ay - 6), self.P(bx, by - 6), self.P(bx + 6, by - 34), self.P(ax + 6, ay - 34)], fill=(40, 70, 140), outline=(200, 210, 230))
+        if st.get("antenna"):
+            d.rectangle(self.R(1000, 300, 1008, 520), fill=(180, 180, 186))
+            for yy in (320, 360, 400):
+                d.line(self.R(975, yy, 1033, yy), fill=(180, 180, 186), width=int(4 * k))
+            d.ellipse(self.R(996, 290, 1012, 306), fill=C["red"])
+            d.rectangle(self.R(600, 1030, 680, 1070), fill=(60, 60, 66)); d.ellipse(self.R(610, 1038, 630, 1058), fill=(150, 150, 150))
+        if st.get("cameras"):
+            for (cx, cy, dr) in ((400, 700, -1), (1200, 700, 1), (400, 1150, -1), (1200, 1150, 1)):
+                d.rectangle(self.R(cx - 12, cy, cx + 12, cy + 18), fill=(230, 230, 235))
+                d.polygon([self.P(cx, cy + 4), self.P(cx + dr * 40, cy - 4), self.P(cx + dr * 40, cy + 22), self.P(cx, cy + 14)], fill=(230, 230, 235))
+                d.ellipse(self.R(cx + dr * 36 - 4, cy + 5, cx + dr * 36 + 4, cy + 13), fill=C["red"])
+        if st.get("first_aid"):
+            d.rectangle(self.R(390, 1240, 520, 1380), fill=(245, 245, 245), outline=(180, 180, 180), width=int(3 * k))
+            d.rectangle(self.R(440, 1270, 470, 1350), fill=C["red"]); d.rectangle(self.R(415, 1295, 495, 1325), fill=C["red"])
+        if st.get("safe_door"):
+            d.rounded_rectangle(self.R(1030, 1300, 1140, 1530), int(8 * k), fill=(120, 126, 136), outline=(70, 74, 84), width=int(5 * k))
+            d.ellipse(self.R(1060, 1380, 1110, 1430), outline=(60, 60, 66), width=int(6 * k))
+            for a in range(0, 360, 60):
+                d.line(self.R(1085, 1405, 1085 + 25 * math.cos(math.radians(a)), 1405 + 25 * math.sin(math.radians(a))), fill=(60, 60, 66), width=int(4 * k))
+        if st.get("ac"):
+            for (x0, y0) in ((330, 700), (1190, 700)):
+                d.rectangle(self.R(x0, y0, x0 + 80, y0 + 60), fill=(230, 232, 236), outline=(160, 160, 166), width=int(2 * k))
+                d.ellipse(self.R(x0 + 12, y0 + 8, x0 + 56, y0 + 52), outline=(120, 120, 126), width=int(3 * k))
+        flood = st.get("flood", 0.0)
+        if flood > 0.01:
+            fy = 1100 - flood * 260
+            for (x0, x1) in ((0, 420), (1180, WW)):
+                d.rectangle(self.R(x0, fy, x1, 1100), fill=(70, 130, 200))
+                for wx in range(int(x0), int(x1), 50):
+                    d.arc(self.R(wx, fy - 10, wx + 50, fy + 10), 0, 180, fill=(150, 200, 240), width=int(3 * k))
+            if flood > 0.6 and not st.get("sandbags"):  # water got into the basement
+                d.rectangle(self.R(350, 1560 - (flood - 0.6) * 300, 1250, 1560), fill=(70, 130, 200))
         # snow on the ground + roof
         if snow > 0.01:
             h = 10 + snow * 140
@@ -191,6 +266,13 @@ class World:
             d.rectangle(self.R(1180, 1100 - h, WW, 1104), fill=C["snow"])
             d.polygon([self.P(380, 650), self.P(800, 380), self.P(1220, 650), self.P(1220, 650 - snow * 30), self.P(800, 380 - snow * 30), self.P(380, 650 - snow * 30)], fill=C["snow"])
         return im.resize((int(WW * WS), int(WH * WS)), Image.LANCZOS)
+
+
+PROPS = ["insulation", "stove", "wood", "pipe_broken", "well", "food", "garden", "battery", "turbine_pole", "fun", "boards", "sandbags",
+         "fence", "tanks", "generator", "solar", "antenna", "cameras", "first_aid", "safe_door", "ac"]
+MODS = ["snow", "night", "heat", "flood"]          # 0..1, drawn into the world
+DYN = ["rain", "zombies", "ufo", "lightning"]     # drawn per frame
+WORLD_KEYS = PROPS + MODS
 
 
 # ------------------------------------------------------------------ characters (sprites)
@@ -224,6 +306,20 @@ def person_sprite(shirt, skin=(240, 200, 160), hair=(60, 40, 30), h=150, old=Fal
         d.ellipse([cx + 2 * s, ey - 8 * s, cx + 16 * s, ey + 8 * s], outline=(40, 40, 40), width=2 * s)
     d.arc([cx - 8 * s, ey + 4 * s, cx + 8 * s, ey + 14 * s], 20, 160, fill=(120, 50, 40), width=2 * s)
     return im
+
+
+_zs = {}
+def zombie_sprite(v):
+    if v not in _zs:
+        shirts = [(110, 90, 80), (80, 100, 120), (120, 110, 70)]
+        im = person_sprite(shirts[v], skin=(140, 190, 120), hair=(50, 60, 40), h=150 + v * 6)
+        d = ImageDraw.Draw(im)
+        cx = im.width // 2
+        d.rectangle([cx + 20 * 4, 70 * 4, cx + 60 * 4, 80 * 4], fill=(140, 190, 120)) if False else None
+        # outstretched arms
+        d.rounded_rectangle([cx - 4, 64 * 4, im.width - 2, 74 * 4], 12, fill=shirts[v])
+        _zs[v] = im
+    return _zs[v]
 
 
 FAMILY = [  # x, y(feet) in world units, sprite args
@@ -316,7 +412,7 @@ def render(story_path, timing_path, out, preview=None):
         states.append(dict(st))
     world_cache = {}
     def wkey(s):
-        return json.dumps({k: s.get(k) for k in ("insulation", "stove", "wood", "pipe_broken", "well", "food", "garden", "battery", "turbine_pole", "fun", "snow", "night")}, sort_keys=True)
+        return json.dumps({k: s.get(k) for k in WORLD_KEYS}, sort_keys=True)
 
     frames = int(total * FPS) + int(2.5 * FPS)
     ff = None
@@ -383,6 +479,33 @@ def render(story_path, timing_path, out, preview=None):
                 if 0 <= px < OW and 0 <= py < OH:
                     rr = r * sc + 1
                     d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(250, 252, 255, 220))
+        if s.get("rain"):
+            rr = random.Random(int(t * 30))
+            for j in range(int(140 * min(1, s["rain"]))):
+                wx, wy = rr.random() * WW, rr.random() * 1100
+                px, py = W2S(wx, wy)
+                d.line([px, py, px - 6 * sc, py + 40 * sc], fill=(170, 200, 240, 180), width=max(1, int(3 * sc)))
+        if s.get("zombies"):
+            n = int(s["zombies"])
+            for j in range(n):
+                side = j % 2
+                zx = (60 + (j // 2) * 70 + math.sin(t * 0.8 + j) * 15) if side == 0 else (1540 - (j // 2) * 70 - math.sin(t * 0.8 + j) * 15)
+                sp = zombie_sprite(j % 3)
+                w = max(1, int(sp.width / 4 * sc)); h = max(1, int(sp.height / 4 * sc))
+                px, py = W2S(zx, 1100 - (s.get("flood", 0) * 0))
+                frame.alpha_composite(sp.resize((w, h), Image.LANCZOS), (int(px - w / 2), int(py - h + math.sin(t * 4 + j) * 2)))
+        if s.get("ufo"):
+            ux, uy = W2S(800 + math.sin(t * 0.7) * 300, 170 + math.sin(t * 1.3) * 20)
+            beam = Image.new("RGBA", (OW, OH), (0, 0, 0, 0)); bd = ImageDraw.Draw(beam)
+            bd.polygon([(ux - 30 * sc, uy), (ux + 30 * sc, uy), (ux + 160 * sc, uy + 700 * sc), (ux - 160 * sc, uy + 700 * sc)], fill=(160, 255, 170, 60))
+            frame.alpha_composite(beam)
+            d.ellipse([ux - 120 * sc, uy - 25 * sc, ux + 120 * sc, uy + 25 * sc], fill=(150, 156, 170))
+            d.ellipse([ux - 55 * sc, uy - 60 * sc, ux + 55 * sc, uy - 5 * sc], fill=(140, 220, 255))
+            for j in range(5):
+                lx = ux - 90 * sc + j * 45 * sc
+                d.ellipse([lx - 7 * sc, uy - 4 * sc, lx + 7 * sc, uy + 10 * sc], fill=(255, 220, 80) if (int(t * 6) + j) % 2 else (255, 120, 80))
+        if s.get("lightning") and (int(t * 10) % 37) in (0, 2):
+            frame.alpha_composite(Image.new("RGBA", (OW, OH), (255, 255, 255, 120)))
         # vignette-ish bottom shade for captions
         shade = Image.new("RGBA", (OW, 360), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
         for i in range(360):
