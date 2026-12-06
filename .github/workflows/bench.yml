@@ -1,0 +1,32 @@
+name: Render speed test
+on:
+  workflow_dispatch:
+    inputs:
+      samples: { default: "10" }
+      frames: { default: "24" }
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: blender-4.2.3-linux-x64, key: blender-4.2.3 }
+      - name: Blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null
+          if [ ! -x blender-4.2.3-linux-x64/blender ]; then
+            F=blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/$F; do
+              for t in 1 2; do curl -fsSL --retry 3 -o $F "$u" && xz -t $F && break 2; sleep 5; done
+            done
+            tar -xJf $F && rm $F
+          fi
+          echo "$PWD/blender-4.2.3-linux-x64" >> $GITHUB_PATH
+          nproc; free -g
+      - name: Render test frames
+        run: |
+          sed -i "s/scn.cycles.samples = 8 if PREVIEW else 20/scn.cycles.samples = 8 if PREVIEW else ${{ inputs.samples }}/" scene.py
+          start=$(date +%s)
+          blender -b -P scene.py -- none out --range 1 ${{ inputs.frames }} 2>&1 | grep -E "Error|Traceback|Saved|DONE|Time:" | tail -60
+          end=$(date +%s); echo "TOTAL_SEC $((end-start)) for ${{ inputs.frames }} frames"
