@@ -18,7 +18,7 @@ def call(model, body, tries=4):
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             print("gemini", model, e.code, msg)
-            if e.code in (429, 500, 503) and t < tries - 1:
+            if e.code in (500, 503) and t < tries - 1:
                 time.sleep(20 * (t + 1)); continue
             raise
         except Exception as e:
@@ -62,7 +62,7 @@ def call_any(names, body):
             return r
         except urllib.error.HTTPError as e:
             last = e
-            if e.code in (400, 403, 404):
+            if e.code in (400, 403, 404, 429):
                 continue
             raise
     raise last
@@ -108,7 +108,30 @@ STYLE = {"N": "Say in Urdu, mysterious storyteller voice, natural brisk pace:",
          "B": "Say in Urdu, funny nervous uncle voice, quick:"}
 
 
+EDGE = {"N": ("ur-PK-AsadNeural", "+0Hz", "+0%"), "A": ("ur-PK-UzmaNeural", "+12Hz", "+8%"), "B": ("ur-IN-SalmanNeural", "-6Hz", "+5%")}
+USE_EDGE = False
+
+
+def edge_tts(text, spk, path):
+    v, pitch, rate = EDGE.get(spk, EDGE["N"])
+    subprocess.run(["python3", "-m", "edge_tts", "--voice", v, f"--pitch={pitch}", f"--rate={rate}", "--text", text, "--write-media", path + ".mp3"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".mp3", "-ac", "1", "-ar", "24000", path], check=True)
+    with wave.open(path) as w:
+        return w.getnframes() / w.getframerate()
+
+
 def tts(text, spk, path):
+    global USE_EDGE
+    if not USE_EDGE:
+        try:
+            return gemini_tts(text, spk, path)
+        except Exception as e:
+            print("Gemini TTS unavailable, switching to Edge voices:", str(e)[:120])
+            USE_EDGE = True
+    return edge_tts(text, spk, path)
+
+
+def gemini_tts(text, spk, path):
     body = {"contents": [{"parts": [{"text": f"{STYLE.get(spk, STYLE['N'])} {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE.get(spk, "Charon")}}}}}
@@ -133,28 +156,38 @@ def tts(text, spk, path):
     return len(raw) / 2 / rate
 
 
-fixed = []
-for i, s in enumerate(shots):
-    s = {k: s.get(k) for k in ("speaker", "line", "who", "act", "to", "cam", "light")}
-    s["who"] = s["who"] if s["who"] in ("A", "B") else "A"
-    s["act"] = s["act"] if s["act"] in ACTS else "idle"
-    s["cam"] = s["cam"] if s["cam"] in CAMS else "medium"
-    s["light"] = s["light"] if s["light"] in LIGHTS else "normal"
-    if s["act"] in ("walk", "run") and s.get("to") not in SPOTS:
-        s["act"] = "look"
-    path = f"{OUT}/audio/{i:02d}.wav"
-    tts(s["line"], s.get("speaker", "N"), path + ".raw.wav")
-    # trim silence at both ends and speed up a little (pitch kept)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".raw.wav", "-af",
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.12",
-                    "-ac", "1", "-ar", "24000", path], check=True)
-    with wave.open(path) as w:
-        d = w.getnframes() / w.getframerate()
-    s["audio"] = path
-    s["dur"] = round(max(d + 0.3, 1.6), 2)
-    print(i, s["speaker"], round(d, 2), s["line"])
-    fixed.append(s)
-    time.sleep(1)
+def voice_all():
+    out = []
+    for i, s in enumerate(shots):
+        s = {k: s.get(k) for k in ("speaker", "line", "who", "act", "to", "cam", "light")}
+        s["who"] = s["who"] if s["who"] in ("A", "B") else "A"
+        s["act"] = s["act"] if s["act"] in ACTS else "idle"
+        s["cam"] = s["cam"] if s["cam"] in CAMS else "medium"
+        s["light"] = s["light"] if s["light"] in LIGHTS else "normal"
+        if s["act"] in ("walk", "run") and s.get("to") not in SPOTS:
+            s["act"] = "look"
+        path = f"{OUT}/audio/{i:02d}.wav"
+        was_edge = USE_EDGE
+        tts(s["line"], s.get("speaker", "N"), path + ".raw.wav")
+        if USE_EDGE and not was_edge and i > 0:
+            return None  # switched voice engine mid-way: redo every line with one engine
+        # trim silence at both ends and speed up a little (pitch kept)
+        speed = "1.0" if USE_EDGE else "1.12"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".raw.wav", "-af",
+                        f"silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={speed}",
+                        "-ac", "1", "-ar", "24000", path], check=True)
+        with wave.open(path) as w:
+            d = w.getnframes() / w.getframerate()
+        s["audio"] = path
+        s["dur"] = round(max(d + 0.3, 1.6), 2)
+        print(i, s["speaker"], round(d, 2), s["line"])
+        out.append(s)
+        time.sleep(1)
+    return out
+
+
+fixed = voice_all() or voice_all()
+print("voice engine:", "edge" if USE_EDGE else "gemini")
 
 json.dump({"fps": 24, "shots": fixed}, open(f"{OUT}/shots.json", "w"), ensure_ascii=False, indent=1)
 meta = {k: ep.get(k) for k in ("title_ur", "title_en", "description_ur", "tags")}
