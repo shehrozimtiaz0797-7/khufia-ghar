@@ -59,8 +59,9 @@ import datetime
 slot = int(os.environ.get("SLOT", "0"))
 day = datetime.date.today().toordinal()
 recent = [h.get("topic", "") for h in history[-40:]]
-order = [SEEDS[(day * 3 + slot + i) % len(SEEDS)] for i in range(len(SEEDS))]
-topic = forced or next((x for x in order if x not in recent), order[0])
+order = [SEEDS[(day * 3 + i) % len(SEEDS)] for i in range(len(SEEDS))]
+fresh = [x for x in order if x not in recent] or order
+topic = forced or fresh[slot % len(fresh)]  # each slot takes a different fresh topic
 prev_titles = [h.get("title", "") for h in history[-40:]]
 
 PROMPT = f"""You write scripts for "Days Left", an English YouTube Shorts channel of animated survival stories (flat 2D cartoon).
