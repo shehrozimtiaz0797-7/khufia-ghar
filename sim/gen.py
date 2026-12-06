@@ -73,7 +73,8 @@ Topic for this episode: {topic}
 Do not reuse these earlier titles or twists: {json.dumps(prev_titles)}
 
 Rules:
-- 15 to 18 segments. Each segment is ONE short spoken sentence or two (max 22 words), simple punchy English, numbers written as digits.
+- 14 to 16 segments. Each segment is ONE short spoken sentence (max 16 words), simple punchy English, numbers written as digits.
+- The whole script must be 150 to 190 words (about 60-70 seconds when spoken). Never mention prices in the text; the budget counter shows them.
 - Segment 1 is the hook: the disaster + how many days. Segment 1 MUST set the effect that shows the danger (a little of it), and the "Day zero" segment sets it to the maximum, so viewers SEE the disaster. Segment 2 gives the budget and the family. Segment 3 is exactly "Here's the plan."
 - 4 or 5 steps, each step label is ONE word of max 9 letters (like HEAT, WATER, SHIELD). Each step starts with a segment "Step one: <label>." that explains the danger, then 1-2 segments of what you buy/build.
 - Near the end: a time-jump segment ("Day zero..."), then a creepy/funny twist segment shown with a clock overlay, then the last segment is a yes/no question.
@@ -200,6 +201,9 @@ def fix(st):
     # family visible + plan list shown
     segs[min(1, len(segs) - 1)]["events"].insert(0, {"type": "set", "values": {"family": True}})
     segs[min(2, len(segs) - 1)]["events"].insert(0, {"type": "set", "values": {"show_list": True}})
+    if len(segs) >= 3 and not any((s.get("overlay") or {}).get("type") == "clock" for s in segs):
+        m = re.search(r"(\d{1,2}:\d{2})", segs[-2]["text"])
+        segs[-2]["overlay"] = {"type": "clock", "text": m.group(1) if m else "3:00", "sub": ""}
     if not any((s.get("overlay") or {}).get("type") == "choice" for s in segs):
         segs[-1]["overlay"] = {"type": "choice", "options": [["YES", [60, 170, 90]], ["NO", [210, 50, 50]]], "next": ""}
         segs[-1]["pause"] = 1.5
@@ -211,7 +215,7 @@ def check(st):
     words = sum(len(s["text"].split()) for s in st["segments"])
     steps = sum(1 for s in st["segments"] for e in s["events"] if e["type"] == "step")
     props = {k for s in st["segments"] for e in s["events"] if e["type"] == "set" for k in e["values"] if k in PROPS}
-    ok = 12 <= n <= 22 and 120 <= words <= 300 and steps >= 3 and len(props) >= 4
+    ok = 12 <= n <= 19 and 120 <= words <= 215 and steps >= 3 and len(props) >= 4
     return ok, dict(segments=n, words=words, steps=steps, props=sorted(props))
 
 
