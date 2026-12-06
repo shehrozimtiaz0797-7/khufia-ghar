@@ -1,0 +1,307 @@
+{
+ "title": "You Have 21 Days to Survive a Month-Long Sandstorm",
+ "description": "A gargantuan 30-day dust storm threatens to bury your entire home.\nCan your underground bunker survive when a stranger knocks from the sands?",
+ "tags": [
+  "sandstorm",
+  "survival",
+  "days left",
+  "dust storm",
+  "apocalypse",
+  "bunker",
+  "animation",
+  "what if",
+  "survival guide",
+  "haboob",
+  "disaster"
+ ],
+ "days": 21,
+ "budget": 85000,
+ "days_label": "UNTIL HABOOB",
+ "steps": [
+  "SEAL",
+  "AIR",
+  "WATER",
+  "SUPPLY"
+ ],
+ "keywords": {
+  "sandstorm": [
+   240,
+   140,
+   40
+  ],
+  "dust": [
+   245,
+   196,
+   40
+  ],
+  "seal": [
+   245,
+   196,
+   40
+  ],
+  "air": [
+   120,
+   220,
+   240
+  ],
+  "water": [
+   110,
+   180,
+   255
+  ],
+  "supply": [
+   120,
+   220,
+   120
+  ],
+  "zero": [
+   255,
+   80,
+   80
+  ],
+  "scratching": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "A monstrous sandstorm is coming in 21 days, and it will rage for a month.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.3,
+      "ash": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have a strict budget to protect your family of 4 before zero hour.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: SEAL. Flying grit will shatter normal glass and tear through siding.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Seal every seam with thick yellow insulation and board up all exterior windows.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "insulation": true,
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 22000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Step two: AIR. Swirling dust will choke the power grid and smother your lungs.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Install industrial air conditioning units and a heavy yellow generator in the basement.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ac": true,
+      "generator": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 30000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step three: WATER. Municipal pipes outside will clog with dry sediment within hours.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Drill a deep private well and fill blue reserve tanks in the basement.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 21000
+    },
+    {
+     "type": "days",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "text": "Step four: SUPPLY. You cannot step outside into the blinding sand for 30 days.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Stock up months of canned food and set up entertainment for your kids.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "fun": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 11000
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. An apocalyptic wall of dust swallows the sun and buries the house.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.9,
+      "ash": 1.0,
+      "night": 0.5
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "On day 14, something heavy scratches furiously at the buried front door.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "2:15",
+    "sub": "DAY 14"
+   },
+   "events": []
+  },
+  {
+   "text": "The outdoor camera shows a battered humanoid figure wearing an antique diving helmet.",
+   "cam": "door",
+   "events": []
+  },
+  {
+   "text": "Would you open the door to let them in?",
+   "cam": "wide",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN DOOR",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "KEEP SEALED",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHAT IF AN ICE AGE BEGAN TOM"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "topic": "a sandstorm that lasts a month",
+ "list_title": "THE PLAN",
+ "model": "gemini-flash-latest"
+}

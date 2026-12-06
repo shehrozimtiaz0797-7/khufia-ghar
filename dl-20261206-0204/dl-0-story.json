@@ -1,0 +1,302 @@
+{
+ "title": "You Have 30 Days to Survive a Giant Spider Swarm",
+ "description": "Billions of massive mutant spiders are invading in 30 days.\nCan this fortified family home survive the eight-legged nightmare?",
+ "tags": [
+  "days left",
+  "survival story",
+  "spider invasion",
+  "giant spiders",
+  "what if",
+  "bunker build",
+  "animation",
+  "shorts",
+  "apocalypse survival",
+  "defend house"
+ ],
+ "days": 30,
+ "budget": 80000,
+ "days_label": "UNTIL SWARM",
+ "steps": [
+  "PERIMETER",
+  "FORTIFY",
+  "BUNKER",
+  "POWER"
+ ],
+ "keywords": {
+  "spiders": [
+   200,
+   140,
+   255
+  ],
+  "budget": [
+   245,
+   196,
+   40
+  ],
+  "fence": [
+   120,
+   220,
+   240
+  ],
+  "bunker": [
+   110,
+   180,
+   255
+  ],
+  "solar": [
+   120,
+   220,
+   120
+  ],
+  "scratching": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "In 30 days, billions of colossal mutant spiders will swarm across the entire continent.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "swarm": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have an 80,000 dollar budget to protect your family of 4 inside this house.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: PERIMETER. Giant arachnids can sprint across open ground in seconds.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You install a tall spiked steel fence and stack heavy reinforced sandbags.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "fence": true,
+      "sandbags": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 24000
+    },
+    {
+     "type": "days",
+     "value": 22
+    }
+   ]
+  },
+  {
+   "text": "Step two: FORTIFY. Massive venomous fangs will shatter standard glass and wooden doors.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You nail thick wooden boards over windows and install outdoor security cameras.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 11000
+    },
+    {
+     "type": "days",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "text": "Step three: BUNKER. If outer defenses fail, your family must retreat underground immediately.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "An airtight steel vault door seals off the underground basement safe room.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 20000
+    },
+    {
+     "type": "days",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "text": "You pack the bunker with canned food supplies and fresh water tanks.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 13000
+    },
+    {
+     "type": "days",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "text": "Step four: POWER. Thick web nests will rapidly snap city power lines outside.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Rooftop solar panels and a basement battery bank guarantee constant emergency electricity.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 9500
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero: millions of giant skittering monsters blot out the sun and attack.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "swarm": 1.0,
+      "night": 0.5
+     }
+    },
+    {
+     "type": "days",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "text": "At midnight, faint scratching noises echo loudly from inside the bedroom air vents.",
+   "cam": "living",
+   "overlay": {
+    "type": "clock",
+    "text": "00:00",
+    "sub": "DAY 31"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you ignite the vents to burn them out?",
+   "cam": "door",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "BURN VENTS",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY QUIET",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHAT IF ACID RAIN MELTS YOUR"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "topic": "a giant spider invasion",
+ "list_title": "THE PLAN",
+ "model": "gemini-flash-latest"
+}

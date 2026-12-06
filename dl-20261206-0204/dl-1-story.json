@@ -1,0 +1,290 @@
+{
+ "title": "You Have 14 Days to Survive a Mega Tsunami",
+ "description": "A colossal 60-meter mega-tsunami is speeding toward your coast.\nCan you fortify your home before the wave strikes?",
+ "tags": [
+  "tsunami",
+  "mega tsunami",
+  "survival",
+  "days left",
+  "what if",
+  "animation",
+  "survival shelter",
+  "bunker build",
+  "apocalypse",
+  "disaster preparation"
+ ],
+ "days": 14,
+ "budget": 85000,
+ "days_label": "UNTIL TSUNAMI",
+ "steps": [
+  "BARRIER",
+  "REFUGE",
+  "POWER",
+  "SUPPLIES"
+ ],
+ "keywords": {
+  "mega-tsunami": [
+   110,
+   180,
+   255
+  ],
+  "barrier": [
+   240,
+   140,
+   40
+  ],
+  "refuge": [
+   245,
+   196,
+   40
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "supplies": [
+   120,
+   220,
+   120
+  ],
+  "underwater": [
+   120,
+   220,
+   240
+  ],
+  "hatch": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "A catastrophic 60-meter mega-tsunami will strike your coastal town in 14 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "flood": 0.1,
+      "rain": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $85,000 and two weeks to protect your family of four.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: BARRIER, because the initial wave surge will shatter ordinary exterior walls.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You build thick sandbag barricades outside and bolt sturdy wooden boards over every window.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "sandbags": true,
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 16000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step two: REFUGE, because powerful torrents will tear through the entire ground floor.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You reinforce the basement with a steel safe door and fully stocked first-aid supplies.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true,
+      "first_aid": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 26000
+    },
+    {
+     "type": "days",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "text": "Step three: POWER, because the regional energy grid will vanish beneath the flood.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "You mount tough rooftop solar panels wired to an emergency battery bank downstairs.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 23000
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Step four: SUPPLIES, because toxic saltwater will permanently contaminate your local drinking water.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "You hoard blue water tanks, endless canned food, and an emergency roof radio antenna.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true,
+      "food": true,
+      "antenna": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 17000
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero: an apocalyptic wall of dark ocean water violently submerges the neighborhood.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "flood": 1.0,
+      "rain": 1.0,
+      "lightning": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Trapped underwater inside your dark bunker, heavy metallic knocking suddenly rattles the hatch.",
+   "cam": "door",
+   "overlay": {
+    "type": "clock",
+    "text": "3:17 ",
+    "sub": "DAY 15"
+   },
+   "events": []
+  },
+  {
+   "text": "Do you open the hatch to check who is out there?",
+   "cam": "basement",
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN HATCH",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY SEALED",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHAT IF AN ASTEROID HITS THE"
+   },
+   "events": [],
+   "pause": 1.5
+  }
+ ],
+ "topic": "a tsunami warning for your coast",
+ "list_title": "THE PLAN",
+ "model": "gemini-flash-latest"
+}
