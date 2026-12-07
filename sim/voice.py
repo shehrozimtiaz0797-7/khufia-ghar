@@ -35,7 +35,15 @@ async def main():
     segs = []
     for i, s in enumerate(story["segments"]):
         p = f"audio/seg{i:02d}.wav"
-        dur, words = await speak(s["text"], p)
+        for attempt in range(6):  # the free voice service sometimes drops a request; wait and try again
+            try:
+                dur, words = await speak(s["text"], p)
+                break
+            except Exception as e:
+                if attempt == 5:
+                    raise
+                print("voice retry", attempt + 1, type(e).__name__)
+                await asyncio.sleep(5 * (attempt + 1))
         segs.append({"dur": round(dur, 3), "words": words, "audio": p})
         print(i, round(dur, 2), len(words), s["text"][:60])
     json.dump({"voice": VOICE, "segments": segs}, open(out, "w"), indent=1)
