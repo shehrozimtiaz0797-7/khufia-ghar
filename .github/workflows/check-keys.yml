@@ -23,4 +23,12 @@ jobs:
             }
             const g = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + process.env.GEMINI_API_KEY);
             console.log("Gemini key:", g.ok ? "OK" : "FAILED " + g.status);
+            if (g.ok) {
+              const ms = ((await g.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent") && /flash/.test(m.name) && !/image|tts|live|audio/.test(m.name)).map(m => m.name);
+              for (const m of ms.slice(0, 4)) {
+                const q = await fetch("https://generativelanguage.googleapis.com/v1beta/" + m + ":generateContent?key=" + process.env.GEMINI_API_KEY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: "Say OK" }] }] }) });
+                console.log("Gemini generate", m, q.ok ? "OK" : "FAILED " + q.status + " " + (await q.text()).slice(0, 160));
+                if (q.ok) break;
+              }
+            }
           })();'
