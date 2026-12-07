@@ -2,6 +2,8 @@ name: Days Left daily (3 Shorts)
 on:
   schedule:
     - cron: "7 22 * * *"   # 06:07 MY: make 3 videos, scheduled to go public that night at 00:30, 02:50, 05:00 MY
+    - cron: "37 0 * * *"   # 08:37 MY backup (GitHub sometimes skips a scheduled run); the guard stops duplicates
+    - cron: "7 3 * * *"    # 11:07 MY second backup
   workflow_dispatch:
     inputs:
       upload: { description: "upload to YouTube (true/false)", default: "false" }
@@ -10,7 +12,30 @@ permissions:
   contents: write
 concurrency: daysleft
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.g.outputs.target }}
+      need: ${{ steps.g.outputs.need }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        name: Which night are we making videos for, and are they already done?
+        run: |
+          git fetch -q --depth 1 origin episodes && git show origin/episodes:dl-history.json > h.json || echo "[]" > h.json
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import json, datetime as d
+          now = d.datetime.now(d.timezone.utc)
+          t = now.replace(hour=16, minute=30, second=0, microsecond=0)
+          t = t if t > now + d.timedelta(minutes=30) else t + d.timedelta(days=1)
+          target = t.date().isoformat()
+          done = [h for h in json.load(open("h.json")) if h.get("publish_date") == target and h.get("video")]
+          print("target=" + target)
+          print("need=" + ("false" if len(done) >= 3 else "true"))
+          EOF
   make:
+    needs: guard
+    if: github.event_name == 'workflow_dispatch' || needs.guard.outputs.need == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -64,11 +89,12 @@ jobs:
         run: |
           mkdir -p out && cp sim/story_today.json out/story.json && cp sim/final.mp4 out/final.mp4
           [ -f sim/uploaded_id.txt ] && cp sim/uploaded_id.txt out/ || true
+          echo "${{ needs.guard.outputs.target }}" > out/publish_date.txt
       - uses: actions/upload-artifact@v4
         with: { name: "dl-${{ matrix.slot }}", path: out, retention-days: 7 }
   record:
-    needs: make
-    if: always()
+    needs: [guard, make]
+    if: always() && needs.make.result != 'skipped'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -87,7 +113,8 @@ jobs:
               slot = p.split("/")[1]
               st = json.load(open(p))
               vid = open(os.path.dirname(p) + "/uploaded_id.txt").read().strip() if os.path.exists(os.path.dirname(p) + "/uploaded_id.txt") else ""
-              h.append({"date": datetime.date.today().isoformat(), "slot": slot, "topic": st.get("topic"), "title": st.get("title"), "video": vid})
+              pd = open(os.path.dirname(p) + "/publish_date.txt").read().strip() if os.path.exists(os.path.dirname(p) + "/publish_date.txt") else ""
+              h.append({"date": datetime.date.today().isoformat(), "publish_date": pd, "slot": slot, "topic": st.get("topic"), "title": st.get("title"), "video": vid})
               shutil.copy(p, f"wt/{D}/{slot}-story.json")
               if not vid:  # not uploaded: keep the video for review
                   shutil.copy(os.path.dirname(p) + "/final.mp4", f"wt/{D}/{slot}.mp4")
