@@ -29,7 +29,7 @@ jobs:
           t = now.replace(hour=16, minute=30, second=0, microsecond=0)
           t = t if t > now + d.timedelta(minutes=30) else t + d.timedelta(days=1)
           target = t.date().isoformat()
-          done = [h for h in json.load(open("h.json")) if h.get("publish_date") == target and h.get("video")]
+          done = [h for h in json.load(open("h.json")) if h.get("video") and (h.get("publish_date") or h.get("date")) == target]
           print("target=" + target)
           print("need=" + ("false" if len(done) >= 3 else "true"))
           EOF
