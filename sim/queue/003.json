@@ -1,0 +1,235 @@
+{
+ "topic": "a total power blackout for one year",
+ "title": "You Have 30 Days Before The Power Goes Out For A Year",
+ "description": "The whole country loses electricity for 1 year, starting in 30 days. You have $70,000.",
+ "tags": [
+  "blackout",
+  "power outage",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 30,
+ "budget": 70000,
+ "days_label": "UNTIL BLACKOUT",
+ "steps": [
+  "POWER",
+  "WATER",
+  "HEAT",
+  "SAFETY"
+ ],
+ "keywords": {
+  "blackout": "red",
+  "power": "yellow",
+  "30": "red",
+  "year": "orange",
+  "water": "blue",
+  "heat": "orange",
+  "safety": "purple"
+ },
+ "segments": [
+  {
+   "text": "In 30 days the power grid shuts down, and it stays off for a whole year.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $70,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "Step one: power. No fridge, no lights, no phone. You need your own electricity.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Solar panels go on the roof, and a wall of batteries goes in the basement.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 21000
+    },
+    {
+     "type": "days",
+     "value": 25
+    }
+   ]
+  },
+  {
+   "text": "Step two: water. City pumps need electricity, so the taps will stop.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You fill three big tanks and drill a well with a hand pump.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true,
+      "well": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 16000
+    },
+    {
+     "type": "days",
+     "value": 19
+    }
+   ]
+  },
+  {
+   "text": "Step three: heat. Winter comes, and gas heaters won't start without power.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "A wood stove in the basement and walls full of insulation.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "stove": true,
+      "insulation": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "text": "Step four: safety. In the dark, some people get desperate.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "A strong fence around the yard and cameras on every wall.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "fence": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "text": "Day zero. At 8 p.m. every light in the city goes out at the same second.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "night": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "Your house is the only one with lights on. Every neighbour can see it.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "At midnight, someone knocks: a mother with two kids asking to come in.",
+   "cam": "door",
+   "events": [],
+   "overlay": {
+    "type": "clock",
+    "text": "0:00",
+    "sub": "DAY 1"
+   }
+  },
+  {
+   "text": "Do you let them in?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     "LET THEM IN",
+     "SAY NO"
+    ],
+    "next": "NEXT: WHO ELSE SAW THE LIGHTS?"
+   }
+  }
+ ]
+}
