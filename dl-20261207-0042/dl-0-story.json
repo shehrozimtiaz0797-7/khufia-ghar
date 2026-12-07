@@ -1,0 +1,344 @@
+{
+ "topic": "a zombie outbreak in your town",
+ "title": "You Have 21 Days Before Zombies Reach Your House",
+ "description": "A zombie outbreak is spreading toward your town. You have 21 days and $90,000 to protect your family.",
+ "tags": [
+  "zombie outbreak",
+  "zombie apocalypse",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 21,
+ "budget": 90000,
+ "days_label": "UNTIL ZOMBIES",
+ "steps": [
+  "WALLS",
+  "WATER",
+  "FOOD",
+  "POWER"
+ ],
+ "keywords": {
+  "zombie": [
+   120,
+   220,
+   120
+  ],
+  "zombies": [
+   120,
+   220,
+   120
+  ],
+  "21": [
+   255,
+   80,
+   80
+  ],
+  "days": [
+   255,
+   80,
+   80
+  ],
+  "walls": [
+   240,
+   140,
+   40
+  ],
+  "water": [
+   110,
+   180,
+   255
+  ],
+  "food": [
+   120,
+   220,
+   120
+  ],
+  "power": [
+   245,
+   196,
+   40
+  ],
+  "knock": [
+   255,
+   80,
+   80
+  ]
+ },
+ "segments": [
+  {
+   "text": "A zombie outbreak is spreading from city to city, and it reaches your town in 21 days.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "zombies": 2,
+      "night": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $90,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    },
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "show_list": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Step one: walls. Zombies can't climb, but they push, and they never get tired.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "So you put a steel spiked fence around the whole yard.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "fence": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 16000
+    },
+    {
+     "type": "days",
+     "value": 18
+    }
+   ]
+  },
+  {
+   "text": "Then you nail thick boards over every window and the front door.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 4000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Step two: water. The city water will stop when the workers stop coming.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "So you drill your own well right under the basement.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 17000
+    },
+    {
+     "type": "days",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "text": "Step three: food. You will never go to a shop again.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "You fill the basement with one year of canned food.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "text": "Step four: power. Lights keep the family calm, and noise brings zombies, so no loud generator.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Quiet solar panels go on the roof, with a wall of batteries downstairs.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 27000
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Then cameras on every wall, so you can see them before they see you.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 9000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero. The first zombies walk out of the trees and stop at your fence.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "zombies": 8,
+      "night": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "text": "Two weeks later, at 4 a.m., someone knocks and whispers your name.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 1.0
+     }
+    }
+   ],
+   "overlay": {
+    "type": "clock",
+    "text": "4:00",
+    "sub": "DAY 14"
+   }
+  },
+  {
+   "text": "Do you open the door?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     [
+      "OPEN IT",
+      [
+       60,
+       170,
+       90
+      ]
+     ],
+     [
+      "STAY QUIET",
+      [
+       210,
+       50,
+       50
+      ]
+     ]
+    ],
+    "next": "NEXT: WHO KNEW YOUR NAME?"
+   },
+   "pause": 1.5
+  }
+ ],
+ "list_title": "THE PLAN",
+ "model": "queue"
+}
