@@ -108,7 +108,10 @@ def ver(m):
     return float(v[0]) if v else 0.0
 
 
-ALL = models()
+try:
+    ALL = models()
+except Exception as e:
+    print("cannot list Gemini models:", e); ALL = []
 TEXTS = ["gemini-flash-latest"] + sorted([m for m in ALL if "flash" in m and not any(x in m for x in ("tts", "image", "live", "audio", "embed"))],
                                           key=lambda m: (-ver(m), "lite" in m, "preview" in m))
 TEXTS = [m for m in TEXTS if m in ALL]
@@ -235,8 +238,26 @@ def check(st):
     return ok, dict(segments=n, words=words, steps=steps, props=sorted(props))
 
 
+def from_queue():
+    """Stories written ahead of time (sim/queue/*.json), used when Gemini is not available."""
+    import glob
+    used = {h.get("topic") for h in history}
+    fresh = [p for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "queue", "*.json")))
+             if json.load(open(p)).get("topic") not in used]
+    if not fresh:
+        raise SystemExit("Gemini unavailable and the story queue is empty")
+    p = fresh[slot % len(fresh)]
+    print("using queued story", p)
+    return json.load(open(p)), "queue"
+
+
 for attempt in range(3):
-    raw, model = ask(PROMPT)
+    try:
+        raw, model = ask(PROMPT)
+    except SystemExit as e:
+        print("Gemini failed:", e)
+        raw, model = from_queue()
+        topic = raw.get("topic", topic)
     raw["topic"] = topic
     try:
         st = fix(raw)
