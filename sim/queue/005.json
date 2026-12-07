@@ -1,0 +1,258 @@
+{
+ "topic": "a giant flood hitting your street",
+ "title": "You Have 14 Days Before A Giant Flood Hits Your Street",
+ "description": "The river will flood your whole street in 14 days. You have $60,000 to save your house and family.",
+ "tags": [
+  "flood",
+  "flood survival",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 14,
+ "budget": 60000,
+ "days_label": "UNTIL FLOOD",
+ "steps": [
+  "WALLS",
+  "POWER",
+  "WATER",
+  "FOOD"
+ ],
+ "keywords": {
+  "flood": "blue",
+  "river": "blue",
+  "14": "red",
+  "days": "red",
+  "walls": "orange",
+  "power": "yellow",
+  "water": "blue",
+  "food": "green"
+ },
+ "segments": [
+  {
+   "text": "Heavy rain is coming, and in 14 days the river will flood your whole street.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "rain": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $60,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "Step one: walls. Water finds every small hole.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You stack a wall of sandbags around the whole house.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "sandbags": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 9000
+    },
+    {
+     "type": "days",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "text": "Then thick boards over the doors and the low windows.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 4000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step two: power. The street will lose electricity the moment the water comes.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "Solar panels on the roof and batteries upstairs, high above the water.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 20000
+    },
+    {
+     "type": "days",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "text": "Step three: water. Flood water is full of dirt and sickness, so you can't drink it.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You fill big water tanks and keep them sealed.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 8000
+    },
+    {
+     "type": "days",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "text": "Step four: food. Shops will be under water for weeks.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "One month of canned food and a radio antenna on the roof.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "antenna": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "text": "Day zero. Brown water rushes down the street and climbs up your sandbags.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "flood": 0.8,
+      "lightning": true,
+      "night": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "text": "At 1 a.m., you hear a boat outside, and a voice shouts that rescue is leaving now.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 1.0
+     }
+    }
+   ],
+   "overlay": {
+    "type": "clock",
+    "text": "1:00",
+    "sub": "DAY 2"
+   }
+  },
+  {
+   "text": "Do you get in the boat?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     "GET IN",
+     "STAY HOME"
+    ],
+    "next": "NEXT: WAS IT REALLY RESCUE?"
+   }
+  }
+ ]
+}
