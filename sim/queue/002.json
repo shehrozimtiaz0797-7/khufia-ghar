@@ -1,0 +1,251 @@
+{
+ "topic": "an alien ship arriving over your house",
+ "title": "What If An Alien Ship Parked Above Your House?",
+ "description": "A giant alien ship will stop right above your house in 30 days. You have $120,000 to get ready.",
+ "tags": [
+  "alien invasion",
+  "ufo",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 30,
+ "budget": 120000,
+ "days_label": "UNTIL ARRIVAL",
+ "steps": [
+  "HIDE",
+  "POWER",
+  "FOOD",
+  "SIGNAL"
+ ],
+ "keywords": {
+  "alien": "green",
+  "ship": "green",
+  "30": "red",
+  "days": "red",
+  "hide": "purple",
+  "power": "yellow",
+  "food": "green",
+  "signal": "cyan"
+ },
+ "segments": [
+  {
+   "text": "Scientists found an alien ship, and in 30 days it will stop right above your house.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ufo": true,
+      "night": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $120,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "Step one: hide. Nobody knows what the ship wants, so you need a safe room.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "You build a steel vault door in the basement, strong enough to stop a truck.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "safe_door": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 26000
+    },
+    {
+     "type": "days",
+     "value": 26
+    }
+   ]
+  },
+  {
+   "text": "Then you cover every window with thick boards so no light gets out.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 3000
+    },
+    {
+     "type": "days",
+     "value": 24
+    }
+   ]
+  },
+  {
+   "text": "Step two: power. Electronics near the ship stop working, so the grid will die.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You put a big diesel generator in the basement, with fuel for one year.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "generator": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 24000
+    },
+    {
+     "type": "days",
+     "value": 18
+    }
+   ]
+  },
+  {
+   "text": "Step three: food. Nobody will leave their house for months.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Canned food for one year, and an indoor garden under purple lights.",
+   "cam": "garden",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "garden": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 25000
+    },
+    {
+     "type": "days",
+     "value": 11
+    }
+   ]
+  },
+  {
+   "text": "Step four: signal. You need to know what the rest of the world is doing.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "A big radio antenna on the roof and cameras on every wall.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "antenna": true,
+      "cameras": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 37000
+    },
+    {
+     "type": "days",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "text": "Day zero. The sky goes dark, and a green light starts scanning every house.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "night": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "text": "At 2 a.m., the radio turns on by itself and says one word: hello.",
+   "cam": "door",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 1.0
+     }
+    }
+   ],
+   "overlay": {
+    "type": "clock",
+    "text": "2:00",
+    "sub": "DAY 1"
+   }
+  },
+  {
+   "text": "Do you answer it?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     "ANSWER",
+     "STAY SILENT"
+    ],
+    "next": "NEXT: WHAT DID THEY WANT?"
+   }
+  }
+ ]
+}
