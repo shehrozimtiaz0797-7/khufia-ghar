@@ -1,0 +1,251 @@
+{
+ "topic": "a deadly heatwave for two months",
+ "title": "You Have 20 Days Before A 50°C Heatwave Hits",
+ "description": "A record heatwave of 50°C will last 2 months, starting in 20 days. You have $75,000.",
+ "tags": [
+  "heatwave",
+  "extreme heat",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 20,
+ "budget": 75000,
+ "days_label": "UNTIL HEATWAVE",
+ "steps": [
+  "POWER",
+  "WATER",
+  "FOOD",
+  "SAFETY"
+ ],
+ "keywords": {
+  "heatwave": "red",
+  "heat": "red",
+  "50": "red",
+  "20": "red",
+  "days": "red",
+  "power": "yellow",
+  "water": "blue",
+  "food": "green",
+  "safety": "purple"
+ },
+ "segments": [
+  {
+   "text": "In 20 days a heatwave arrives: 50 degrees every day, for two whole months.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "heat": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $75,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "Step one: power. Everyone runs air conditioning, so the grid will fail.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "Solar panels on the roof and a wall of batteries in the cool basement.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true,
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 24000
+    },
+    {
+     "type": "days",
+     "value": 16
+    }
+   ]
+  },
+  {
+   "text": "Then insulation in every wall, so the heat stays outside.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "insulation": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 9000
+    },
+    {
+     "type": "days",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "text": "Step two: water. Pipes run dry when the whole city is thirsty.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You drill a well and fill big tanks in the basement.",
+   "cam": "well",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "well": true,
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 18000
+    },
+    {
+     "type": "days",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "text": "Step three: food. Shops lose power, and fresh food goes bad in hours.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "text": "Canned food for three months and an indoor garden under lights.",
+   "cam": "garden",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "garden": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 14000
+    },
+    {
+     "type": "days",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "text": "Step four: safety. Heat makes people sick fast.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "A first-aid room downstairs with cold packs and salt water.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "first_aid": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 7000
+    },
+    {
+     "type": "days",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "text": "Day zero. The air feels like an oven, and the street is completely empty.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "heat": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "text": "Ten days later, at 3 p.m., your neighbour's power dies, and they knock with a baby.",
+   "cam": "door",
+   "events": [],
+   "overlay": {
+    "type": "clock",
+    "text": "15:00",
+    "sub": "DAY 10"
+   }
+  },
+  {
+   "text": "Do you let them into your cool basement?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     "LET THEM IN",
+     "SAY NO"
+    ],
+    "next": "NEXT: WHO ELSE WILL COME?"
+   }
+  }
+ ]
+}
