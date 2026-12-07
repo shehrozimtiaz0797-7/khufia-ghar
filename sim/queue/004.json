@@ -1,0 +1,256 @@
+{
+ "topic": "a volcano erupting near your town",
+ "title": "A Volcano Will Erupt Next To Your House In 25 Days",
+ "description": "Scientists say the volcano near your town erupts in 25 days. You have $80,000 to keep your family safe.",
+ "tags": [
+  "volcano eruption",
+  "volcanic ash",
+  "survival story",
+  "what would you do",
+  "days left"
+ ],
+ "days": 25,
+ "budget": 80000,
+ "days_label": "UNTIL ERUPTION",
+ "steps": [
+  "ROOF",
+  "AIR",
+  "WATER",
+  "FOOD"
+ ],
+ "keywords": {
+  "volcano": "red",
+  "ash": "orange",
+  "25": "red",
+  "days": "red",
+  "roof": "orange",
+  "air": "cyan",
+  "water": "blue",
+  "food": "green"
+ },
+ "segments": [
+  {
+   "text": "The volcano behind your town will erupt in 25 days, and the wind blows toward your house.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "ash": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "You have $80,000, a normal house, and a family of 4.",
+   "cam": "living",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "family": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Here's the plan.",
+   "cam": "house",
+   "events": []
+  },
+  {
+   "text": "Step one: roof. Wet ash is as heavy as concrete, and it breaks roofs.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "step",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "text": "So you put strong steel beams under the roof and solar panels on top.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "solar": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 22000
+    },
+    {
+     "type": "days",
+     "value": 21
+    }
+   ]
+  },
+  {
+   "text": "Step two: air. Ash in your lungs is like breathing broken glass.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "step",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "text": "You seal every window with thick boards and tape every gap.",
+   "cam": "house",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "boards": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 5000
+    },
+    {
+     "type": "days",
+     "value": 18
+    }
+   ]
+  },
+  {
+   "text": "Then you put a wall of batteries in the basement to run air filters for months.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "battery": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 15000
+    },
+    {
+     "type": "days",
+     "value": 13
+    }
+   ]
+  },
+  {
+   "text": "Step three: water. Ash falls into rivers and makes the city water dirty.",
+   "cam": "pipe",
+   "events": [
+    {
+     "type": "step",
+     "n": 2
+    },
+    {
+     "type": "set",
+     "values": {
+      "pipe_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "You fill three big tanks in the basement with clean water.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "tanks": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 12000
+    },
+    {
+     "type": "days",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "text": "Step four: food. Roads will be closed under ash for weeks.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "step",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "text": "Six months of canned food, and a first-aid room for burns.",
+   "cam": "basement",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "food": true,
+      "first_aid": true
+     }
+    },
+    {
+     "type": "spend",
+     "amount": 19000
+    },
+    {
+     "type": "days",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "text": "Day zero. A huge boom shakes the windows, and the sky turns grey at noon.",
+   "cam": "wide",
+   "events": [
+    {
+     "type": "days",
+     "value": 0
+    },
+    {
+     "type": "set",
+     "values": {
+      "ash": 1.0,
+      "night": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "text": "Three days later, at 5 a.m., you hear the roof start to crack.",
+   "cam": "roof",
+   "events": [
+    {
+     "type": "set",
+     "values": {
+      "night": 0.9
+     }
+    }
+   ],
+   "overlay": {
+    "type": "clock",
+    "text": "5:00",
+    "sub": "DAY 3"
+   }
+  },
+  {
+   "text": "Do you climb up and clear it?",
+   "cam": "wide",
+   "events": [],
+   "overlay": {
+    "type": "choice",
+    "options": [
+     "CLIMB UP",
+     "STAY INSIDE"
+    ],
+    "next": "NEXT: WILL THE ROOF HOLD?"
+   }
+  }
+ ]
+}
