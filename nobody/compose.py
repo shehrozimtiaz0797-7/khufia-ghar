@@ -107,13 +107,14 @@ yy, xx = np.mgrid[0:H, 0:W]
 r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
 VIG = np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6
 rng = np.random.default_rng(3)
+GRAIN = [rng.normal(0, 3.0, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1).astype(np.float32) for _ in range(6)]  # few fixed grain frames: cheaper + smaller file
 
 
 def finish(im, dark=False):
     a = np.asarray(im.convert("RGB"), np.float32)
     v = VIG * (0.75 if dark else 0.5)
     a *= (1 - v)[..., None]
-    a += rng.normal(0, 5.5, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
+    a += GRAIN[rng.integers(0, len(GRAIN))]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
@@ -332,7 +333,7 @@ with wave.open(f"{work}/mix.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix * 32767).astype(np.int16).tobytes())
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{work}/out/%05d.jpg", "-i", f"{work}/mix.wav",
-                "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
                 "-r", "30", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart",
                 f"{work}/final.mp4"], check=True)
 print("final", round(dur, 1), "s", os.path.getsize(f"{work}/final.mp4") // 1024, "KB")
