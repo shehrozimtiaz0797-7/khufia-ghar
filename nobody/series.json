@@ -1,0 +1,22 @@
+{
+ "name": "ROOM 214",
+ "bible": {
+  "premise": "You are a student stuck in after-school detention in Room 214. Your teacher Mr. Harlow stepped out and never came back. Something that is NOT Mr. Harlow is walking the empty school, knocking on doors and copying voices. The doors are locked, the windows will not open, phones have one bar at most, and the clock keeps stopping at 4:00.",
+  "you": "the viewer, a student in detention. Never named.",
+  "maya": "your best friend, texts you from somewhere else in the building (she got locked in too, in the library). Smart, scared, types fast in lowercase.",
+  "mr_harlow": "the real teacher. Missing. Maya says he left school an hour ago.",
+  "it": "a tall dark shape with glowing white eyes. It copies voices of people you know. It can only get in if you open the door yourself. Rules are discovered slowly (e.g. it cannot cross light, it hates the school bell, it knows your name).",
+  "tone": "slow-burn suspense, rules, texts, knocks, voices; each part reveals one new thing and ends on a cliffhanger",
+  "long_arc": "parts 1-10: survive in Room 214 and learn the rules; later: Maya's plan to reach each other and escape before midnight"
+ },
+ "cast": {
+  "N": {"voice": "en-US-AndrewNeural", "rate": "+6%", "pitch": "-2Hz", "color": [255, 255, 255], "role": "narrator speaking to 'you'"},
+  "HALL": {"voice": "en-US-RogerNeural", "rate": "-18%", "pitch": "-22Hz", "color": [120, 210, 255], "muffle": true, "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"},
+  "SPEAKER": {"voice": "en-US-RogerNeural", "rate": "-12%", "pitch": "-14Hz", "color": [255, 70, 70], "radio": true, "role": "the school loudspeaker (also it)"},
+  "MAYA": {"voice": "en-US-AnaNeural", "rate": "+6%", "pitch": "+0Hz", "color": [255, 214, 70], "muffle": true, "role": "Maya on a quiet phone call (use rarely, mostly she texts)"}
+ },
+ "tags": ["horror story", "scary stories", "pov", "animated horror", "suspense", "room 214", "detention", "dont open the door", "story parts", "nobody leaves"],
+ "parts": [
+  {"part": 1, "title": "Don't Open The Door", "summary": "In detention in Room 214, Maya texts you not to open the door because Mr. Harlow left school an hour ago. Someone knocks using Mr. Harlow's voice, and two glowing eyes are already staring through the little door window."}
+ ]
+}
