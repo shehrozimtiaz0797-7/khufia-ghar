@@ -1,0 +1,87 @@
+{
+ "part": 5,
+ "title": "It's Not Outside Anymore",
+ "summary": "Maya calls and whispers that it is on the stairs, and that the school bell scares it away. The bell control is in the office down the hall, but to get there you would have to open the door.",
+ "segments": [
+  {
+   "who": "N",
+   "text": "It's not outside your door anymore.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:09 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "The hallway is silent. Too silent.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "MAYA",
+   "text": "I can hear it. It's on the stairs, near the library.",
+   "cam": "pov_desk",
+   "light": "dark",
+   "tag": "MAYA \u00b7 PHONE CALL"
+  },
+  {
+   "who": "N",
+   "text": "Then she sends the second rule.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:09",
+    "msgs": [
+     [
+      "in",
+      "RULE 2: IT HATES THE SCHOOL BELL"
+     ],
+     [
+      "in",
+      "the bell makes it go away"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "The bell button is in the office. At the end of the hallway.",
+   "cam": "hall_long",
+   "light": "dark"
+  },
+  {
+   "who": "N",
+   "text": "You'd have to open the door.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ]
+  },
+  {
+   "who": "HALL",
+   "text": "Go on. Open it.",
+   "cam": "door_window_close",
+   "light": "dark",
+   "tag": "FROM THE HALLWAY",
+   "acts": {
+    "FIGURE": "window"
+   },
+   "sfx": [
+    "hit"
+   ]
+  }
+ ]
+}
