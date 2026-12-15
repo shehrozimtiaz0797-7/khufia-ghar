@@ -1,0 +1,97 @@
+name: Nobody Leaves (story part -> 3D render -> video)
+on:
+  workflow_dispatch:
+    inputs:
+      story: { description: "story json", default: "nobody/stories/s01e01.json" }
+      mode: { description: "preview (stills only) or full", default: "full" }
+      samples: { description: "cycles samples", default: "12" }
+permissions:
+  contents: write
+concurrency: nobody
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install -q --break-system-packages edge-tts
+      - name: Voices with word timings
+        run: python3 nobody/voice.py ${{ inputs.story }} work
+      - uses: actions/upload-artifact@v4
+        with: { name: work, path: work, retention-days: 3 }
+
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/cache@v4
+        with: { path: blender-4.2.3-linux-x64, key: blender-4.2.3 }
+      - name: Blender 4.2 LTS
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null
+          if [ ! -x blender-4.2.3-linux-x64/blender ]; then
+            F=blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/$F; do
+              for t in 1 2; do curl -fsSL --retry 3 -o $F "$u" && xz -t $F && break 2; sleep 5; done
+            done
+            tar -xJf $F && rm $F
+          fi
+          echo "$PWD/blender-4.2.3-linux-x64" >> $GITHUB_PATH
+      - name: Preview stills (shard 0 only)
+        if: inputs.mode == 'preview'
+        run: |
+          [ "${{ matrix.shard }}" = "0" ] || exit 0
+          blender -b -P nobody/scene.py -- ${{ inputs.story }} work/timing.json frames --preview 2>&1 | grep -E "Error|Traceback|DONE|line [0-9]" | tail -40
+          ls frames
+      - name: Render my slice
+        if: inputs.mode != 'preview'
+        run: |
+          R=$(python3 -c "
+          import json; d=json.load(open('work/timing.json')); fps=d.get('fps',24)
+          t=sum(max(int((s['dur']+s['pause'])*fps),fps) for s in d['segments']); n=16; k=${{ matrix.shard }}
+          print(1+t*k//n, t*(k+1)//n)")
+          echo "range $R"
+          time blender -b -P nobody/scene.py -- ${{ inputs.story }} work/timing.json frames --range $R --samples ${{ inputs.samples || 12 }} 2>&1 | grep -E "Error|Traceback|DONE|Saved: .*0(0|5)0\." | tail -40
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.shard }}", path: frames, retention-days: 2, if-no-files-found: ignore }
+
+  compose:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+      - name: Tools + font (Poppins, OFL)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          python3 -m pip install -q --break-system-packages numpy pillow
+          mkdir -p nobody/fonts
+          curl -fsSL -o nobody/fonts/Poppins-ExtraBold.ttf "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf" || true
+      - name: Compose
+        if: inputs.mode != 'preview'
+        run: python3 nobody/compose.py ${{ inputs.story }} work frames
+      - name: Save to the nobody-out branch (review only, not uploaded)
+        run: |
+          S=$(basename ${{ inputs.story }} .json)
+          D=$S-${{ inputs.mode }}-$(date -u +%Y%m%d-%H%M)
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && (git clone -q --depth 1 -b nobody-out "$U" wt || (mkdir wt && cd wt && git init -q -b nobody-out && git remote add origin "$U"))
+          mkdir -p /tmp/wt/$D
+          cd $GITHUB_WORKSPACE
+          if [ "${{ inputs.mode }}" = "preview" ]; then cp frames/shot_*.png /tmp/wt/$D/; else cp work/final.mp4 work/thumb.jpg work/timing.json /tmp/wt/$D/; fi
+          cd /tmp/wt && git add $D && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$D" && git push -q origin HEAD:nobody-out
+          echo "saved $D"
