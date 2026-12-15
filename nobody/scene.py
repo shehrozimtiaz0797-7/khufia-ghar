@@ -777,6 +777,10 @@ for i, (s, tm) in enumerate(zip(segs, tim)):
     marks.append((f0, f1))
     f = f1 + 1
 scn.frame_start, scn.frame_end = 1, f - 1
+_fa = CAST["FIGURE"]["root"].animation_data
+for fc in (_fa.action.fcurves if _fa and _fa.action else []):
+    for kp in fc.keyframe_points:
+        kp.interpolation = "CONSTANT"  # it appears/disappears at cuts, never slides
 for o in list(L.values()):
     ad = o.data.animation_data
     if ad and ad.action:
