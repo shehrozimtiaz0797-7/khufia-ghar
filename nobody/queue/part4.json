@@ -1,0 +1,117 @@
+{
+ "part": 4,
+ "title": "A Message From No One",
+ "summary": "Every phone in the school gets the same message: open the door. The speaker says detention is over, but the clock is stuck at four, and Maya says it is not outside your door anymore.",
+ "segments": [
+  {
+   "who": "N",
+   "text": "It copied Maya's voice. Perfectly.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:06 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "Then your phone buzzes. Unknown number.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "buzz"
+   ],
+   "phone": {
+    "from": "Unknown",
+    "clock": "4:06",
+    "msgs": [
+     [
+      "in",
+      "open the door"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Again. And again.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Unknown",
+    "clock": "4:06",
+    "msgs": [
+     [
+      "in",
+      "open the door"
+     ],
+     [
+      "in",
+      "open the door"
+     ],
+     [
+      "in",
+      "OPEN THE DOOR"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "SPEAKER",
+   "text": "Room 214. Detention is over. You may leave now.",
+   "cam": "pov_desk",
+   "light": "flicker",
+   "tag": "SCHOOL SPEAKER",
+   "sfx": [
+    "pa"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "But the clock still says four o'clock.",
+   "cam": "clock",
+   "light": "dark",
+   "clock": [
+    4,
+    0
+   ],
+   "sfx": [
+    "clock"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Then a text from the real Maya.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding",
+    "hit"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:07",
+    "msgs": [
+     [
+      "in",
+      "wait"
+     ],
+     [
+      "in",
+      "its not outside ur door anymore"
+     ],
+     [
+      "in",
+      "where did it go??"
+     ]
+    ]
+   }
+  }
+ ]
+}
