@@ -1,0 +1,183 @@
+name: Nobody Leaves daily (3 POV Shorts)
+on:
+  schedule:
+    - cron: "7 12 * * *"    # 20:07 MY: write + render 3 parts; they go public 23:00 MY, 09:00 MY and 13:00 MY (Empire Maps slots)
+    - cron: "41 13 * * *"   # 21:41 MY backup if GitHub skipped the first; the guard stops duplicates
+  workflow_dispatch:
+    inputs:
+      parts: { description: "how many new parts", default: "3" }
+      upload: { description: "upload to YouTube (true/false)", default: "true" }
+      first_video: { description: "optional folder on nobody-out to post first (an already made part)", default: "" }
+permissions:
+  contents: write
+concurrency: nobody-daily
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      need: ${{ steps.g.outputs.need }}
+      batch: ${{ steps.g.outputs.batch }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        name: Already made for this batch?
+        run: |
+          (git fetch -q --depth 1 origin nobody-out && git show origin/nobody-out:nl-history.json > h.json) || echo "[]" > h.json
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import json, datetime as d
+          now = d.datetime.now(d.timezone.utc)
+          t = now.replace(hour=15, minute=0, second=0, microsecond=0)
+          t = t if t > now + d.timedelta(minutes=10) else t + d.timedelta(days=1)
+          b = t.date().isoformat()
+          done = [h for h in json.load(open("h.json")) if h.get("batch") == b and h.get("video")]
+          print("batch=" + b)
+          print("need=" + ("false" if done and "${{ github.event_name }}" == "schedule" else "true"))
+          EOF
+      - name: Tools
+        if: steps.g.outputs.need == 'true'
+        run: |
+          python3 -m pip install -q --break-system-packages edge-tts imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - name: Write the next parts (Gemini)
+        if: steps.g.outputs.need == 'true'
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 nobody/writer.py ${{ inputs.parts || 3 }}
+      - name: Voices
+        if: steps.g.outputs.need == 'true'
+        run: |
+          for f in work/p*.json; do k=$(basename $f .json); python3 nobody/voice.py $f work/$k; done
+          ls -R work | head -50
+      - uses: actions/upload-artifact@v4
+        if: steps.g.outputs.need == 'true'
+        with: { name: work, path: work, retention-days: 3 }
+
+  render:
+    needs: write
+    if: needs.write.outputs.need == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3], shard: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/cache@v4
+        with: { path: blender-4.2.3-linux-x64, key: blender-4.2.3 }
+      - name: Blender 4.2 LTS
+        run: |
+          [ -f work/p${{ matrix.part }}.json ] || { echo "no part ${{ matrix.part }}"; exit 0; }
+          timeout 240 sudo apt-get install -y -qq -o Acquire::http::Timeout=20 libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null || echo "apt skipped"
+          if [ ! -x blender-4.2.3-linux-x64/blender ]; then
+            F=blender-4.2.3-linux-x64.tar.xz
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/$F; do
+              for t in 1 2; do curl -fsSL --retry 3 -o $F "$u" && xz -t $F && break 2; sleep 5; done
+            done
+            tar -xJf $F && rm $F
+          fi
+      - name: Render my slice (retries once if Blender crashes)
+        run: |
+          P=work/p${{ matrix.part }}; [ -f $P.json ] || exit 0
+          R=$(python3 -c "
+          import json; d=json.load(open('$P/timing.json')); fps=d.get('fps',24)
+          t=sum(max(int((s['dur']+s['pause'])*fps),fps) for s in d['segments']); n=6; k=${{ matrix.shard }}
+          print(1+t*k//n, t*(k+1)//n)")
+          set -- $R; A=$1; B=$2; echo "frames $A-$B"
+          mkdir -p frames
+          for attempt in 1 2 3; do
+            ./blender-4.2.3-linux-x64/blender -b -P nobody/scene.py -- $P.json $P/timing.json frames --range $A $B --samples 8 > blender.log 2>&1 || true
+            grep -E "Error|Traceback|DONE" blender.log | tail -5
+            have=$(ls frames/f_*.jpg 2>/dev/null | wc -l); echo "have $have of $((B-A+1))"
+            [ "$have" -ge "$((B-A+1))" ] && break
+            # resume where it stopped
+            A=$(python3 -c "import glob;fs=sorted(glob.glob('frames/f_*.jpg'));print(int(fs[-1][-8:-4])+1 if fs else $A)")
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}-${{ matrix.shard }}", path: frames, retention-days: 2, if-no-files-found: ignore }
+
+  compose:
+    needs: [write, render]
+    if: needs.write.outputs.need == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-${{ matrix.part }}-*", path: frames, merge-multiple: true }
+      - name: Tools
+        run: |
+          python3 -m pip install -q --break-system-packages numpy pillow imageio-ffmpeg
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          mkdir -p nobody/fonts
+          curl -fsSL -o nobody/fonts/Poppins-ExtraBold.ttf "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf" || true
+      - name: Compose
+        run: |
+          P=work/p${{ matrix.part }}; [ -f $P.json ] || exit 0
+          python3 nobody/compose.py $P.json $P frames && mkdir -p out && cp $P/final.mp4 out/final.mp4 && cp $P.json out/story.json && cp $P/thumb.jpg out/
+      - uses: actions/upload-artifact@v4
+        with: { name: "final-${{ matrix.part }}", path: out, retention-days: 7, if-no-files-found: ignore }
+
+  publish:
+    needs: [write, compose]
+    if: needs.write.outputs.need == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "final-*", path: finals }
+      - name: Upload with publish times (23:00, 09:00, 13:00 MY)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+          FIRST: ${{ inputs.first_video }}
+          UPLOAD: ${{ inputs.upload || 'true' }}
+        run: |
+          B=${{ needs.write.outputs.batch }}
+          NEXT=$(date -u -d "$B + 1 day" +%F)
+          SLOTS="${B}T15:00:00Z ${NEXT}T01:00:00Z ${NEXT}T05:00:00Z ${NEXT}T09:00:00Z"
+          list=""
+          if [ -n "$FIRST" ]; then
+            git fetch -q --depth 1 origin nobody-out && mkdir -p finals/first && git show origin/nobody-out:$FIRST/final.mp4 > finals/first/final.mp4 && cp nobody/stories/s00_pov_test.json finals/first/story.json && list="finals/first"
+          fi
+          for k in 1 2 3; do [ -f finals/final-$k/final.mp4 ] && list="$list finals/final-$k"; done
+          echo "[]" > new.json
+          i=0
+          for d in $list; do
+            i=$((i+1)); slot=$(echo $SLOTS | cut -d' ' -f$i)
+            if [ "$UPLOAD" = "true" ] && [ -n "$NL_YT_REFRESH_TOKEN" ]; then
+              python3 nobody/upload.py $d/final.mp4 $d/story.json $slot || echo "upload failed for $d"
+            else
+              echo "no upload (token not set yet) for $d"
+            fi
+            python3 - "$d" "$slot" "$B" <<'EOF'
+          import json, os, sys
+          d, slot, b = sys.argv[1:]
+          st = json.load(open(f"{d}/story.json"))
+          vid = open(f"{d}/final.mp4.id").read().strip() if os.path.exists(f"{d}/final.mp4.id") else ""
+          h = json.load(open("new.json")); h.append({"batch": b, "part": st["part"], "title": st["title"], "publishAt": slot, "video": vid})
+          json.dump(h, open("new.json", "w"), indent=1)
+          EOF
+          done
+          cat new.json
+      - name: Save videos + history to nobody-out, series bible to main
+        run: |
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          B=${{ needs.write.outputs.batch }}
+          cd /tmp && git clone -q --depth 1 -b nobody-out "$U" wt
+          cd wt && [ -f nl-history.json ] || echo "[]" > nl-history.json
+          python3 -c "import json;h=json.load(open('nl-history.json'))+json.load(open('$GITHUB_WORKSPACE/new.json'));json.dump(h,open('nl-history.json','w'),indent=1)"
+          for d in $GITHUB_WORKSPACE/finals/final-*; do [ -f $d/final.mp4 ] || continue; p=$(python3 -c "import json;print(json.load(open('$d/story.json'))['part'])"); mkdir -p daily/$B-part$p; cp $d/story.json $d/thumb.jpg daily/$B-part$p/; [ $(stat -c%s $d/final.mp4) -lt 95000000 ] && cp $d/final.mp4 daily/$B-part$p/; done
+          git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "nobody daily $B" && git push -q origin HEAD:nobody-out
+          cd $GITHUB_WORKSPACE && cp work/series.json nobody/series.json
+          git add nobody/series.json && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Nobody Leaves: series progress $B" && (git pull -q --rebase origin main; git push -q origin HEAD:main) || echo "series not pushed"
