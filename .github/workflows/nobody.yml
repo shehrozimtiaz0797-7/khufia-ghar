@@ -16,8 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python3 -m pip install -q --break-system-packages edge-tts
+          python3 -m pip install -q --break-system-packages imageio-ffmpeg && sudo ln -sf "$(python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg && ffmpeg -version | head -1
       - name: Voices with word timings
         run: python3 nobody/voice.py ${{ inputs.story }} work
       - uses: actions/upload-artifact@v4
@@ -37,7 +37,7 @@ jobs:
         with: { path: blender-4.2.3-linux-x64, key: blender-4.2.3 }
       - name: Blender 4.2 LTS
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null
+          timeout 240 sudo apt-get install -y -qq -o Acquire::http::Timeout=20 libxi6 libxkbcommon0 libxxf86vm1 libgl1 libsm6 libxrender1 libxfixes3 >/dev/null || echo "apt skipped"
           if [ ! -x blender-4.2.3-linux-x64/blender ]; then
             F=blender-4.2.3-linux-x64.tar.xz
             for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/$F; do
@@ -77,8 +77,8 @@ jobs:
         with: { pattern: "frames-*", path: frames, merge-multiple: true }
       - name: Tools + font (Poppins, OFL)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           python3 -m pip install -q --break-system-packages numpy pillow
+          python3 -m pip install -q --break-system-packages imageio-ffmpeg && sudo ln -sf "$(python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg && ffmpeg -version | head -1
           mkdir -p nobody/fonts
           curl -fsSL -o nobody/fonts/Poppins-ExtraBold.ttf "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf" || true
       - name: Compose
