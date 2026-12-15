@@ -194,11 +194,17 @@ for i, wy in enumerate((-1.6, 1.4)):
     box(f"window{i}", (-4.43, wy, 1.75), (0.02, 1.6, 1.2), M["window"])
     box(f"window_bar{i}", (-4.41, wy, 1.75), (0.03, 0.05, 1.2), M["white"])
     box(f"window_bar_h{i}", (-4.41, wy, 1.75), (0.03, 1.6, 0.05), M["white"])
+box("rear_wall", (0, -3.5, 1.5), (9.0, 0.15, 3.0), M["wall"])
+box("rear_wall_low", (0, -3.42, 0.45), (9.0, 0.02, 0.9), M["wall_low"])
+box("cork", (-1.0, -3.41, 1.7), (2.6, 0.03, 1.1), mat("cork", (0.6, 0.42, 0.25), 0.9, noise=(30, 0.8)))
+for i, (px, c) in enumerate(((-1.8, (0.9, 0.3, 0.3)), (-1.1, (0.3, 0.6, 0.9)), (-0.3, (0.95, 0.85, 0.3)))):
+    box(f"poster{i}", (px, -3.39, 1.75), (0.45, 0.01, 0.6), mat(f"poster{i}", c, 0.8))
+box("cabinet", (2.6, -3.15, 0.6), (1.6, 0.5, 1.2), M["locker"], bevel=0.01)
 # chalkboard + text
 box("board", (0, 4.42, 1.65), (3.8, 0.04, 1.25), M["board"])
 box("board_frame", (0, 4.43, 1.0), (3.9, 0.08, 0.06), M["wood"])
-text("DETENTION", (0, 4.39, 1.85), 0.32, M["chalk"], rot=(math.pi / 2, 0, math.pi))
-text("3:00 - 4:00   NO TALKING", (0, 4.39, 1.42), 0.17, M["chalk"], rot=(math.pi / 2, 0, math.pi))
+text("DETENTION", (0, 4.39, 1.85), 0.32, M["chalk"])
+text("3:00 - 4:00   NO TALKING", (0, 4.39, 1.42), 0.17, M["chalk"])
 # clock above the board, right side (hands on pivots)
 clk = empty("clock", (2.9, 4.41, 2.4))
 cyl("clock_face", (0, 0, 0), 0.26, 0.04, M["clockface"], rot=(math.pi / 2, 0, 0), parent=clk, verts=40)
@@ -288,17 +294,18 @@ def point(name, loc, energy, color, soft=0.2):
 L = {
     "ceil": area("ceil", (0, 0.6, 2.9), 6.0, 900, (1.0, 0.95, 0.86)),
     "win": area("win", (-4.2, 0.0, 1.8), 3.0, 250, (0.75, 0.85, 1.0), rot=(0, math.radians(90), 0)),
-    "fill": area("fill", (0, -5.5, 2.0), 6.0, 160, (0.8, 0.85, 1.0), rot=(math.radians(75), 0, 0)),
+    "fill": area("fill", (0, -3.2, 2.2), 6.0, 160, (0.8, 0.85, 1.0), rot=(math.radians(75), 0, 0)),
     "hall": area("hall", (5.95, 8.0, 2.9), 4.0, 900, (0.95, 0.97, 1.0)),
     "exit_in": point("exit_in", (4.1, 2.6, 2.3), 0, (1.0, 0.08, 0.05), 0.3),
     "exit_far": point("exit_far", (5.95, 19.4, 2.2), 0, (1.0, 0.08, 0.05), 0.3),
+    "fig_rim": point("fig_rim", (5.95, 16.0, 2.4), 0, (1.0, 0.1, 0.06), 0.4),
     "moon": area("moon", (-4.0, 0.5, 2.0), 3.0, 0, (0.35, 0.45, 1.0), rot=(0, math.radians(90), 0)),
 }
 MODES = {  # light energies + emission strengths
-    "day": dict(ceil=900, win=250, fill=160, hall=900, exit_in=0, exit_far=0, moon=0, panel=6, hall_panel=6, window=2.0, bg=0.25),
-    "evening": dict(ceil=520, win=120, fill=110, hall=600, exit_in=8, exit_far=10, moon=0, panel=4, hall_panel=4, window=0.8, bg=0.12),
-    "flicker": dict(ceil=520, win=60, fill=80, hall=500, exit_in=20, exit_far=20, moon=20, panel=4, hall_panel=3, window=0.4, bg=0.08),
-    "dark": dict(ceil=0, win=0, fill=14, hall=0, exit_in=60, exit_far=70, moon=70, panel=0, hall_panel=0, window=0.25, bg=0.03),
+    "day": dict(fig_rim=0, ceil=900, win=250, fill=160, hall=900, exit_in=0, exit_far=0, moon=0, panel=6, hall_panel=6, window=2.0, bg=0.25),
+    "evening": dict(fig_rim=0, ceil=520, win=120, fill=110, hall=600, exit_in=8, exit_far=10, moon=0, panel=4, hall_panel=4, window=0.8, bg=0.12),
+    "flicker": dict(fig_rim=0, ceil=520, win=60, fill=80, hall=500, exit_in=20, exit_far=20, moon=20, panel=4, hall_panel=3, window=0.4, bg=0.08),
+    "dark": dict(fig_rim=45, ceil=0, win=0, fill=14, hall=0, exit_in=60, exit_far=70, moon=70, panel=0, hall_panel=0, window=0.25, bg=0.03),
 }
 WINDOW_COLOR = {"day": (0.55, 0.7, 1.0), "evening": (1.0, 0.55, 0.3), "flicker": (0.25, 0.3, 0.6), "dark": (0.15, 0.2, 0.5)}
 
@@ -402,11 +409,14 @@ STATE = {
     "NOAH": {"pos": (0.8, -0.48), "face": 180, "sit": True},
     "MAYA": {"pos": (-0.8, -0.48), "face": 180, "sit": True},
     "HARLOW": {"pos": (0.6, 3.5), "face": 0, "sit": False},
-    "FIGURE": {"pos": (5.95, 18.2), "face": 0, "sit": False},
+    "FIGURE": {"pos": (5.95, 14.5), "face": 0, "sit": False},
 }
 for n, st in STATE.items():
     r = CAST[n]["root"]
     r.location = (*st["pos"], 0); r.rotation_euler = Euler((0, 0, math.radians(st["face"])))
+for ex in (-0.075, 0.075):
+    sphere("FIGURE_eye", (ex, -0.2, 0.24), 0.026, mat("fig_eye", (1, 1, 1), 0.2, emit=((1.0, 0.95, 0.85), 18.0)), CAST["FIGURE"]["head"],
+           scale=(1.3, 0.5, 0.7))
 CAST["FIGURE"]["root"].location = (5.95, 40, 0)  # off stage until its shot
 
 
@@ -694,7 +704,7 @@ for i, (s, tm) in enumerate(zip(segs, tim)):
         talk(CAST[s["who"]], f0 + 2, f0 + int(tm["dur"] * FPS))
     fig = CAST["FIGURE"]
     if acts.get("FIGURE") == "stand":
-        place("FIGURE", f0, pos=(5.95, 18.2), face=0)
+        place("FIGURE", f0, pos=(5.95, 14.5), face=0)
         idle("FIGURE", f0, f1, base={})
     else:
         key(fig["root"], "location", f0, Vector((5.95, 60.0, 0)))
