@@ -456,6 +456,10 @@ if STYLE == "pov":
     box("pov_pencil", (1.05, -0.05, 0.76), (0.012, 0.3, 0.012), mat("pencil", (0.95, 0.75, 0.15), 0.8), rot=(0, 0, -0.4))
     box("pov_slip", (0.5, 0.2, 0.756), (0.2, 0.14, 0.004), mat("slip", (1.0, 0.55, 0.6), 0.9), rot=(0, 0, -0.2))
     L["fig_rim"].location = (6.4, 2.6, 2.2)
+    L["fig_rim"].data.color = (0.55, 0.65, 1.0)
+    MODES["dark"].update(exit_in=10, exit_far=20, moon=130, fill=35, fig_rim=60)
+    MODES["flicker"].update(exit_in=6)
+    emis(bpy.data.materials["fig_eye"]).default_value = 7.0
 
 
 def pose(p, f, **a):
@@ -656,11 +660,11 @@ def shot_cam(kind, f0, f1):
         fw = Vector((math.sin(fa), -math.cos(fa), 0))
         a, t, lens = mid + fw * 1.7 + Vector((0, 0, 0.1)), mid - Vector((0, 0, 0.08)), 22
     elif kind == "pov_desk":
-        a, t, lens = Vector((0.8, -0.8, 1.18)), Vector((0.2, 4.4, 1.15)), 13
+        a, t, lens = Vector((0.8, -0.42, 1.12)), Vector((0.2, 4.4, 1.1)), 14
     elif kind == "pov_phone":
-        a, t, lens = Vector((0.8, -0.8, 1.2)), Vector((0.8, 0.35, 0.65)), 15
+        a, t, lens = Vector((0.8, -0.42, 1.15)), Vector((0.8, 0.4, 0.6)), 16
     elif kind == "pov_door":
-        a, t, lens = Vector((0.8, -0.8, 1.18)), Vector((4.5, 2.6, 1.25)), 15
+        a, t, lens = Vector((0.8, -0.42, 1.12)), Vector((4.5, 2.6, 1.25)), 16
     elif kind == "door_window":
         a, t, lens = Vector((2.7, 1.55, 1.45)), Vector((4.5, 2.6, 1.6)), 22
     elif kind == "door_window_close":
