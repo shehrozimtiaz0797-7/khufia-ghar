@@ -30,7 +30,7 @@ jobs:
           t = now.replace(hour=15, minute=0, second=0, microsecond=0)
           t = t if t > now + d.timedelta(minutes=10) else t + d.timedelta(days=1)
           b = t.date().isoformat()
-          done = [h for h in json.load(open("h.json")) if h.get("batch") == b and h.get("video")]
+          done = [h for h in json.load(open("h.json")) if h.get("batch") == b]
           print("batch=" + b)
           print("need=" + ("false" if done and "${{ github.event_name }}" == "schedule" else "true"))
           EOF
