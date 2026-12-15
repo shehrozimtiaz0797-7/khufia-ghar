@@ -1,0 +1,30 @@
+{
+ "style": "pov",
+ "series": "DETENTION",
+ "part": 1,
+ "title": "Don't Open The Door… (Part 1) #shorts",
+ "description": "Detention ends at four. Your teacher left ten minutes ago. Then someone knocks.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #animation #pov",
+ "tags": ["horror story", "scary stories", "pov", "animation", "detention", "dont open the door"],
+ "cast": {
+  "N": {"voice": "en-US-AndrewNeural", "rate": "+6%", "pitch": "-2Hz", "color": [255, 255, 255]},
+  "HALL": {"voice": "en-US-RogerNeural", "rate": "-18%", "pitch": "-22Hz", "color": [120, 210, 255], "muffle": true}
+ },
+ "segments": [
+  {"who": "N", "text": "Detention ends at four. Your teacher stepped out ten minutes ago.",
+   "cam": "pov_desk", "light": "day", "time": {"t": "TUESDAY · 3:52 PM", "s": "Room 214 · Detention"}, "sfx": ["clock"]},
+  {"who": "N", "text": "Then your phone buzzes.",
+   "cam": "pov_phone", "light": "evening", "sfx": ["buzz"],
+   "phone": {"from": "Maya", "clock": "3:53", "msgs": [["in", "are u still in room 214??"]]}},
+  {"who": "N", "text": "It's Maya. Don't open the door. Mr. Harlow left school an hour ago.",
+   "cam": "pov_phone", "light": "evening", "sfx": ["ding"],
+   "phone": {"from": "Maya", "clock": "3:53", "msgs": [["in", "are u still in room 214??"], ["in", "DONT open the door"], ["in", "mr harlow left school an hour ago"]]}},
+  {"who": "N", "text": "And then, someone knocks.",
+   "cam": "pov_door", "light": "flicker", "sfx": ["knock"]},
+  {"who": "HALL", "text": "It's Mr. Harlow. Open the door.",
+   "cam": "pov_door", "light": "flicker", "tag": "FROM THE HALLWAY"},
+  {"who": "N", "text": "You look at the little window in the door.",
+   "cam": "door_window", "light": "dark", "acts": {"FIGURE": "window"}, "sfx": ["drone"]},
+  {"who": "N", "text": "It's already looking at you.",
+   "cam": "door_window_close", "light": "dark", "acts": {"FIGURE": "window"}, "sfx": ["hit"]}
+ ]
+}
