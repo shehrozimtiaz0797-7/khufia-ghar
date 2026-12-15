@@ -418,6 +418,44 @@ for ex in (-0.075, 0.075):
     sphere("FIGURE_eye", (ex, -0.2, 0.24), 0.026, mat("fig_eye", (1, 1, 1), 0.2, emit=((1.0, 0.95, 0.85), 18.0)), CAST["FIGURE"]["head"],
            scale=(1.3, 0.5, 0.7))
 CAST["FIGURE"]["root"].location = (5.95, 40, 0)  # off stage until its shot
+STYLE = STORY.get("style", "")
+if STYLE == "pov":
+    # first-person: "you" are the student, nobody else in the room
+    for nm in ("NOAH", "MAYA", "HARLOW"):
+        STATE[nm]["pos"] = (5.95, 60.0); STATE[nm]["sit"] = False
+        CAST[nm]["root"].location = (5.95, 60.0, 0)
+    # flat cartoon look like 2D animation: matte materials + ink outlines
+    for m in bpy.data.materials:
+        if m.use_nodes and "Principled BSDF" in m.node_tree.nodes:
+            b = m.node_tree.nodes["Principled BSDF"]
+            b.inputs["Roughness"].default_value = 1.0
+            for k in ("Specular IOR Level", "Specular"):
+                if k in b.inputs:
+                    b.inputs[k].default_value = 0.0
+    g = M["door_glass"].node_tree.nodes["Principled BSDF"]
+    g.inputs["Alpha"].default_value = 0.12
+    g.inputs["Emission Strength"].default_value = 0.0
+    try:
+        M["door_glass"].blend_method = "BLEND"
+    except Exception:
+        pass
+    scn.render.use_freestyle = True
+    scn.render.line_thickness_mode = "ABSOLUTE"
+    scn.render.line_thickness = 1.6
+    vl = scn.view_layers[0]
+    vl.use_freestyle = True
+    fs = vl.freestyle_settings
+    ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("ink")
+    ls.select_by_visibility = True
+    ls.select_by_edge_types = True
+    ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True
+    ls.linestyle.color = (0.05, 0.05, 0.08)
+    ls.linestyle.thickness = 1.6
+    # things on "your" desk
+    box("pov_paper", (0.75, 0.0, 0.752), (0.42, 0.55, 0.004), M["white"], rot=(0, 0, 0.12))
+    box("pov_pencil", (1.05, -0.05, 0.76), (0.012, 0.3, 0.012), mat("pencil", (0.95, 0.75, 0.15), 0.8), rot=(0, 0, -0.4))
+    box("pov_slip", (0.5, 0.2, 0.756), (0.2, 0.14, 0.004), mat("slip", (1.0, 0.55, 0.6), 0.9), rot=(0, 0, -0.2))
+    L["fig_rim"].location = (6.4, 2.6, 2.2)
 
 
 def pose(p, f, **a):
@@ -617,6 +655,16 @@ def shot_cam(kind, f0, f1):
         fa = math.radians((STATE["NOAH"]["face"] + STATE["MAYA"]["face"]) / 2)
         fw = Vector((math.sin(fa), -math.cos(fa), 0))
         a, t, lens = mid + fw * 1.7 + Vector((0, 0, 0.1)), mid - Vector((0, 0, 0.08)), 22
+    elif kind == "pov_desk":
+        a, t, lens = Vector((0.8, -0.8, 1.18)), Vector((0.2, 4.4, 1.15)), 13
+    elif kind == "pov_phone":
+        a, t, lens = Vector((0.8, -0.8, 1.2)), Vector((0.8, 0.35, 0.65)), 15
+    elif kind == "pov_door":
+        a, t, lens = Vector((0.8, -0.8, 1.18)), Vector((4.5, 2.6, 1.25)), 15
+    elif kind == "door_window":
+        a, t, lens = Vector((2.7, 1.55, 1.45)), Vector((4.5, 2.6, 1.6)), 22
+    elif kind == "door_window_close":
+        a, t, lens = Vector((3.75, 2.25, 1.6)), Vector((4.5, 2.6, 1.62)), 28
     elif kind == "window":
         a, t, lens = Vector((-1.6, -1.2, 1.6)), Vector((-4.2, 1.6, 1.2)), 20
     elif kind.endswith("_close") or kind.endswith("_med"):
@@ -703,7 +751,12 @@ for i, (s, tm) in enumerate(zip(segs, tim)):
     if s["who"] in CAST:
         talk(CAST[s["who"]], f0 + 2, f0 + int(tm["dur"] * FPS))
     fig = CAST["FIGURE"]
-    if acts.get("FIGURE") == "stand":
+    if acts.get("FIGURE") == "window":
+        r = fig["root"]
+        key(r, "location", f0, Vector((4.78, 2.6, -1.0)))
+        key(r, "rotation_euler", f0, Euler((0, 0, math.radians(270))))
+        idle("FIGURE", f0, f1, base={})
+    elif acts.get("FIGURE") == "stand":
         place("FIGURE", f0, pos=(5.95, 14.5), face=0)
         idle("FIGURE", f0, f1, base={})
     else:
