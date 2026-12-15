@@ -1,0 +1,131 @@
+{
+ "part": 7,
+ "title": "It Has Your Voice",
+ "summary": "At the library door it starts talking to Maya in your voice. Your warning texts are delivered but not read, so you decide you have to leave Room 214 and put your hand on the handle.",
+ "segments": [
+  {
+   "who": "N",
+   "text": "It found Maya.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:14",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ]
+    ]
+   },
+   "time": {
+    "t": "TUESDAY \u00b7 4:14 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "HALL",
+   "text": "Maya, it's me. Open the door. I got out.",
+   "cam": "class_wide",
+   "light": "dark",
+   "tag": "AT THE LIBRARY DOOR"
+  },
+  {
+   "who": "N",
+   "text": "It sounds exactly like you. And Maya can't see who's outside.",
+   "cam": "pov_desk",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "You type as fast as you can.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:15",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ],
+     [
+      "out",
+      "ITS NOT ME"
+     ],
+     [
+      "out",
+      "DONT OPEN IT"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Delivered. Not read.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:15",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ],
+     [
+      "out",
+      "ITS NOT ME"
+     ],
+     [
+      "out",
+      "DONT OPEN IT"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "There's only one way to help her. You have to leave Room 214.",
+   "cam": "pov_door",
+   "light": "flicker"
+  },
+  {
+   "who": "N",
+   "text": "You put your hand on the handle.",
+   "cam": "hall_empty_door",
+   "light": "dark",
+   "acts": {
+    "DOOR": "handle"
+   },
+   "sfx": [
+    "handle",
+    "hit"
+   ]
+  }
+ ]
+}
