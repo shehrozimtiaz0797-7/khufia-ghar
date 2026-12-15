@@ -93,5 +93,9 @@ jobs:
           mkdir -p /tmp/wt/$D
           cd $GITHUB_WORKSPACE
           if [ "${{ inputs.mode }}" = "preview" ]; then cp frames/shot_*.png /tmp/wt/$D/; else cp work/final.mp4 work/thumb.jpg work/timing.json /tmp/wt/$D/; fi
+          find /tmp/wt/$D -size +95M -delete
           cd /tmp/wt && git add $D && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$D" && git push -q origin HEAD:nobody-out
           echo "saved $D"
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mode != 'preview'
+        with: { name: final, path: "work/final.mp4", retention-days: 7, if-no-files-found: ignore }
