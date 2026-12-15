@@ -22,6 +22,7 @@ CAMS = {
     "clock": "close-up of the wall clock",
     "hall_long": "looking down the long dark hallway with lockers and an EXIT door at the end",
     "window": "the classroom windows on the left wall",
+    "hall_empty_door": "close on the door handle from inside (use with acts {\"DOOR\": \"handle\"} when the handle turns)",
 }
 LIGHTS = ["day", "evening", "flicker", "dark"]
 SFX = ["clock", "buzz", "ding", "knock", "door_close", "bell", "rattle", "pa", "power_down", "drone", "handle", "hit"]
@@ -49,6 +50,9 @@ def call(body, tries=4):
 
 done = series.get("parts", [])
 first = len(done) + 1
+queued = [f"nobody/queue/part{n}.json" for n in range(first, first + N)]
+USE_QUEUE = all(os.path.exists(q) for q in queued)
+print("using hand-written queue" if USE_QUEUE else "writing with Gemini")
 prompt = f"""You write a viral first-person POV horror Shorts series for the YouTube channel "Nobody Leaves".
 Style: like the TikTok/YouTube "POV: you are stuck at school" cartoon horror stories. Second person ("you"), short punchy lines,
 suspense, text messages on your phone, knocks, voices from the hallway, something wrong that slowly gets worse. Every part
@@ -83,7 +87,10 @@ FORMAT: return JSON: {{"parts": [ {{"title": "...", "summary": "2 sentences of w
 - Use the light to tell the mood: day/evening at first, flicker when something is wrong, dark when it is scary.
 Example of one part (format only, do not copy it): {json.dumps(example["segments"])}
 """
-txt = call({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+if USE_QUEUE:
+    txt = json.dumps({"parts": [json.load(open(q)) for q in queued]})
+else:
+  txt = call({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"}})
 data = json.loads(re.sub(r"^```(json)?|```$", "", txt.strip()))
 parts = data["parts"][:N]
@@ -91,7 +98,7 @@ assert len(parts) == N, len(parts)
 
 
 def clean(seg):
-    s = {k: seg[k] for k in ("who", "text", "cam", "light", "sfx", "phone", "tag", "time", "acts") if k in seg}
+    s = {k: seg[k] for k in ("who", "text", "cam", "light", "sfx", "phone", "tag", "time", "acts", "clock") if k in seg}
     if s.get("who") not in series["cast"]:
         s["who"] = "N"
     if s.get("cam") not in CAMS:
@@ -100,8 +107,13 @@ def clean(seg):
         s["light"] = "evening"
     s["sfx"] = [x for x in s.get("sfx", []) if x in SFX]
     if s.get("acts"):
-        s["acts"] = {"FIGURE": "window"} if s["cam"] in ("door_window", "door_window_close") else {}
-        if not s["acts"]:
+        a = {}
+        if s["acts"].get("FIGURE") and s["cam"] in ("door_window", "door_window_close"):
+            a["FIGURE"] = "window"
+        if s["acts"].get("DOOR"):
+            a["DOOR"] = "handle"
+        s["acts"] = a
+        if not a:
             del s["acts"]
     if s.get("phone"):
         s["cam"] = "pov_phone"
