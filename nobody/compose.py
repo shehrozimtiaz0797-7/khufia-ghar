@@ -25,6 +25,80 @@ def font(size, bold=True):
 
 
 F_CAP, F_NAME, F_BIG, F_MID = font(52), font(26), font(96), font(40)
+POV = story.get("style") == "pov"
+F_SMALL = font(24)
+
+
+def time_card(tc):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((34, 70), tc.get("t", ""), font=font(34), fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    d.text((36, 116), tc.get("s", ""), font=F_SMALL, fill=(255, 225, 120), stroke_width=3, stroke_fill=(0, 0, 0))
+    return img
+
+
+def wrap_px(d, text, f, maxw):
+    out, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=f) > maxw:
+            out.append(cur); cur = w
+        else:
+            cur = t
+    if cur:
+        out.append(cur)
+    return out
+
+
+def phone_img(ph, nshow):
+    """a phone held in two cartoon hands, showing a chat"""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 175, 360, 545, 1060
+    skin, dark = (236, 190, 150), (170, 120, 90)
+    for cx in (x0 + 10, x1 - 10):  # palms and wrists behind the phone
+        d.ellipse([cx - 120, 900, cx + 120, 1230], fill=skin, outline=dark, width=4)
+        d.rectangle([cx - 95, 1100, cx + 95, H], fill=(60, 62, 80))
+    d.rounded_rectangle([x0 - 10, y0 - 10, x1 + 10, y1 + 10], 52, fill=(18, 18, 22))
+    d.rounded_rectangle([x0, y0, x1, y1], 44, fill=(14, 15, 22))
+    d.rounded_rectangle([W / 2 - 50, y0 + 12, W / 2 + 50, y0 + 34], 11, fill=(0, 0, 0))
+    d.text((x0 + 30, y0 + 22), ph.get("clock", "3:58"), font=font(20), fill=(235, 235, 240), anchor="lm")
+    d.ellipse([x0 + 24, y0 + 56, x0 + 70, y0 + 102], fill=(230, 90, 140))
+    d.text((x0 + 47, y0 + 79), ph["from"][0], font=font(24), fill="white", anchor="mm")
+    d.text((x0 + 84, y0 + 66), ph["from"], font=font(26), fill="white")
+    d.text((x0 + 84, y0 + 96), "Active now", font=font(16), fill=(140, 220, 150))
+    d.line([x0 + 16, y0 + 118, x1 - 16, y0 + 118], fill=(45, 45, 55), width=2)
+    fm = font(23)
+    y = y0 + 140
+    for side, txt in ph["msgs"][:nshow]:
+        lines = wrap_px(d, txt, fm, 230)
+        bw = max(d.textlength(l, font=fm) for l in lines) + 30
+        bh = 32 * len(lines) + 18
+        if side == "in":
+            bx = x0 + 22; col = (52, 53, 64); tc = (240, 240, 245)
+        else:
+            bx = x1 - 22 - bw; col = (40, 110, 240); tc = (255, 255, 255)
+        d.rounded_rectangle([bx, y, bx + bw, y + bh], 18, fill=col)
+        for k, l in enumerate(lines):
+            d.text((bx + 15, y + 9 + 32 * k), l, font=fm, fill=tc)
+        y += bh + 12
+    d.rounded_rectangle([x0 + 20, y1 - 70, x1 - 20, y1 - 26], 22, fill=(32, 33, 42))
+    d.text((x0 + 42, y1 - 48), "Message", font=font(20), fill=(120, 120, 135), anchor="lm")
+    for sx, cx in ((-1, x0 + 6), (1, x1 - 6)):  # thumbs over the phone edge
+        th = Image.new("RGBA", (80, 190), (0, 0, 0, 0))
+        ImageDraw.Draw(th).rounded_rectangle([4, 4, 76, 186], 36, fill=skin, outline=dark, width=4)
+        th = th.rotate(-sx * 28, expand=True, resample=Image.BICUBIC)
+        img.alpha_composite(th, (int(cx - th.width / 2 - sx * 10), 830))
+    return img
+
+
+def tag_img(text):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    tw = d.textlength(text, font=F_SMALL)
+    d.rounded_rectangle([W / 2 - tw / 2 - 16, 812, W / 2 + tw / 2 + 16, 852], 8, fill=(10, 10, 14, 230), outline=(255, 255, 255), width=2)
+    d.text((W / 2, 832), text, font=F_SMALL, fill=(255, 255, 255), anchor="mm")
+    return img
 
 # ---------------- timeline (must match scene.py)
 starts, f = [], 1
@@ -50,11 +124,11 @@ def chunks(words, maxn=4):
     return out
 
 
-def cap_img(chunk, active, spk):
+def cap_img(chunk, active, spk, ybase=905):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     col = tuple(cast[spk]["color"])
-    words = [w["w"].upper() for w in chunk]
+    words = [w["w"] if POV else w["w"].upper() for w in chunk]
     sp = d.textlength(" ", font=F_CAP)
     widths = [d.textlength(w, font=F_CAP) for w in words]
     lines, cur, cw = [], [], 0
@@ -63,8 +137,8 @@ def cap_img(chunk, active, spk):
             lines.append(cur); cur, cw = [], 0
         cw += (sp if cur else 0) + widths[i]; cur.append(i)
     lines.append(cur)
-    y = 905 - (len(lines) - 1) * 34
-    if spk != "N":
+    y = ybase - (len(lines) - 1) * 34
+    if spk != "N" and not POV:
         name = spk if spk != "PA" else "SCHOOL SPEAKER"
         tw = d.textlength(name, font=F_NAME)
         d.rounded_rectangle([W / 2 - tw / 2 - 16, y - 78, W / 2 + tw / 2 + 16, y - 38], 12, fill=(*col, 235))
@@ -91,6 +165,17 @@ def hook_card():
 
 
 def end_card(k):
+    if POV:
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        a = min(255, int(255 * k / 8))
+        d.text((W / 2, 600), f"PART {story['part'] + 1}?", font=F_BIG, fill=(220, 24, 30, a), anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0, a))
+        d.text((W / 2, 700), "FOLLOW FOR THE NEXT PART", font=F_MID, fill=(255, 255, 255, a), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0, a))
+        return img
+    return end_card_plain(k)
+
+
+def end_card_plain(k):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     a = min(255, int(255 * k / 8))
@@ -129,7 +214,11 @@ k = 0
 seg_t0 = [(a - 1) / FPS for a, b in starts]
 for i, (a, b) in enumerate(starts):
     s, tm = segs[i], T[i]
-    groups = chunks(tm["words"])
+    groups = chunks(tm["words"], 3 if POV else 4)
+    ph = s.get("phone"); prev_n = len(segs[i - 1].get("phone", {}).get("msgs", [])) if i and segs[i - 1].get("phone") else 0
+    tcard = time_card(s["time"]) if s.get("time") else None
+    tagim = tag_img(s["tag"]) if s.get("tag") else None
+    pcache = {}
     dark = s.get("light") == "dark"
     cache = {}
     for fr in range(a, b + 1):
@@ -139,7 +228,16 @@ for i, (a, b) in enumerate(starts):
         if "hit" in s.get("sfx", []) and fr > b - FPS * 1.2:
             sc = 1.06
             im = im.resize((int(W * sc), int(H * sc))).crop((int(W * (sc - 1) / 2), int(H * (sc - 1) / 2), int(W * (sc - 1) / 2) + W, int(H * (sc - 1) / 2) + H))
-        if fr <= int(2.8 * FPS):
+        if ph:
+            ns = min(len(ph["msgs"]), prev_n + max(0, int(((fr - a) / FPS - 0.3) / 1.1) + 1))
+            if ns not in pcache:
+                pcache[ns] = phone_img(ph, ns)
+            im.alpha_composite(pcache[ns])
+        if tcard:
+            im.alpha_composite(tcard)
+        if tagim:
+            im.alpha_composite(tagim)
+        if fr <= int(2.8 * FPS) and not POV:
             im.alpha_composite(hook)
         gi, wi = None, None
         for g_i, g in enumerate(groups):
@@ -151,7 +249,7 @@ for i, (a, b) in enumerate(starts):
                 wi = max(j for j, w in enumerate(g) if t >= w["t"] - 0.05)
                 ck = (gi, wi)
                 if ck not in cache:
-                    cache[ck] = cap_img(g, wi, s["who"])
+                    cache[ck] = cap_img(g, wi, s["who"], 1170 if ph else 905)
                 im.alpha_composite(cache[ck])
         k += 1
         im.convert("RGB").save(f"{work}/out/{k:05d}.jpg", quality=90)
@@ -304,6 +402,20 @@ for i, s in enumerate(segs):
             add(fx, drone(seg_d + 1), t0)
         elif sfx == "handle":
             add(fx, creak(), t0 + seg_d * 0.55)
+        elif sfx == "buzz":
+            for kq in range(3):
+                n_ = int(0.32 * SR); t_ = np.arange(n_) / SR
+                add(fx, (np.sign(np.sin(2 * np.pi * 165 * t_)) * 0.10 * env(n_, 0.01, 0.05)).astype(np.float32), t0 + 0.15 + kq * 0.45)
+        elif sfx == "ding":
+            ph_ = s.get("phone") or {"msgs": []}
+            pn_ = len(segs[i - 1].get("phone", {}).get("msgs", [])) if i and segs[i - 1].get("phone") else 0
+            for kq in range(max(1, len(ph_["msgs"]) - pn_)):
+                add(fx, np.concatenate([sine(1046, 0.08, 18, 0.16), sine(1568, 0.35, 9, 0.16)]), t0 + 0.3 + kq * 1.1)
+        elif sfx == "knock":
+            for kq, dt in enumerate((0.0, 0.32, 0.64, 1.5, 1.82)):
+                n_ = int(0.2 * SR); t_ = np.arange(n_) / SR
+                k_ = (np.sin(2 * np.pi * 90 * t_) * np.exp(-t_ * 32) + noise(n_, 3) * np.exp(-t_ * 70) * 0.35) * 0.9
+                add(fx, k_.astype(np.float32), t0 + 0.5 + dt)
         elif sfx == "hit":
             add(fx, riser(), t0 + seg_d - 2.6); add(fx, hit(), t0 + seg_d - 1.1)
 
@@ -315,6 +427,13 @@ for i, s in enumerate(segs):
     m = (tt >= a) & (tt < b + 0.4)
     r0 = roots[i % 4]
     lvl = {"day": 0.035, "evening": 0.05, "flicker": 0.06, "dark": 0.075}[s.get("light", "day")]
+    if POV and s.get("light") in ("day", "evening", "flicker"):
+        motif = [76, 79, 83, 82, 79, 76, 75, 71]
+        for q, bt in enumerate(np.arange(a + 0.2, b, 0.62)):
+            fq = 440 * 2 ** ((motif[(int(bt / 0.62)) % len(motif)] - 69) / 12)
+            nb = int(1.2 * SR); tb = np.arange(nb) / SR
+            tone_b = (np.sin(2 * np.pi * fq * tb) + 0.3 * np.sin(2 * np.pi * fq * 2.01 * tb)) * np.exp(-tb * 3.2) * 0.05
+            i0 = int(bt * SR); fx[i0:i0 + nb] += tone_b[:max(0, len(fx) - i0)].astype(np.float32)
     x = tt[m]
     tone = sum(np.sin(2 * np.pi * r0 * h * x + h) / h for h in (1, 2, 3.01, 4.5))
     pad[m] += (tone * lvl).astype(np.float32)
