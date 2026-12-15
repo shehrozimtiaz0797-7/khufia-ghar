@@ -25,7 +25,7 @@ async def speak(text, cast, path):
         elif ch["type"] == "WordBoundary":
             words.append({"w": ch["text"], "t": round(ch["offset"] / 1e7, 3), "d": round(ch["duration"] / 1e7, 3)})
     open(path + ".mp3", "wb").write(audio)
-    af = ["-af", RADIO] if cast.get("radio") else []
+    af = ["-af", RADIO] if cast.get("radio") else (["-af", "lowpass=f=1000,aecho=0.8:0.5:35:0.35,volume=2.2"] if cast.get("muffle") else [])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path + ".mp3", *af, "-ac", "1", "-ar", "44100", path], check=True)
     with wave.open(path) as w:
         dur = w.getnframes() / w.getframerate()
