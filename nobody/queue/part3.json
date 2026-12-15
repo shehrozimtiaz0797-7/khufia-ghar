@@ -1,0 +1,112 @@
+{
+ "part": 3,
+ "title": "Don't Let It In",
+ "summary": "Maya finds a note: it cannot open a door, someone has to let it in. Then Maya's voice begs you to open the door, while the real Maya is still texting from the library.",
+ "segments": [
+  {
+   "who": "N",
+   "text": "The handle stops. Halfway.",
+   "cam": "hall_empty_door",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:03 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "Maya sends you something she found in the library.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:03",
+    "msgs": [
+     [
+      "in",
+      "found this taped under a desk"
+     ],
+     [
+      "in",
+      "RULE 1: IT CANNOT OPEN A DOOR. SOMEONE HAS TO LET IT IN."
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Someone has to let it in.",
+   "cam": "pov_door",
+   "light": "flicker"
+  },
+  {
+   "who": "N",
+   "text": "It doesn't need to break the door. It just needs you to open it.",
+   "cam": "class_wide2",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ]
+  },
+  {
+   "who": "HALL",
+   "text": "Hey, it's me, it's Maya! Let me in, please, it's right behind me!",
+   "cam": "pov_door",
+   "light": "dark",
+   "tag": "FROM THE HALLWAY",
+   "sfx": [
+    "knock"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "But Maya is still texting you.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:04",
+    "msgs": [
+     [
+      "in",
+      "found this taped under a desk"
+     ],
+     [
+      "in",
+      "RULE 1: IT CANNOT OPEN A DOOR. SOMEONE HAS TO LET IT IN."
+     ],
+     [
+      "in",
+      "im still in the library"
+     ],
+     [
+      "in",
+      "whatever is at ur door its NOT me"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "The knocking gets louder.",
+   "cam": "door_window_close",
+   "light": "dark",
+   "acts": {
+    "FIGURE": "window"
+   },
+   "sfx": [
+    "knock",
+    "hit"
+   ]
+  }
+ ]
+}
