@@ -1,0 +1,116 @@
+{
+ "part": 2,
+ "title": "It Knows You're In There",
+ "summary": "The eyes vanish, Maya warns you that it knows everyone's name, and the school speaker calls for the only student in Room 214. Then a voice at the door says it can hear you breathing, and the handle starts to turn.",
+ "segments": [
+  {
+   "who": "N",
+   "text": "The eyes in the window blink. Then they're gone.",
+   "cam": "door_window",
+   "light": "dark",
+   "acts": {
+    "FIGURE": "window"
+   },
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:01 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "Your phone buzzes again.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "buzz"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:01",
+    "msgs": [
+     [
+      "in",
+      "did u open it??"
+     ],
+     [
+      "out",
+      "no. what was that"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Maya is typing fast.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:01",
+    "msgs": [
+     [
+      "in",
+      "did u open it??"
+     ],
+     [
+      "out",
+      "no. what was that"
+     ],
+     [
+      "in",
+      "its knocking on every door"
+     ],
+     [
+      "in",
+      "it knows everyones name"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "SPEAKER",
+   "text": "Attention. Will the student in Room 214 please come to the office.",
+   "cam": "pov_desk",
+   "light": "flicker",
+   "tag": "SCHOOL SPEAKER",
+   "sfx": [
+    "pa"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "There is only one student in Room 214.",
+   "cam": "class_wide",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "HALL",
+   "text": "I know you're in there. I can hear you breathing.",
+   "cam": "pov_door",
+   "light": "dark",
+   "tag": "FROM THE HALLWAY"
+  },
+  {
+   "who": "N",
+   "text": "And then, the door handle starts to turn.",
+   "cam": "hall_empty_door",
+   "light": "dark",
+   "acts": {
+    "DOOR": "handle"
+   },
+   "sfx": [
+    "handle",
+    "hit"
+   ]
+  }
+ ]
+}
