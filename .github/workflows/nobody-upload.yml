@@ -17,11 +17,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+          ITEMS: ${{ inputs.items }}
         run: |
           git fetch -q --depth 1 origin nobody-out
           echo "[]" > done.json
           i=0
-          for it in ${{ inputs.items }}; do
+          for it in $ITEMS; do
             i=$((i+1)); v=$(echo $it | cut -d'|' -f1); s=$(echo $it | cut -d'|' -f2); t=$(echo $it | cut -d'|' -f3)
             mkdir -p u$i && git show origin/nobody-out:$v > u$i/final.mp4
             case $s in main:*) cp ${s#main:} u$i/story.json ;; *) git show origin/nobody-out:$s > u$i/story.json ;; esac
