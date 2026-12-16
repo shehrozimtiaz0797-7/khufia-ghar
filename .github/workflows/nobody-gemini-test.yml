@@ -9,7 +9,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import json, os, urllib.request, urllib.error
-          for m in ("gemini-flash-latest", "gemini-2.5-flash"):
+          for m in ("gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest"):
               try:
                   req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={os.environ['GEMINI_API_KEY']}",
                       json.dumps({"contents": [{"parts": [{"text": "Say OK in one word."}]}]}).encode(), {"Content-Type": "application/json"})
