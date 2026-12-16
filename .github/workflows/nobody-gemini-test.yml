@@ -1,0 +1,20 @@
+name: Nobody Leaves Gemini key test
+on: { workflow_dispatch: {} }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Gemini one short line
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          for m in ("gemini-flash-latest", "gemini-2.5-flash"):
+              try:
+                  req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={os.environ['GEMINI_API_KEY']}",
+                      json.dumps({"contents": [{"parts": [{"text": "Say OK in one word."}]}]}).encode(), {"Content-Type": "application/json"})
+                  r = json.load(urllib.request.urlopen(req, timeout=60))
+                  print("KEY_OK", m, r["candidates"][0]["content"]["parts"][0]["text"].strip()[:20]); break
+              except urllib.error.HTTPError as e:
+                  print("KEY_FAIL", m, e.code, e.read().decode()[:160])
+          EOF
