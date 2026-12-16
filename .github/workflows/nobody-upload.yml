@@ -1,0 +1,45 @@
+name: Nobody Leaves upload ready parts
+on:
+  workflow_dispatch:
+    inputs:
+      items: { description: "space separated video|story|publishAt (paths on nobody-out, or main: for story on main)", required: true }
+permissions:
+  contents: write
+concurrency: nobody-upload
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+        run: |
+          git fetch -q --depth 1 origin nobody-out
+          echo "[]" > done.json
+          i=0
+          for it in ${{ inputs.items }}; do
+            i=$((i+1)); v=$(echo $it | cut -d'|' -f1); s=$(echo $it | cut -d'|' -f2); t=$(echo $it | cut -d'|' -f3)
+            mkdir -p u$i && git show origin/nobody-out:$v > u$i/final.mp4
+            case $s in main:*) cp ${s#main:} u$i/story.json ;; *) git show origin/nobody-out:$s > u$i/story.json ;; esac
+            python3 nobody/upload.py u$i/final.mp4 u$i/story.json $t
+            python3 -c "import json;d=json.load(open('done.json'));s=json.load(open('u$i/story.json'));d.append({'part':s['part'],'video':open('u$i/final.mp4.id').read().strip(),'publishAt':'$t'});json.dump(d,open('done.json','w'))"
+          done
+          cat done.json
+      - name: Record video ids in nl-history.json
+        run: |
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && git clone -q --depth 1 -b nobody-out "$U" wt && cd wt
+          python3 - <<'EOF'
+          import json
+          h=json.load(open("nl-history.json")); d=json.load(open("${{ github.workspace }}/done.json"))
+          for x in d:
+              m=[e for e in h if e.get("part")==x["part"]]
+              if m: m[-1]["video"]=x["video"]; m[-1]["publishAt"]=x["publishAt"]
+              else: h.append(x)
+          json.dump(h,open("nl-history.json","w"),indent=1)
+          EOF
+          git add nl-history.json && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "nobody uploads" && git push -q origin HEAD:nobody-out
