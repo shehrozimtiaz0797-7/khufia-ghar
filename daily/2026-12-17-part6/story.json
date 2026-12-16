@@ -1,0 +1,180 @@
+{
+ "style": "pov",
+ "series": "ROOM 214",
+ "part": 6,
+ "title": "The Bell (Part 6) #shorts",
+ "description": "It was waiting at the door the whole time. Maya rings the bell from the library speaker and the eyes vanish, but then Maya texts that it is now at the library door.\n\nPart 7 drops soon. Subscribe so you don't miss it.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "suspense",
+  "room 214",
+  "detention",
+  "dont open the door",
+  "story parts",
+  "nobody leaves",
+  "part 6"
+ ],
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "+6%",
+   "pitch": "-2Hz",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "role": "narrator speaking to 'you'"
+  },
+  "HALL": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-18%",
+   "pitch": "-22Hz",
+   "color": [
+    120,
+    210,
+    255
+   ],
+   "muffle": true,
+   "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"
+  },
+  "SPEAKER": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-12%",
+   "pitch": "-14Hz",
+   "color": [
+    255,
+    70,
+    70
+   ],
+   "radio": true,
+   "role": "the school loudspeaker (also it)"
+  },
+  "MAYA": {
+   "voice": "en-US-AnaNeural",
+   "rate": "+6%",
+   "pitch": "+0Hz",
+   "color": [
+    255,
+    214,
+    70
+   ],
+   "muffle": true,
+   "role": "Maya on a quiet phone call (use rarely, mostly she texts)"
+  }
+ },
+ "segments": [
+  {
+   "who": "N",
+   "text": "It never left. It was waiting.",
+   "cam": "door_window_close",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:11 PM",
+    "s": "Room 214 \u00b7 Detention"
+   },
+   "acts": {
+    "FIGURE": "window"
+   }
+  },
+  {
+   "who": "N",
+   "text": "You back away from the door.",
+   "cam": "class_wide2",
+   "light": "dark",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "Maya has a plan.",
+   "cam": "pov_phone",
+   "light": "flicker",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:11",
+    "msgs": [
+     [
+      "in",
+      "the library has a speaker button"
+     ],
+     [
+      "in",
+      "i can try to ring the bell from here"
+     ],
+     [
+      "out",
+      "DO IT"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Ten seconds. Twenty. Nothing.",
+   "cam": "clock",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ],
+   "clock": [
+    4,
+    0
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Then the bell screams through the whole school.",
+   "cam": "pov_desk",
+   "light": "flicker",
+   "sfx": [
+    "bell"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "The eyes in the window are gone.",
+   "cam": "door_window",
+   "light": "evening",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Maya texts one more time.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding",
+    "hit"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:12",
+    "msgs": [
+     [
+      "in",
+      "it worked"
+     ],
+     [
+      "in",
+      "wait"
+     ],
+     [
+      "in",
+      "its at the library door now"
+     ]
+    ]
+   }
+  }
+ ]
+}

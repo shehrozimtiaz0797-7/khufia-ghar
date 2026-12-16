@@ -1,0 +1,153 @@
+{
+ "style": "pov",
+ "series": "ROOM 214",
+ "part": 5,
+ "title": "It's Not Outside Anymore (Part 5) #shorts",
+ "description": "Maya calls and whispers that it is on the stairs, and that the school bell scares it away. The bell control is in the office down the hall, but to get there you would have to open the door.\n\nPart 6 drops soon. Subscribe so you don't miss it.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "suspense",
+  "room 214",
+  "detention",
+  "dont open the door",
+  "story parts",
+  "nobody leaves",
+  "part 5"
+ ],
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "+6%",
+   "pitch": "-2Hz",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "role": "narrator speaking to 'you'"
+  },
+  "HALL": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-18%",
+   "pitch": "-22Hz",
+   "color": [
+    120,
+    210,
+    255
+   ],
+   "muffle": true,
+   "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"
+  },
+  "SPEAKER": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-12%",
+   "pitch": "-14Hz",
+   "color": [
+    255,
+    70,
+    70
+   ],
+   "radio": true,
+   "role": "the school loudspeaker (also it)"
+  },
+  "MAYA": {
+   "voice": "en-US-AnaNeural",
+   "rate": "+6%",
+   "pitch": "+0Hz",
+   "color": [
+    255,
+    214,
+    70
+   ],
+   "muffle": true,
+   "role": "Maya on a quiet phone call (use rarely, mostly she texts)"
+  }
+ },
+ "segments": [
+  {
+   "who": "N",
+   "text": "It's not outside your door anymore.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:09 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "The hallway is silent. Too silent.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "MAYA",
+   "text": "I can hear it. It's on the stairs, near the library.",
+   "cam": "pov_desk",
+   "light": "dark",
+   "tag": "MAYA \u00b7 PHONE CALL",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "Then she sends the second rule.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:09",
+    "msgs": [
+     [
+      "in",
+      "RULE 2: IT HATES THE SCHOOL BELL"
+     ],
+     [
+      "in",
+      "the bell makes it go away"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "The bell button is in the office. At the end of the hallway.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "You'd have to open the door.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ]
+  },
+  {
+   "who": "HALL",
+   "text": "Go on. Open it.",
+   "cam": "door_window_close",
+   "light": "dark",
+   "sfx": [
+    "hit"
+   ],
+   "tag": "FROM THE HALLWAY",
+   "acts": {
+    "FIGURE": "window"
+   }
+  }
+ ]
+}
