@@ -1,0 +1,198 @@
+{
+ "style": "pov",
+ "series": "ROOM 214",
+ "part": 7,
+ "title": "POV: It Talks To Your Best Friend In Your Voice \ud83d\ude33 (Part 7) #shorts",
+ "description": "At the library door it starts talking to Maya in your voice. Your warning texts are delivered but not read, so you decide you have to leave Room 214 and put your hand on the handle.\n\nPart 8 drops soon. Subscribe so you don't miss it.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "suspense",
+  "room 214",
+  "detention",
+  "dont open the door",
+  "story parts",
+  "nobody leaves",
+  "part 7"
+ ],
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "+6%",
+   "pitch": "-2Hz",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "role": "narrator speaking to 'you'"
+  },
+  "HALL": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-18%",
+   "pitch": "-22Hz",
+   "color": [
+    120,
+    210,
+    255
+   ],
+   "muffle": true,
+   "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"
+  },
+  "SPEAKER": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-12%",
+   "pitch": "-14Hz",
+   "color": [
+    255,
+    70,
+    70
+   ],
+   "radio": true,
+   "role": "the school loudspeaker (also it)"
+  },
+  "MAYA": {
+   "voice": "en-US-AnaNeural",
+   "rate": "+6%",
+   "pitch": "+0Hz",
+   "color": [
+    255,
+    214,
+    70
+   ],
+   "muffle": true,
+   "role": "Maya on a quiet phone call (use rarely, mostly she texts)"
+  }
+ },
+ "segments": [
+  {
+   "who": "N",
+   "text": "It found Maya.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:14",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ]
+    ]
+   },
+   "time": {
+    "t": "TUESDAY \u00b7 4:14 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "HALL",
+   "text": "Maya, it's me. Open the door. I got out.",
+   "cam": "class_wide",
+   "light": "dark",
+   "tag": "AT THE LIBRARY DOOR",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "It sounds exactly like you. And Maya can't see who's outside.",
+   "cam": "pov_desk",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "You type as fast as you can.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:15",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ],
+     [
+      "out",
+      "ITS NOT ME"
+     ],
+     [
+      "out",
+      "DONT OPEN IT"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Delivered. Not read.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "clock",
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:15",
+    "msgs": [
+     [
+      "in",
+      "its at the library door"
+     ],
+     [
+      "in",
+      "its using YOUR voice"
+     ],
+     [
+      "out",
+      "ITS NOT ME"
+     ],
+     [
+      "out",
+      "DONT OPEN IT"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "There's only one way to help her. You have to leave Room 214.",
+   "cam": "pov_door",
+   "light": "flicker",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "You put your hand on the handle.",
+   "cam": "hall_empty_door",
+   "light": "dark",
+   "sfx": [
+    "handle",
+    "hit"
+   ],
+   "acts": {
+    "DOOR": "handle"
+   }
+  }
+ ]
+}
