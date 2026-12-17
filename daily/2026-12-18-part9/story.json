@@ -1,0 +1,187 @@
+{
+ "style": "pov",
+ "series": "ROOM 214",
+ "part": 9,
+ "title": "POV: You Forgot To Close The Door \ud83d\ude33 (Part 9) #shorts",
+ "description": "You run back into Room 214 and slam the door. For the first time the clock starts ticking again. Then Maya asks the question you forgot: did you close the door before it got inside?\n\nPart 10 drops soon. Subscribe so you don't miss it.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "suspense",
+  "room 214",
+  "detention",
+  "dont open the door",
+  "story parts",
+  "nobody leaves",
+  "part 9"
+ ],
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "+6%",
+   "pitch": "-2Hz",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "role": "narrator speaking to 'you'"
+  },
+  "HALL": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-18%",
+   "pitch": "-22Hz",
+   "color": [
+    120,
+    210,
+    255
+   ],
+   "muffle": true,
+   "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"
+  },
+  "SPEAKER": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-12%",
+   "pitch": "-14Hz",
+   "color": [
+    255,
+    70,
+    70
+   ],
+   "radio": true,
+   "role": "the school loudspeaker (also it)"
+  },
+  "MAYA": {
+   "voice": "en-US-AnaNeural",
+   "rate": "+6%",
+   "pitch": "+0Hz",
+   "color": [
+    255,
+    214,
+    70
+   ],
+   "muffle": true,
+   "role": "Maya on a quiet phone call (use rarely, mostly she texts)"
+  }
+ },
+ "segments": [
+  {
+   "who": "N",
+   "text": "You run. You don't look back.",
+   "cam": "hall_long",
+   "light": "flicker",
+   "sfx": [
+    "drone"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:18 PM",
+    "s": "Room 214 \u00b7 Detention"
+   }
+  },
+  {
+   "who": "N",
+   "text": "You slam the door of Room 214 behind you.",
+   "cam": "pov_door",
+   "light": "dark",
+   "sfx": [
+    "door_close",
+    "hit"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Silence. Then something strange.",
+   "cam": "pov_desk",
+   "light": "dark",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "The clock is moving again. For the first time all day.",
+   "cam": "clock",
+   "light": "dark",
+   "sfx": [
+    "clock"
+   ],
+   "clock": [
+    4,
+    18
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Maya texts.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:19",
+    "msgs": [
+     [
+      "in",
+      "are you back in 214??"
+     ],
+     [
+      "out",
+      "yes. door is shut"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Then she asks the one thing you didn't think about.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:19",
+    "msgs": [
+     [
+      "in",
+      "are you back in 214??"
+     ],
+     [
+      "out",
+      "yes. door is shut"
+     ],
+     [
+      "in",
+      "you left the door open"
+     ],
+     [
+      "in",
+      "for how long?"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "Long enough.",
+   "cam": "class_wide",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "From the back of the room, something breathes.",
+   "cam": "class_wide2",
+   "light": "dark",
+   "sfx": [
+    "drone",
+    "hit"
+   ]
+  }
+ ]
+}

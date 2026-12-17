@@ -1,0 +1,187 @@
+{
+ "style": "pov",
+ "series": "ROOM 214",
+ "part": 8,
+ "title": "POV: The Lights Go Out One By One \ud83d\ude28 (Part 8) #shorts",
+ "description": "You open the door and step into the dark hallway. Maya texts that it cannot cross light, then the hallway lights start going out one by one, and Maya's voice calls you from the dark while the real Maya is still texting.\n\nPart 9 drops soon. Subscribe so you don't miss it.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "suspense",
+  "room 214",
+  "detention",
+  "dont open the door",
+  "story parts",
+  "nobody leaves",
+  "part 8"
+ ],
+ "cast": {
+  "N": {
+   "voice": "en-US-AndrewNeural",
+   "rate": "+6%",
+   "pitch": "-2Hz",
+   "color": [
+    255,
+    255,
+    255
+   ],
+   "role": "narrator speaking to 'you'"
+  },
+  "HALL": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-18%",
+   "pitch": "-22Hz",
+   "color": [
+    120,
+    210,
+    255
+   ],
+   "muffle": true,
+   "role": "the voice through the door (it copies people, e.g. Mr. Harlow)"
+  },
+  "SPEAKER": {
+   "voice": "en-US-RogerNeural",
+   "rate": "-12%",
+   "pitch": "-14Hz",
+   "color": [
+    255,
+    70,
+    70
+   ],
+   "radio": true,
+   "role": "the school loudspeaker (also it)"
+  },
+  "MAYA": {
+   "voice": "en-US-AnaNeural",
+   "rate": "+6%",
+   "pitch": "+0Hz",
+   "color": [
+    255,
+    214,
+    70
+   ],
+   "muffle": true,
+   "role": "Maya on a quiet phone call (use rarely, mostly she texts)"
+  }
+ },
+ "segments": [
+  {
+   "who": "N",
+   "text": "You open the door.",
+   "cam": "hall_empty_door",
+   "light": "dark",
+   "sfx": [
+    "handle"
+   ],
+   "time": {
+    "t": "TUESDAY \u00b7 4:16 PM",
+    "s": "Room 214 \u00b7 Detention"
+   },
+   "acts": {
+    "DOOR": "handle"
+   }
+  },
+  {
+   "who": "N",
+   "text": "The hallway is empty. Only the emergency lights are on.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": [
+    "drone"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Your phone buzzes.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:16",
+    "msgs": [
+     [
+      "in",
+      "WAIT"
+     ],
+     [
+      "in",
+      "it cant cross light"
+     ],
+     [
+      "in",
+      "stay under the lights. dont stop"
+     ]
+    ]
+   }
+  },
+  {
+   "who": "N",
+   "text": "You take one step. Then another.",
+   "cam": "hall_long",
+   "light": "flicker",
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Behind you, the first light goes out.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": [
+    "power_down"
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Then the next one. It's coming closer.",
+   "cam": "hall_long",
+   "light": "dark",
+   "sfx": [
+    "power_down",
+    "drone"
+   ]
+  },
+  {
+   "who": "HALL",
+   "text": "Over here! It's me, Maya! Come to me!",
+   "cam": "hall_long",
+   "light": "dark",
+   "tag": "FROM THE DARK",
+   "sfx": []
+  },
+  {
+   "who": "N",
+   "text": "But your phone says Maya is still typing.",
+   "cam": "pov_phone",
+   "light": "dark",
+   "sfx": [
+    "ding",
+    "hit"
+   ],
+   "phone": {
+    "from": "Maya",
+    "clock": "4:17",
+    "msgs": [
+     [
+      "in",
+      "im still in the library"
+     ],
+     [
+      "in",
+      "whoever is calling you"
+     ],
+     [
+      "in",
+      "ITS NOT ME"
+     ]
+    ]
+   }
+  }
+ ]
+}
