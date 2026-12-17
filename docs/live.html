@@ -4,14 +4,14 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Channels Live · Empire · Nobody Leaves</title>
+<title>Channels Live · Empire · Nobody · Stick Happens</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0b10; --panel:#12141c; --panel2:#171a24; --line:#232736; --text:#eef0f6; --muted:#8a90a6; --dim:#5d6378;
     --green:#3ddc97; --red:#ff5a5f;
-    --empire:#f5b942; --dastan:#2ec4b6; --nobody:#ff4d5e;
+    --empire:#f5b942; --dastan:#2ec4b6; --nobody:#ff4d5e; --stick:#ffd23f;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -31,7 +31,7 @@
   .tot .v{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
   .tot .d{font-size:12px;margin-top:2px;color:var(--dim)}
   .up{color:var(--green)!important}
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
   .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
   .card .glow{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.10;filter:blur(30px)}
@@ -75,7 +75,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Channels Live <small>Empire Maps · Nobody Leaves</small></h1>
+    <h1>Channels Live <small>Empire Maps · Nobody Leaves · Stick Happens</small></h1>
     <div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div>
   </header>
   <div class="err" id="err"></div>
@@ -98,6 +98,8 @@ const CH = [
     sched: [], url: "https://www.youtube.com/channel/UCVdXw8lLp-Ap4OQR_S2LmRA" },
   { key: "nobody", name: "Nobody Leaves", short: "NL", color: "var(--nobody)", tag: "3 parts / day",
     sched: ["11 PM","9 AM","1 PM"], url: "https://www.youtube.com/channel/UCMhJcTmQZvKaAXWhWbsWduQ" },
+  { key: "stick", name: "Stick Happens", short: "SH", color: "var(--stick)", tag: "4 Shorts / day",
+    sched: ["8 AM","11 AM","8 PM","1 AM"], url: "https://www.youtube.com/channel/UCs1lPyPxwIF3Kk9BGd4ShmA" },
 ];
 const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
 const short = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
@@ -165,7 +167,7 @@ function render(st){
   document.getElementById("tLikes").textContent = fmt(tl);
   document.getElementById("tCom").textContent = fmt(tc) + " comments";
   const btot = CH.reduce((a,c)=>a+(base[c.key]||0),0); const dtot = tv - btot;
-  const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "all 3 channels"; el.classList.toggle("up", dtot>0);
+  const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "all channels"; el.classList.toggle("up", dtot>0);
   updAgo(st.updated);
 }
 let lastUpd = null;
