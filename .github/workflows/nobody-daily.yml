@@ -28,11 +28,17 @@ jobs:
           import json, datetime as d
           now = d.datetime.now(d.timezone.utc)
           t = now.replace(hour=15, minute=0, second=0, microsecond=0)
-          t = t if t > now + d.timedelta(minutes=10) else t + d.timedelta(days=1)
-          b = t.date().isoformat()
-          done = [h for h in json.load(open("h.json")) if h.get("batch") == b]
-          print("batch=" + b)
-          print("need=" + ("false" if done and "${{ github.event_name }}" == "schedule" else "true"))
+          # earliest 15:00 UTC slot we can still make (render takes ~50 min)
+          t = t if t > now + d.timedelta(minutes=55) else t + d.timedelta(days=1)
+          hist = json.load(open("h.json"))
+          made = sorted({h.get("batch") for h in hist if h.get("batch")})
+          b = t.date()
+          if made:  # keep one day of buffer: make the batch after the newest one, so late GitHub crons never leave a gap
+            b = max(b, d.date.fromisoformat(made[-1]) + d.timedelta(days=1))
+          ahead = (b - t.date()).days
+          sched = "${{ github.event_name }}" == "schedule"
+          print("batch=" + b.isoformat())
+          print("need=" + ("false" if sched and ahead > 1 else "true"))
           EOF
       - name: Tools
         if: steps.g.outputs.need == 'true'
