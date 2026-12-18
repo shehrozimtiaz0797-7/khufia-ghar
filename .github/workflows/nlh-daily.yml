@@ -73,8 +73,18 @@ jobs:
         run: |
           echo "[]" > done.json; i=0
           for t in $SLOTS; do i=$((i+1)); [ -f work/s$i.mp4 ] || break
+            # owner 18 Dec: number them as parts, continuing after Part 6 (Part 7, 8, 9 ...)
+            python3 - "$i" <<'EOF'
+          import json, re, sys
+          i = sys.argv[1]; p = f"work/s{i}.json"; s = json.load(open(p))
+          n = 7 + len(json.load(open("history.json"))) + len(json.load(open("done.json")))
+          base = re.sub(r"\s*😨?\s*#shorts\s*$", "", s["title"]).strip()[:56]
+          s["title"] = f"{base} 😨 (Part {n}) #shorts"; s["part"] = n
+          s["description"] = s["description"].replace("Follow for a new scary story every day.", f"Part {n + 1} drops soon. Follow so you don't miss it.")
+          json.dump(s, open(p, "w"), indent=1, ensure_ascii=False); print(s["title"])
+          EOF
             python3 nobody/upload.py work/s$i.mp4 work/s$i.json $t || { echo "upload $i failed"; continue; }
-            python3 -c "import json;d=json.load(open('done.json'));s=json.load(open('work/s$i.json'));d.append({'title':s['title'],'theme':s.get('theme'),'voice':s.get('voice'),'video':open('work/s$i.mp4.id').read().strip(),'publishAt':'$t'});json.dump(d,open('done.json','w'))"
+            python3 -c "import json;d=json.load(open('done.json'));s=json.load(open('work/s$i.json'));d.append({'part':s.get('part'),'title':s['title'],'theme':s.get('theme'),'voice':s.get('voice'),'video':open('work/s$i.mp4.id').read().strip(),'publishAt':'$t'});json.dump(d,open('done.json','w'))"
           done; cat done.json
       - name: Record history
         if: steps.g.outputs.need == 'true' && (inputs.upload || 'true') == 'true'
