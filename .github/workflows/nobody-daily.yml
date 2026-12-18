@@ -20,6 +20,7 @@ jobs:
       batch: ${{ steps.g.outputs.batch }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 18 Dec: a queued run must see the newest series.json (github.sha is stale -> parts 7-9 were made twice)
       - id: g
         name: Already made for this batch?
         run: |
@@ -68,6 +69,7 @@ jobs:
       matrix: { part: [1, 2, 3], shard: [0, 1, 2, 3, 4, 5] }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 18 Dec: a queued run must see the newest series.json (github.sha is stale -> parts 7-9 were made twice)
       - uses: actions/download-artifact@v4
         with: { name: work, path: work }
       - uses: actions/cache@v4
@@ -113,6 +115,7 @@ jobs:
       matrix: { part: [1, 2, 3] }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 18 Dec: a queued run must see the newest series.json (github.sha is stale -> parts 7-9 were made twice)
       - uses: actions/download-artifact@v4
         with: { name: work, path: work }
       - uses: actions/download-artifact@v4
@@ -137,6 +140,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # 18 Dec: a queued run must see the newest series.json (github.sha is stale -> parts 7-9 were made twice)
       - uses: actions/download-artifact@v4
         with: { name: work, path: work }
       - uses: actions/download-artifact@v4
