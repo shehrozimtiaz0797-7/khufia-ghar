@@ -116,7 +116,11 @@ function countTo(el, to){
   requestAnimationFrame(step); flash(el);
 }
 function flash(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
-function chanData(st, key){ return key === "empire" ? { subscribers: st.subscribers, views: st.views, videos: st.videos, likes: st.likes, comments: st.comments, latest: st.latest || [] } : st[key]; }
+function chanData(st, key){
+  const d = key === "empire" ? { subscribers: st.subscribers, views: st.views, videos: st.videos, likes: st.likes, comments: st.comments, latest: st.latest || [] } : st[key];
+  // YouTube's channel total lags hours behind; never show less than the sum of the listed videos (new channels show 0 for a day)
+  if (d && key !== "empire") { const s = (d.latest || []).reduce((a, v) => a + (v.views || 0), 0); if (s > (d.views || 0)) d.views = s; }
+  return d; }
 
 function buildCards(){
   document.getElementById("cards").innerHTML = CH.map(c => `
