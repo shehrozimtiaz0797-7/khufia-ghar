@@ -1,0 +1,30 @@
+name: TTS helper (voice lines for tests)
+on:
+  workflow_dispatch:
+    inputs:
+      lines: { description: "JSON list of lines", required: true }
+      voice: { description: "edge voice", default: "en-US-AndrewNeural" }
+      rate: { default: "-8%" }
+      pitch: { default: "-4Hz" }
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Speak
+        env: { LINES: "${{ inputs.lines }}", VOICE: "${{ inputs.voice }}", RATE: "${{ inputs.rate }}", PITCH: "${{ inputs.pitch }}" }
+        run: |
+          pip install -q edge-tts
+          mkdir out && cd out
+          python3 - <<'EOF'
+          import asyncio, json, os, edge_tts
+          async def main():
+              for i, t in enumerate(json.loads(os.environ["LINES"])):
+                  c = edge_tts.Communicate(t, os.environ["VOICE"], rate=os.environ["RATE"], pitch=os.environ["PITCH"])
+                  await c.save(f"l{i}.mp3")
+          asyncio.run(main())
+          EOF
+          git init -q && git checkout -q -b tts-out && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm tts
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" tts-out
