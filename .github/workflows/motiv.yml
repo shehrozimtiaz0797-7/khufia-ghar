@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       items: { description: "space separated script|publishAt (e.g. v1_start|2026-12-18T15:00:00Z)", required: true }
-      render: { description: "render (true) or reuse videos on branch motiv-out (false)", default: "true" }
+      render: { description: "true = render, false = reuse videos on branch motiv-out, remux = reuse video + new music", default: "true" }
       upload: { description: "upload to YouTube (true/false)", default: "false" }
 permissions:
   contents: write
@@ -35,6 +35,13 @@ jobs:
         run: |
           git fetch -q --depth 1 origin motiv-out && mkdir -p out
           for it in $ITEMS; do s=$(echo $it | cut -d'|' -f1); git show origin/motiv-out:$s.mp4 > out/$s.mp4; done; ls -la out
+      - name: New music on the rendered video (remux)
+        if: inputs.render == 'remux'
+        run: |
+          for it in $ITEMS; do s=$(echo $it | cut -d'|' -f1)
+            (cd motiv && python3 -c "import $s as m; m.music('../out/$s.wav')")
+            ffmpeg -y -loglevel error -i out/$s.mp4 -i out/$s.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/$s.new.mp4 && mv out/$s.new.mp4 out/$s.mp4; done
+          ls -la out
       - name: Upload
         if: inputs.upload == 'true'
         env:
