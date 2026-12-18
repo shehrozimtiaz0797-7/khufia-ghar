@@ -12,6 +12,7 @@ jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env: { ITEMS: "${{ inputs.items }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -25,7 +26,7 @@ jobs:
         if: inputs.render == 'true'
         run: |
           mkdir -p out
-          for it in ${{ inputs.items }}; do s=$(echo $it | cut -d'|' -f1); (cd motiv && python3 $s.py ../out/$s.mp4) & done; wait
+          for it in $ITEMS; do s=$(echo $it | cut -d'|' -f1); (cd motiv && python3 $s.py ../out/$s.mp4) & done; wait
           ls -la out
           U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
           cd out && git init -q && git checkout -q -b motiv-out && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "motiv videos" && git push -qf "$U" motiv-out
@@ -33,7 +34,7 @@ jobs:
         if: inputs.render != 'true'
         run: |
           git fetch -q --depth 1 origin motiv-out && mkdir -p out
-          for it in ${{ inputs.items }}; do s=$(echo $it | cut -d'|' -f1); git show origin/motiv-out:$s.mp4 > out/$s.mp4; done; ls -la out
+          for it in $ITEMS; do s=$(echo $it | cut -d'|' -f1); git show origin/motiv-out:$s.mp4 > out/$s.mp4; done; ls -la out
       - name: Upload
         if: inputs.upload == 'true'
         env:
@@ -41,6 +42,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
         run: |
-          for it in ${{ inputs.items }}; do s=$(echo $it | cut -d'|' -f1); t=$(echo $it | cut -d'|' -f2)
+          for it in $ITEMS; do s=$(echo $it | cut -d'|' -f1); t=$(echo $it | cut -d'|' -f2)
             python3 nobody/upload.py out/$s.mp4 motiv/meta/$s.json $t; echo "$s $(cat out/$s.mp4.id) $t" >> uploaded.txt; done
           cat uploaded.txt
