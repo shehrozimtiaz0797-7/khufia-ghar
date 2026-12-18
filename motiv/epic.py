@@ -301,3 +301,119 @@ def write_style(path, style, **kw):
     y = {"epic": make, "uplift": make_uplift, "trap": make_trap}[style](**kw)
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32767).astype(np.int16).tobytes())
+
+
+# ---------------- style 4: emotional piano (solo piano that grows into strings, no drums until the end) ----------------
+def make_piano(total=30.0, brk=(15.0, 17.0), drop=17.5, end=27.0, semis=0, bpm=76.0, seed=41, build_from=7.0):
+    global rng
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm; bar = 4 * beat; m = 2 ** (semis / 12)
+    # F major / D minor: Dm - Bb - F - C
+    ch = [(293.66, 349.23, 440.0), (233.08, 293.66, 349.23), (349.23, 440.0, 523.25), (261.63, 329.63, 392.0)]
+    root = [73.42, 58.27, 87.31, 65.41]
+    ch = [tuple(f * m for f in c) for c in ch]; root = [f * m for f in root]
+    n = int((total + 1) * SR); mus = np.zeros(n); drm = np.zeros(n)
+    for b in range(int(total / bar) + 2):
+        t0 = b * bar; c = b % 4
+        if t0 >= end + 0.3: break
+        full = t0 >= drop - 0.01; build = build_from <= t0 < brk[0]; br = brk[0] <= t0 < brk[1]
+        add(mus, piano(root[c], 4.0, 0.22), t0); add(mus, piano(root[c] * 2, 4.0, 0.12), t0)
+        pat = [0, 1, 2, 1, 0, 2, 1, 2] if not full else [0, 1, 2, 1, 2, 1, 0, 2]
+        for i in range(8):
+            tt = t0 + i * beat / 2
+            if tt >= end or (br and i % 2): continue
+            add(mus, piano(ch[c][pat[i]] * (2 if full and i % 4 == 0 else 1), 2.0, 0.10), tt)
+        if build or full: add(mus, strings([f / 2 for f in ch[c]] + list(ch[c]), bar + 0.4, 0.04 if build else 0.07, 2400, 1.0), t0)
+        if full:
+            add(mus, piano(ch[c][2] * 2, 2.5, 0.12), t0); add(mus, piano(ch[c][1] * 2, 2.5, 0.10), t0 + 2 * beat)
+            add(drm, tom(70, 0.5), t0); add(drm, tom(70, 0.35), t0 + 2.5 * beat)
+    add(mus, riser(2.0, 0.12), drop - 2.0); add(drm, boom(0.6), drop)
+    add(drm, boom(0.8), end); add(mus, strings([ch[0][0] / 2] + list(ch[0]), 3.5, 0.1, 3000, 0.05), end)
+    for f in ch[0]: add(mus, piano(f, 3.5, 0.14), end)
+    return finish(reverb(mus, 2.8, 0.38) + reverb(drm, 1.5, 0.2), total)
+
+# ---------------- style 5: battle march (taiko drums, staccato strings, low horns) ----------------
+def make_march(total=30.0, brk=(14.0, 16.5), drop=17.0, end=27.0, semis=0, bpm=92.0, seed=51, build_from=4.0):
+    global rng
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm; bar = 4 * beat; m = 2 ** (semis / 12)
+    # C minor: Cm - Ab - Eb - Bb
+    ch = [(130.81, 155.56, 196.0), (103.83, 130.81, 155.56), (155.56, 196.0, 233.08), (116.54, 146.83, 174.61)]
+    root = [65.41, 51.91, 77.78, 58.27]
+    ch = [tuple(f * m for f in c) for c in ch]; root = [f * m for f in root]
+    n = int((total + 1) * SR); mus = np.zeros(n); drm = np.zeros(n)
+    for b in range(int(total / bar) + 2):
+        t0 = b * bar; c = b % 4
+        if t0 >= end + 0.3: break
+        full = t0 >= drop - 0.01; build = build_from <= t0 < brk[0]; br = brk[0] <= t0 < brk[1]
+        # staccato strings: 8ths, accent pattern
+        if not br:
+            for i in range(8):
+                tt = t0 + i * beat / 2
+                if tt >= end: continue
+                s = fft_filter(supersaw(ch[c][0] * (2 if i in (3, 6) else 1), 0.16, 0.008, 5), lo=120, hi=2600 if full else 1600)
+                add(mus, s * adsr(len(s), 0.004, 0.05, 0.5, 0.05) * (0.09 if i in (0, 3, 6) else 0.05), tt)
+        add(mus, strings([root[c] * 2, ch[c][0], ch[c][2]], bar + 0.3, 0.03 if not full else 0.05, 1500, 0.5), t0)
+        if full: add(mus, brass([root[c] * 2, ch[c][0], ch[c][1], ch[c][2]], bar, 0.06), t0)
+        # taiko pattern
+        if build or full:
+            for off, v in ((0, 1.0), (1.5, 0.6), (2, 0.9), (3, 0.6), (3.5, 0.7)):
+                tt = t0 + off * beat
+                if tt < end: add(drm, tom(62 if off in (0, 2) else 95, 0.7 * v * (1 if full else 0.6)), tt)
+            if full:
+                add(drm, snare(0.3), t0 + beat); add(drm, snare(0.3), t0 + 3 * beat)
+                if c == 0: add(drm, crash(0.18), t0)
+        elif not br:
+            add(drm, tom(62, 0.35), t0)
+    k = 0
+    while drop - 1.6 + k * beat / 4 < drop:
+        add(drm, tom(100, 0.15 + 0.45 * k / 8), drop - 1.6 + k * beat / 4); k += 1
+    add(drm, boom(1.0), drop); add(drm, crash(0.3), drop); add(drm, boom(1.0), end); add(drm, crash(0.32), end)
+    add(mus, brass([root[0] * 2, ch[0][0], ch[0][1], ch[0][2]], 3.5, 0.1), end)
+    return finish(reverb(mus, 2.2, 0.3) + reverb(drm, 1.4, 0.18), total)
+
+# ---------------- style 6: synth drive (arpeggiator, four-on-the-floor, 80s synthwave feel) ----------------
+def make_synth(total=30.0, brk=(14.0, 16.0), drop=16.4, end=27.0, semis=0, bpm=112.0, seed=61, build_from=4.0):
+    global rng
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm; bar = 4 * beat; m = 2 ** (semis / 12)
+    # A minor: Am - F - G - Em
+    ch = [(220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (164.81, 196.0, 246.94)]
+    root = [55.0, 43.65, 49.0, 41.2]
+    ch = [tuple(f * m for f in c) for c in ch]; root = [f * m for f in root]
+    n = int((total + 1) * SR); mus = np.zeros(n); drm = np.zeros(n)
+    for b in range(int(total / bar) + 2):
+        t0 = b * bar; c = b % 4
+        if t0 >= end + 0.3: break
+        full = t0 >= drop - 0.01; build = build_from <= t0 < brk[0]; br = brk[0] <= t0 < brk[1]
+        arp = [ch[c][0], ch[c][1], ch[c][2], ch[c][1] * 2, ch[c][2], ch[c][1], ch[c][0] * 2, ch[c][2]]
+        for i in range(16):
+            tt = t0 + i * beat / 4
+            if tt >= end or (br and i % 4): continue
+            s = fft_filter(saw(arp[i % 8] * 2, T(beat / 4 * 0.8)), hi=2200 if full else 1200, order=2)
+            add(mus, s * adsr(len(s), 0.003, 0.06, 0.4, 0.03) * 0.05, tt)
+        add(mus, strings(list(ch[c]), bar + 0.3, 0.035 if not full else 0.055, 3000, 0.3), t0)
+        if build or full:
+            for i in range(8):
+                tt = t0 + i * beat / 2
+                if tt < end:
+                    s = fft_filter(saw(root[c] * 2, T(beat / 2 * 0.85)), hi=500, order=2); add(mus, s * adsr(len(s), 0.003, 0.1, 0.7, 0.04) * 0.14, tt)
+        for i in range(4):
+            tt = t0 + i * beat
+            if tt >= end: continue
+            if full:
+                add(drm, kick(0.9), tt); add(drm, hat(0.08, True), tt + beat / 2)
+                if i % 2: add(drm, snare(0.42), tt)
+            elif build:
+                add(drm, kick(0.5), tt)
+        if full and c == 0 and t0 < end: add(drm, crash(0.15), t0)
+    add(mus, riser(2.0, 0.2), drop - 2.0); add(drm, crash(0.28), drop); add(drm, boom(0.8), end); add(drm, crash(0.3), end)
+    add(mus, strings([ch[0][0] / 2] + list(ch[0]), 3.5, 0.09, 3500, 0.05), end)
+    return finish(reverb(mus, 1.6, 0.25) + reverb(drm, 0.8, 0.1), total)
+
+STYLES = {"epic": make, "uplift": make_uplift, "trap": make_trap, "piano": make_piano, "march": make_march, "synth": make_synth}
+
+def write_style(path, style, **kw):
+    y = STYLES[style](**kw)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32767).astype(np.int16).tobytes())
