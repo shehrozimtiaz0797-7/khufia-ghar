@@ -154,3 +154,150 @@ def write(path, **kw):
     y = make(**kw)
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32767).astype(np.int16).tobytes())
+
+
+# ---------------- style 2: uplifting / hopeful (major key, claps, plucks, four-on-the-floor) ----------------
+def pluck(f, d=0.5, vol=0.1):
+    t = T(d); s = sum(a * np.sin(2 * np.pi * f * h * t) * np.exp(-t * (9 + 4 * h)) for h, a in ((1, 1), (2, .6), (3, .35), (4, .2)))
+    return s * vol * adsr(len(t), 0.002, 0.05, 1, 0.03)
+
+def clap(vol=0.35):
+    t = T(0.35); n = fft_filter(rng.normal(0, 1, len(t)), lo=900, hi=7000)
+    e = np.exp(-t * 18); e[:int(0.012 * SR)] *= 1.6; e[int(0.008 * SR):int(0.016 * SR)] *= 0.4
+    return n * e * vol
+
+def hat(vol=0.08, open_=False):
+    t = T(0.25 if open_ else 0.06); return fft_filter(rng.normal(0, 1, len(t)), lo=7000) * np.exp(-t * (14 if open_ else 70)) * vol
+
+def make_uplift(total=32.0, brk=(7.4, 10.0), drop=10.4, end=27.4, semis=0, bpm=118.0, seed=21, build_from=3.0):
+    global rng
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm; bar = 4 * beat; m = 2 ** (semis / 12)
+    # D major: D - A - Bm - G (I-V-vi-IV)
+    ch = [(293.66, 369.99, 440.0), (220.0, 277.18, 329.63), (246.94, 293.66, 369.99), (196.0, 246.94, 293.66)]
+    root = [73.42, 55.0, 61.74, 49.0]
+    mel = [[587.33, 739.99, 880.0, 739.99, 659.25, 587.33, 659.25, 739.99], [554.37, 659.25, 880.0, 659.25, 554.37, 493.88, 554.37, 659.25],
+           [587.33, 739.99, 987.77, 880.0, 739.99, 659.25, 587.33, 493.88], [493.88, 587.33, 739.99, 587.33, 493.88, 440.0, 493.88, 587.33]]
+    ch = [tuple(f * m for f in c) for c in ch]; root = [f * m for f in root]; mel = [[f * m for f in r] for r in mel]
+    n = int((total + 1) * SR); mus = np.zeros(n); drm = np.zeros(n)
+    for b in range(int(total / bar) + 2):
+        t0 = b * bar; c = b % 4
+        if t0 >= end + 0.5: break
+        brk_ = brk[0] <= t0 < brk[1]; full = t0 >= drop - 0.01; build = build_from <= t0 < brk[0]
+        # bright piano chords on every beat (quarter stabs) / held in intro & break
+        if full or build:
+            for i in range(4):
+                tt = t0 + i * beat
+                if tt < end:
+                    for f in ch[c]: add(mus, piano(f * 2, 0.9, 0.05 if full else 0.035), tt)
+        else:
+            for f in ch[c]: add(mus, piano(f * 2, 3.0, 0.07), t0)
+        # pluck melody (8ths)
+        if not brk_:
+            for i in range(8):
+                tt = t0 + i * beat / 2
+                if tt < end: add(mus, pluck(mel[c][i], 0.5, 0.08 if full else 0.06), tt)
+        # bass
+        if full:
+            for i in range(8):
+                tt = t0 + i * beat / 2
+                if tt < end and i % 2 == 1:
+                    s = fft_filter(supersaw(root[c] * 2, beat / 2 * 0.9, 0.006, 3), hi=700); add(mus, s * adsr(len(s), 0.005, 0.1, 0.7, 0.05) * 0.12, tt)
+        else:
+            add(mus, piano(root[c] * 2, 3.5, 0.18), t0)
+        # pad
+        add(mus, strings(list(ch[c]), bar + 0.3, 0.03 if not full else 0.045, 2600, 0.4), t0)
+        # drums: claps on 2 & 4 in build, four-on-the-floor + claps + hats in full
+        for i in range(4):
+            tt = t0 + i * beat
+            if tt >= end: continue
+            if full:
+                add(drm, kick(0.85), tt); add(drm, hat(0.09, True), tt + beat / 2)
+                if i % 2: add(drm, clap(0.4), tt)
+            elif build and i % 2: add(drm, clap(0.28), tt)
+        if full and c == 0 and t0 < end: add(drm, crash(0.15), t0)
+    k = 0
+    while drop - 1.5 + k * beat / 4 < drop:
+        add(drm, clap(0.08 + 0.25 * k / 6), drop - 1.5 + k * beat / 4); k += 1
+    add(mus, riser(2.0, 0.18), drop - 2.0); add(drm, crash(0.28), drop); add(drm, kick(1.0), drop)
+    add(drm, boom(0.7), end); add(drm, crash(0.32), end)
+    for f in ch[0]: add(mus, piano(f * 2, 3.5, 0.12), end)
+    add(mus, strings([ch[0][0], ch[0][1], ch[0][2], ch[0][0] * 2], 3.6, 0.08, 4000, 0.05), end)
+    out = reverb(mus, 1.8, 0.25) + reverb(drm, 0.8, 0.10)
+    return finish(out, total)
+
+# ---------------- style 3: intense / dark trap-cinematic (808, hats rolls, low brass) ----------------
+def sub808(f, d, vol=0.5):
+    t = T(d); ff = f * (1 + 0.5 * np.exp(-t * 30))
+    s = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(ff) / SR)) * adsr(len(t), 0.003, 0.2, 0.8, 0.15)
+    return s * vol
+
+def brass(freqs, d, vol=0.06):
+    s = sum(supersaw(f, d, 0.004, 3) for f in freqs); s = fft_filter(s, lo=60, hi=1100, order=3)
+    return s * adsr(len(s), 0.06, 0.3, 0.7, 0.25) * vol
+
+def make_trap(total=32.0, brk=(12.0, 16.6), drop=17.0, end=28.0, semis=0, bpm=140.0, seed=31, build_from=5.0):
+    global rng
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm; bar = 4 * beat; m = 2 ** (semis / 12)
+    # E minor: Em - C - G - D  (i - VI - III - VII), half-time feel
+    ch = [(164.81, 196.0, 246.94), (130.81, 164.81, 196.0), (196.0, 246.94, 293.66), (146.83, 185.0, 220.0)]
+    root = [41.2, 32.7, 49.0, 36.71]
+    bell = [[659.25, 0, 783.99, 659.25, 0, 987.77, 880.0, 0], [523.25, 0, 659.25, 523.25, 0, 783.99, 659.25, 0],
+            [587.33, 0, 783.99, 587.33, 0, 987.77, 880.0, 0], [587.33, 0, 739.99, 587.33, 0, 880.0, 739.99, 0]]
+    ch = [tuple(f * m for f in c) for c in ch]; root = [f * m for f in root]; bell = [[f * m for f in r] for r in bell]
+    n = int((total + 1) * SR); mus = np.zeros(n); drm = np.zeros(n)
+    bar2 = 2 * bar   # one chord per 2 bars
+    for b in range(int(total / bar2) + 2):
+        t0 = b * bar2; c = b % 4
+        if t0 >= end + 0.5: break
+        brk_ = brk[0] <= t0 < brk[1]; full = t0 >= drop - 0.01; build = build_from <= t0 < brk[0]
+        add(mus, strings(list(ch[c]), bar2 + 0.3, 0.04 if not full else 0.05, 1800, 0.8), t0)
+        # dark bell motif (8ths over 2 bars at half speed)
+        if not brk_:
+            for i in range(16):
+                f = bell[c][i % 8]; tt = t0 + i * beat / 2
+                if f and tt < end: add(mus, pluck(f, 0.7, 0.05) + piano(f, 0.7, 0.03), tt)
+        if full:
+            add(mus, brass([f / 2 for f in ch[c]] + [ch[c][0]], bar2, 0.05), t0)
+            # 808 on 1, the "and" of 2, and 3 of bar 2
+            for off in (0, 1.5, 4, 6.5):
+                tt = t0 + off * beat
+                if tt < end: add(mus, sub808(root[c] * 2, beat * 1.4, 0.4), tt)
+        elif build:
+            add(mus, sub808(root[c] * 2, bar, 0.22), t0)
+        for bb in range(2):
+            tb = t0 + bb * bar
+            if tb >= end: continue
+            if full:
+                add(drm, kick(0.9), tb); add(drm, snare(0.5), tb + 2 * beat); add(drm, clap(0.25), tb + 2 * beat)
+                if bb == 1: add(drm, kick(0.7), tb + 2.75 * beat)
+                for i in range(16):                      # hats in 16ths with rolls at the end of every 2nd bar
+                    tt = tb + i * beat / 4
+                    if tt >= end: continue
+                    if bb == 1 and i >= 12:
+                        for r in range(3): add(drm, hat(0.06), tt + r * beat / 12)
+                    elif i % 2 == 0: add(drm, hat(0.07 if i % 4 else 0.09), tt)
+            elif build:
+                for i in range(8):
+                    tt = tb + i * beat / 2
+                    if tt < end: add(drm, hat(0.05), tt)
+    k = 0
+    while drop - 1.3 + k * beat / 4 < drop:
+        add(drm, snare(0.06 + 0.3 * k / 8), drop - 1.3 + k * beat / 4); k += 1
+    add(mus, riser(2.2, 0.22), drop - 2.2); add(drm, boom(1.0), drop); add(drm, crash(0.25), drop)
+    add(drm, boom(1.0), end); add(drm, crash(0.3), end)
+    add(mus, brass([ch[0][0] / 2, ch[0][0], ch[0][1], ch[0][2]], 3.5, 0.09), end)
+    out = reverb(mus, 2.0, 0.22) + reverb(drm, 0.7, 0.08)
+    return finish(out, total)
+
+def finish(out, total):
+    out = out[:int(total * SR)]
+    out *= np.clip(np.arange(len(out)) / (0.3 * SR), 0, 1)
+    fo = int(1.2 * SR); out[-fo:] *= np.linspace(1, 0, fo)
+    return np.tanh(out / np.abs(out).max() * 1.6) / np.tanh(1.6) * 0.89
+
+def write_style(path, style, **kw):
+    y = {"epic": make, "uplift": make_uplift, "trap": make_trap}[style](**kw)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32767).astype(np.int16).tobytes())
