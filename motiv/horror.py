@@ -21,7 +21,7 @@ EVENTS = {
     "mirror": ["none", "smile", "flicker"],
     "stairs": ["none", "flicker", "eyes", "figure"],
 }
-CAP_Y = {"room": 880, "phone": 1640, "door": 1640, "hallway": 1640, "road": 1640, "bedroom": 760, "house": 1700,
+CAP_Y = {"room": 880, "phone": 1640, "door": 330, "hallway": 1640, "road": 1640, "bedroom": 760, "house": 1700,
          "mirror": 1440, "stairs": 1640}
 rng = np.random.default_rng(5)
 CACHE = {}
