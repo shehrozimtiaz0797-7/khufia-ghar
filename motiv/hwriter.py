@@ -44,7 +44,7 @@ themes = random.sample(THEMES, N)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
 Write {N} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
 Each story is ONE Short of 24-32 seconds, second person ("you"), simple English, short punchy lines:
-- 6 to 9 segments, 60-85 spoken words in total, each segment ONE sentence of at most 14 words.
+- 6 to 8 segments, 50-70 spoken words in total (the Short must stay under 30 seconds), each segment ONE short sentence of at most 11 words.
 - Segment 1 is a hook that makes people stay (a rule, a strange fact, a time). Give segment 1 a "label" like "3:07 AM · YOUR ROOM".
 - Slow-burn: something small and wrong, then worse, then a twist in the LAST segment that is scary and makes people comment/rewatch.
 - No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
