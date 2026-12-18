@@ -1,0 +1,38 @@
+name: Nobody Leaves unschedule (keep private, remove publishAt)
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "space separated video ids (our own never-published private scheduled uploads)", required: true }
+permissions:
+  contents: read
+jobs:
+  unschedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Unschedule
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.parse, urllib.request
+          def call(url, data=None, method="GET", tok=None, form=False):
+              h = {}
+              if tok: h["Authorization"] = "Bearer " + tok
+              if data is not None:
+                  if form: data = urllib.parse.urlencode(data).encode()
+                  else: data = json.dumps(data).encode(); h["Content-Type"] = "application/json"
+              return json.load(urllib.request.urlopen(urllib.request.Request(url, data, h, method=method)))
+          tok = call("https://oauth2.googleapis.com/token", {"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["NL_YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, "POST", form=True)["access_token"]
+          ids = os.environ["IDS"].split()
+          items = call("https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=" + ",".join(ids), tok=tok)["items"]
+          for v in items:
+              st = v["status"]; sn = v["snippet"]
+              if sn["channelTitle"] != "Nobody Leaves" or st["privacyStatus"] != "private" or not st.get("publishAt"):
+                  print("SKIP", v["id"], sn["channelTitle"], st["privacyStatus"], st.get("publishAt")); continue
+              r = call("https://www.googleapis.com/youtube/v3/videos?part=status", {"id": v["id"], "status": {"privacyStatus": "private", "embeddable": st.get("embeddable", True), "license": st.get("license", "youtube"), "publicStatsViewable": st.get("publicStatsViewable", True), "selfDeclaredMadeForKids": False}}, "PUT", tok)
+              print("DONE", v["id"], r["status"]["privacyStatus"], r["status"].get("publishAt"))
+          EOF
