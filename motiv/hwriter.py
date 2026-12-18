@@ -1,0 +1,79 @@
+"""Write N standalone POV horror Shorts for Nobody Leaves with Gemini (scene/event vocabulary of horror.py).
+usage: python hwriter.py N history.json out_dir      Env: GEMINI_API_KEY"""
+import json, os, random, re, sys, time, urllib.error, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from horror import EVENTS
+
+N = int(sys.argv[1]); hist = json.load(open(sys.argv[2])) if os.path.exists(sys.argv[2]) else []; out = sys.argv[3]
+os.makedirs(out, exist_ok=True)
+KEY = os.environ["GEMINI_API_KEY"]; API = "https://generativelanguage.googleapis.com/v1beta"
+VOICES = ["en-US-AndrewNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-EricNeural"]
+SCENES = {
+    "room": "you alone at a desk under a lamp in a dark room/classroom/office (board, clock, window). events: none, flicker (lamp flickers), dark (lamp dies, two eyes appear behind you), eyes (eyes appear in the dark corner)",
+    "phone": "close-up of you reading texts on your phone. needs \"phone\": {\"from\": name, \"msgs\": [[\"in\"|\"out\", text], ...]} = the WHOLE chat so far (max 5, each under 9 words); event none",
+    "door": "a closed door with a small window, seen from inside. events: none, knock (someone knocks), eyes (glowing eyes in the door window), handle (the handle slowly turns)",
+    "hallway": "a long dark corridor with ceiling lights (school, hotel, hospital, office, apartment). events: none, lights_out (lights die one by one and a tall dark figure gets closer), figure (a tall figure stands far away)",
+    "road": "driving at night on an empty road through dark woods with streetlights. events: none, lights_out (streetlights die one by one, a figure stands in the road, closer each time), figure (a figure stands far down the road)",
+    "bedroom": "you in bed at night, moonlit window, a closet door. events: none, closet (the closet door creaks open, eyes inside), figure (a tall dark figure stands at the foot of your bed), eyes (eyes under the bed)",
+    "house": "a house at night seen from outside, lit windows, moon. events: none, lights_out (the windows go dark one by one, then eyes in a dark window), figure (a dark figure standing in the front yard), eyes (eyes in a dark window)",
+    "mirror": "you facing a bathroom mirror. events: none, smile (your reflection smiles and its eyes glow - you don't), flicker (bathroom light flickers)",
+    "stairs": "looking down basement stairs into darkness, one hanging bulb. events: none, flicker (bulb flickers), eyes (eyes at the bottom), figure (something climbs up toward you)",
+}
+THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleepover at a friend's house", "night drive home",
+          "staying late at school", "new apartment", "grandma's old house", "hotel room on a trip", "hospital night shift",
+          "power outage in a storm", "a text from someone who is dead", "a rule you must not break", "a voice that copies someone you love",
+          "the neighbor who never sleeps", "a door that should be locked", "a phone call at 3 AM", "the basement you are told not to open"]
+
+def call(prompt):
+    for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
+        for t in range(3):
+            try:
+                body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 1.1, "responseMimeType": "application/json"}}
+                req = urllib.request.Request(f"{API}/models/{m}:generateContent?key={KEY}", json.dumps(body).encode(), {"Content-Type": "application/json"})
+                return json.load(urllib.request.urlopen(req, timeout=240))["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as e:
+                print(m, e.code, e.read().decode()[:200])
+                if e.code == 404: break
+                time.sleep(15 * (t + 1))
+            except Exception as e:
+                print(m, e); time.sleep(10)
+    raise SystemExit("gemini failed")
+
+recent = [h.get("title", "") for h in hist[-60:]]
+themes = random.sample(THEMES, N)
+prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
+Write {N} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
+Each story is ONE Short of 24-32 seconds, second person ("you"), simple English, short punchy lines:
+- 6 to 9 segments, 60-85 spoken words in total, each segment ONE sentence of at most 14 words.
+- Segment 1 is a hook that makes people stay (a rule, a strange fact, a time). Give segment 1 a "label" like "3:07 AM · YOUR ROOM".
+- Slow-burn: something small and wrong, then worse, then a twist in the LAST segment that is scary and makes people comment/rewatch.
+- No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
+- Each segment picks ONE scene and ONE event from this list (use 3 to 5 different scenes per story, events must match the scene):
+{json.dumps(SCENES, indent=1)}
+- Do not reuse these recent titles or their ideas: {json.dumps(recent)}
+Return JSON: {{"stories": [{{"title": "POV-style curiosity title under 55 chars, no emojis", "summary": "one sentence",
+ "segments": [{{"text": "...", "scene": "...", "event": "...", "label": "optional, only on segment 1", "phone": "only for scene phone"}}]}}]}}"""
+data = json.loads(re.sub(r"^```(json)?|```$", "", call(prompt).strip()))
+stories = data["stories"][:N]
+assert len(stories) == N, len(stories)
+for i, st in enumerate(stories):
+    segs = []
+    for s in st["segments"][:10]:
+        sc = s.get("scene") if s.get("scene") in EVENTS else "room"
+        ev = s.get("event") if s.get("event") in EVENTS[sc] else "none"
+        g = {"text": re.sub(r"\s+", " ", s["text"]).strip(), "scene": sc, "event": ev}
+        if s.get("label") and not segs: g["label"] = str(s["label"])[:34].upper()
+        if sc == "phone":
+            ph = s.get("phone") if isinstance(s.get("phone"), dict) else {}
+            msgs = [[m[0] if m[0] in ("in", "out") else "in", str(m[1])[:60]] for m in ph.get("msgs", []) if isinstance(m, list) and len(m) == 2]
+            if not msgs: g["scene"], g["event"] = "room", "none"
+            else: g["phone"] = {"from": str(ph.get("from", "Unknown"))[:18], "msgs": msgs[-5:]}
+        segs.append(g)
+    title = re.sub(r"\s+", " ", st["title"]).strip()[:58]
+    story = {"title": f"{title} 😨 #shorts", "summary": st.get("summary", ""),
+             "description": f"{st.get('summary', '')}\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\n"
+                            "This story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+             "tags": ["horror story", "scary stories", "pov", "animated horror", "stickman", "nobody leaves", "creepy", "storytime", "horror shorts", "scary"],
+             "voice": VOICES[(len(hist) + i) % len(VOICES)], "theme": themes[i], "segments": segs}
+    json.dump(story, open(f"{out}/s{i + 1}.json", "w"), indent=1, ensure_ascii=False)
+    print(f"story {i + 1}: {title} | {len(segs)} segs | {sum(len(s['text'].split()) for s in segs)} words | {story['voice']}")
