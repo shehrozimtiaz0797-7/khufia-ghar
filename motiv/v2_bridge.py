@@ -99,7 +99,7 @@ def frame(t):
     return fr
 
 def music(out):
-    epic.write(out, total=TOTAL, brk=(7.4, 10.0), drop=10.4, end=27.4, semis=-2, bpm=108, seed=21, build_from=3.0)
+    epic.write_style(out, "uplift", total=TOTAL, brk=(7.4, 10.0), drop=10.4, end=27.4, semis=0, bpm=118, seed=21, build_from=3.0)
 
 def main():
     out = sys.argv[1]
