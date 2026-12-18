@@ -1,0 +1,85 @@
+name: Nobody Leaves daily (4 cinematic horror stories)
+on:
+  schedule:
+    - cron: "7 10 * * *"    # 18:07 MY: write + voice + render 4 standalone stories, upload them scheduled
+    - cron: "41 11 * * *"   # backup if GitHub skipped the first; the history guard stops duplicates
+  workflow_dispatch:
+    inputs:
+      count: { description: "how many stories", default: "4" }
+      upload: { description: "upload to YouTube (true/false)", default: "true" }
+permissions:
+  contents: write
+concurrency: nlh-daily
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: g
+        name: Slots still free?
+        run: |
+          (git fetch -q --depth 1 origin nlh-out && git show origin/nlh-out:history.json > history.json) || echo "[]" > history.json
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import json, datetime as d
+          # owner 18 Dec: 4 a day at the best times. US evening/night (Nobody/Stick did best at 00-03 UTC) + Asia/Europe evening.
+          SLOTS = [13, 23, 1, 3]
+          now = d.datetime.now(d.timezone.utc); used = {h.get("publishAt") for h in json.load(open("history.json"))}
+          free, day = [], now.replace(minute=0, second=0, microsecond=0)
+          for k in range(72):
+              t = day + d.timedelta(hours=k)
+              iso = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+              if t.hour in SLOTS and t > now + d.timedelta(minutes=70) and iso not in used: free.append(iso)
+          ahead = len([u for u in used if u and u > now.strftime("%Y-%m-%dT%H:%M:%SZ")])
+          sched = "${{ github.event_name }}" == "schedule"
+          need = not (sched and (ahead >= 3 or now.date().isoformat() == "2026-12-18"))   # first scheduled day: 19 Dec (upload limit hit on 18 Dec)
+          print("slots=" + " ".join(free[:int("${{ inputs.count || 4 }}")]))
+          print("need=" + ("true" if need else "false"))
+          EOF
+          cat $GITHUB_OUTPUT
+      - name: Tools
+        if: steps.g.outputs.need == 'true'
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y fonts-inter > /dev/null
+          python3 -m pip install -q --break-system-packages opencv-python-headless numpy pillow edge-tts imageio-ffmpeg
+          which ffmpeg || sudo ln -sf "$(python3 -c 'import imageio_ffmpeg as m;print(m.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - name: Write stories (Gemini)
+        if: steps.g.outputs.need == 'true'
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: cd motiv && python3 hwriter.py ${{ inputs.count || 4 }} ../history.json ../work
+      - name: Voices
+        if: steps.g.outputs.need == 'true'
+        run: for f in work/s*.json; do k=$(basename $f .json); python3 motiv/hvoice.py $f work/v_$k; done
+      - name: Render (2 at a time)
+        if: steps.g.outputs.need == 'true'
+        run: |
+          cd motiv; i=0
+          for f in ../work/s*.json; do k=$(basename $f .json); python3 horror.py $f ../work/v_$k ../work/$k.mp4 & i=$((i+1)); if [ $((i % 2)) = 0 ]; then wait; fi; done; wait
+          ls -la ../work/*.mp4
+      - name: Preview branch (latest batch only)
+        if: steps.g.outputs.need == 'true'
+        run: |
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          mkdir pv && cp work/*.mp4 work/s*.json pv/ && cd pv && git init -q && git checkout -q -b nlh-preview && git add . \
+            && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm preview && git push -qf "$U" nlh-preview
+      - name: Upload (scheduled)
+        if: steps.g.outputs.need == 'true' && (inputs.upload || 'true') == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+          SLOTS: ${{ steps.g.outputs.slots }}
+        run: |
+          echo "[]" > done.json; i=0
+          for t in $SLOTS; do i=$((i+1)); [ -f work/s$i.mp4 ] || break
+            python3 nobody/upload.py work/s$i.mp4 work/s$i.json $t || { echo "upload $i failed"; continue; }
+            python3 -c "import json;d=json.load(open('done.json'));s=json.load(open('work/s$i.json'));d.append({'title':s['title'],'theme':s.get('theme'),'voice':s.get('voice'),'video':open('work/s$i.mp4.id').read().strip(),'publishAt':'$t'});json.dump(d,open('done.json','w'))"
+          done; cat done.json
+      - name: Record history
+        if: steps.g.outputs.need == 'true' && (inputs.upload || 'true') == 'true'
+        run: |
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && (git clone -q --depth 1 -b nlh-out "$U" h || (mkdir h && cd h && git init -q && git checkout -q -b nlh-out && echo "[]" > history.json)) && cd h
+          python3 -c "import json;h=json.load(open('history.json'));h+=json.load(open('${{ github.workspace }}/done.json'));json.dump(h,open('history.json','w'),indent=1)"
+          git add history.json && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "nlh uploads" && git push -q "$U" HEAD:nlh-out
