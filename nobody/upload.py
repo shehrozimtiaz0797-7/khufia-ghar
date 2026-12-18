@@ -2,7 +2,7 @@
 Private + publishAt (YouTube makes it public at that time). If the time is already (almost) past, it goes public now.
 usage: python nobody/upload.py final.mp4 story.json 2026-12-16T15:00:00Z
 Env: YT_CLIENT_ID, YT_CLIENT_SECRET, NL_YT_REFRESH_TOKEN"""
-import datetime as dt, json, os, sys, urllib.parse, urllib.request
+import datetime as dt, json, os, sys, urllib.error, urllib.parse, urllib.request
 
 video, story_path, publish_at = sys.argv[1], sys.argv[2], sys.argv[3]
 st = json.load(open(story_path))
@@ -31,7 +31,10 @@ size = os.path.getsize(video)
 req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                              json.dumps(meta).encode(), {**H, "Content-Type": "application/json; charset=UTF-8",
                                                          "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
-loc = urllib.request.urlopen(req).headers["Location"]
+try:
+    loc = urllib.request.urlopen(req).headers["Location"]
+except urllib.error.HTTPError as e:
+    raise SystemExit("upload start failed: %s %s" % (e.code, e.read().decode()[:600]))
 res = json.load(urllib.request.urlopen(urllib.request.Request(loc, open(video, "rb").read(), {"Content-Type": "video/mp4"}, method="PUT"), timeout=900))
 print("UPLOADED", res["id"], res["status"].get("privacyStatus"), res["status"].get("publishAt"), title)
 with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as f:
