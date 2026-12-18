@@ -129,7 +129,7 @@ def frame(t):
     return fr
 
 def music(out):
-    epic.write(out, total=TOTAL, brk=(12.0, 16.6), drop=17.0, end=28.0, semis=2, bpm=96, seed=31, build_from=5.0)
+    epic.write_style(out, "trap", total=TOTAL, brk=(12.0, 16.6), drop=17.0, end=28.0, semis=0, bpm=140, seed=31, build_from=5.0)
 
 def main():
     out = sys.argv[1]
