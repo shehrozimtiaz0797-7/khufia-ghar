@@ -22,7 +22,11 @@ SCENES = {
 THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleepover at a friend's house", "night drive home",
           "staying late at school", "new apartment", "grandma's old house", "hotel room on a trip", "hospital night shift",
           "power outage in a storm", "a text from someone who is dead", "a rule you must not break", "a voice that copies someone you love",
-          "the neighbor who never sleeps", "a door that should be locked", "a phone call at 3 AM", "the basement you are told not to open"]
+          "the neighbor who never sleeps", "a door that should be locked", "a phone call at 3 AM", "the basement you are told not to open",
+          # 19 Dec trend research (YouTube search, last 7 days): "Hat Man, the Mimic & Baba Yaga vs the Sandman" 491K, Malayalam
+          # "Don't answer even if Mom calls!" 608K, Hindi animated ghost stories 600-735K; our best Short is a phone/message one (Part 4: 729)
+          "sleep paralysis and a tall shadow in a hat at the foot of your bed", "Mom calls your name from the kitchen, but she just texted she is still at work",
+          "a winter storm night and slow knocking from outside in the snow", "a sound downstairs on Christmas Eve that is not your family"]
 
 def call(prompt):
     for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
