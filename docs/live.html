@@ -66,6 +66,10 @@
   .bar i{display:block;height:100%;background:var(--c)}
   .pill.sch{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
   .empty{color:var(--dim);font-size:13px;padding:14px 8px}
+  .sech{font-size:15px;font-weight:700;margin:26px 2px 12px;display:flex;align-items:baseline;gap:10px}
+  .sech small{font-size:12px;color:var(--muted);font-weight:500}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:980px){.cards.two{grid-template-columns:1fr}}
   footer{margin-top:20px;color:var(--dim);font-size:12px;text-align:center}
   .err{display:none;background:#2a1517;border:1px solid #5a2328;color:#ffb3b8;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
   @media (max-width:980px){.cards{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}}
@@ -88,10 +92,14 @@
   </section>
 
   <section class="cards" id="cards"></section>
+
+  <h2 class="sech">Empire Maps on Facebook &amp; Instagram <small id="soc-ago"></small></h2>
+  <section class="cards two" id="social"><div class="empty">loading…</div></section>
   <footer>Numbers refresh by themselves every minute (YouTube data updates about every 5 min). “+” shows growth since you first opened this page today.</footer>
 </div>
 
 <script>
+const URL_SOCIAL = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-social/stats/social.json";
 const URL_STATS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/stats/stats.json";
 const CH = [
   { key: "empire", name: "Empire Maps", short: "EM", color: "var(--empire)", tag: "4 Shorts / day",
@@ -178,7 +186,25 @@ let lastUpd = null;
 function updAgo(iso){ if (iso) lastUpd = iso; if (!lastUpd) return; document.getElementById("ago").textContent = ago(lastUpd); document.getElementById("dot").classList.toggle("stale", (Date.now()-Date.parse(lastUpd)) > 20*60*1000); }
 function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"}); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
+function renderSocial(so){
+  const P = [
+    { k: "facebook", name: "Facebook Page", logo: "f", c: "#1877f2", f: d => [[d.followers, "Followers"], [d.likes, "Page likes"], [d.views25, "Views (last 25 reels)"]] },
+    { k: "instagram", name: "Instagram", logo: "◎", c: "#e1306c", f: d => [[d.followers, "Followers"], [d.posts, "Posts"], [d.views25, "Views (last 25 reels)"]] },
+  ];
+  document.getElementById("social").innerHTML = P.map(p => { const d = so[p.k]; if (!d) return "";
+    const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
+    return `<article class="card" style="--c:${p.c}"><div class="glow"></div>
+      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(d.name || "@" + (d.username || ""))} · reels from Empire Maps Shorts</div></div></div>
+      <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
+      <div class="list"><h3><span>Latest reels</span><span>views</span></h3>${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${ago(v.published)}</div></div>
+        <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; }).join("");
+  document.getElementById("soc-ago").textContent = so.updated ? "updated " + ago(so.updated) : "";
+}
+async function loadSocial(){
+  try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) renderSocial(await r.json()); } catch (e) {}
+}
 async function load(){
+  loadSocial();
   try {
     const r = await fetch(URL_STATS + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
