@@ -1,0 +1,33 @@
+name: Stick Happens backup writer
+
+# Safety net for the Claude "Stick Happens writer" task (owner 19 Dec 2026: nothing may stop if Claude stops).
+# 02:35 MY: if stick-happens queue/<tomorrow> has fewer than 4 skits, Gemini writes the missing ones and they go
+# to the "stick-backup" branch here. stick-happens daily.yml (04:17 MY) takes them from there when needed.
+# To switch off: repo Variables -> BACKUP_OFF = true.
+on:
+  schedule:
+    - cron: "35 18 * * *"
+  workflow_dispatch:
+    inputs:
+      day: { description: "queue day (YYYY-MM-DD), empty = tomorrow UTC", default: "" }
+permissions:
+  contents: write
+jobs:
+  write:
+    if: vars.BACKUP_OFF != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write missing skits
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DAY_IN: ${{ inputs.day }}
+        run: |
+          D=${DAY_IN:-$(date -u -d tomorrow +%F)}
+          python3 stickbak/stick_writer.py "$D" "/tmp/bk/$D"
+          ls /tmp/bk/$D/*.json >/dev/null 2>&1 || { echo "nothing to add"; exit 0; }
+          U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          cd /tmp && (git clone -q --depth 1 -b stick-backup "$U" sb || (mkdir sb && cd sb && git init -q && git checkout -q -b stick-backup)) && cd sb
+          rm -rf "$D" && cp -r "/tmp/bk/$D" . && ls -1d 20* | sort | head -n -10 | xargs -r rm -rf
+          git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "backup skits $D" && git push -q "$U" HEAD:stick-backup
