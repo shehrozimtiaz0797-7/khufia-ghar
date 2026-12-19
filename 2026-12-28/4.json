@@ -1,0 +1,195 @@
+{
+ "id": "2026-12-28-online-class-mute-fail",
+ "slot": 3,
+ "topic": "online class mute fails",
+ "title": "Busted During Online Class at the Cafe ☕💻 #shorts",
+ "description": "Busted During Online Class at the Cafe ☕💻 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #onlineclass #mutefail",
+ "tags": [
+  "online class",
+  "mute fail",
+  "student life",
+  "cafe",
+  "awkward",
+  "school comedy",
+  "shorts",
+  "stickman",
+  "stickman comedy",
+  "funny",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "cafe",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#f59f00",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#3a86ff",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-JennyNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "My professor can totally *hear* you!",
+    "face": "scared",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Relax, your laptop is on *mute*!",
+    "face": "smug",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "angry"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "Stop singing about *pancakes* so loud!",
+    "face": "angry",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "anger",
+    "sfx": "whoosh",
+    "react": {
+     "b": {
+      "face": "happy"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Nobody *cares* in this cafe, dude!",
+    "face": "happy",
+    "pose": "wave",
+    "shot": "wide",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "The class *chat* is going crazy!",
+    "face": "shock",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sweat",
+    "sfx": "tick",
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Check your red *microphone* button icon!",
+    "face": "think",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "a": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "Wait, my *mic* was off completely!",
+    "face": "normal",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "ding",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "See? I am always *right* today!",
+    "face": "smug",
+    "pose": "hips",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sparkle",
+    "react": {
+     "a": {
+      "face": "scared"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "Then who typed that *warning* message?",
+    "face": "scared",
+    "pose": "think",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Your *professor* is sitting behind you!",
+    "face": "shock",
+    "pose": "point",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "boom",
+    "react": {
+     "a": {
+      "face": "shock"
+     }
+    },
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

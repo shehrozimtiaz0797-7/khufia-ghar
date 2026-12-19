@@ -1,0 +1,206 @@
+{
+ "id": "2026-12-28-roommate-office-habits",
+ "slot": 0,
+ "topic": "roommate habits",
+ "title": "When Your Roommate Is Your Coworker 🏢😂 #shorts",
+ "description": "When Your Roommate Is Your Coworker 🏢😂 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #roommate #coworkers",
+ "tags": [
+  "roommate",
+  "coworkers",
+  "office life",
+  "comedy",
+  "relatable",
+  "funny",
+  "shorts",
+  "stickman",
+  "stickman comedy"
+ ],
+ "skit": {
+  "scene": "office",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#ae3ec9",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-GB-OliverNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#2f9e44",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-ChristopherNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "Did you *label* my work stapler?",
+    "face": "angry",
+    "pose": "point",
+    "shot": "wide",
+    "pause": 0.2,
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "You left your *socks* on printer!",
+    "face": "smug",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "!",
+    "react": {
+     "a": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "That is my *personal* office space!",
+    "face": "shock",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "whoosh",
+    "react": {
+     "b": {
+      "face": "normal"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "You ate my *sandwich* at lunch!",
+    "face": "angry",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "anger",
+    "react": {
+     "a": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "It was in the *shared* fridge!",
+    "face": "think",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "ding",
+    "react": {
+     "b": {
+      "face": "angry"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Stop bringing our *chores* to work!",
+    "face": "angry",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sweat",
+    "react": {
+     "a": {
+      "face": "normal"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "You never wash your *coffee* mug!",
+    "face": "normal",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "tick",
+    "react": {
+     "b": {
+      "face": "scared"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Our boss is *watching* us fight!",
+    "face": "scared",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "!",
+    "react": {
+     "a": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "Wait, look around this *room* carefully.",
+    "face": "think",
+    "pose": "think",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Why are you *smiling* right now?",
+    "face": "think",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "a": {
+      "face": "happy"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "We *work* from home today, dude!",
+    "face": "happy",
+    "pose": "wave",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "boing",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    },
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-28-park-gym-first-day",
+ "slot": 2,
+ "topic": "gym first day",
+ "title": "First Workout at the Park Gone Wrong 🏃‍♂️😂 #shorts",
+ "description": "First Workout at the Park Gone Wrong 🏃‍♂️😂 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #workout #fitnessjourney",
+ "tags": [
+  "workout",
+  "fitness journey",
+  "first day",
+  "park workout",
+  "exercise",
+  "stickman",
+  "shorts",
+  "stickman comedy",
+  "funny",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "park",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#ae3ec9",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-EricNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#2f9e44",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "My outdoor *workout* is totally brutal!",
+    "face": "sad",
+    "pose": "facepalm",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "sweat",
+    "sfx": "drum",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "We just *started* two minutes ago!",
+    "face": "shock",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "!",
+    "react": {
+     "a": {
+      "face": "angry"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "My leg *muscles* are burning up!",
+    "face": "angry",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "boom",
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Did you do any *stretches* first?",
+    "face": "think",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "a": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "I did fifty *pushups* right here!",
+    "face": "smug",
+    "pose": "hips",
+    "shot": "wide",
+    "pause": 0.2,
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "normal"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "I only saw you *trip* once.",
+    "face": "normal",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "sad"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "The cardio *sweat* is insane today!",
+    "face": "sad",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sweat",
+    "sfx": "whoosh",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Look down at your *legs*, bro.",
+    "face": "shock",
+    "pose": "think",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "Are they *shaking* with pure power?",
+    "face": "happy",
+    "pose": "hips",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sparkle",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "You sat on an *anthill* bench!",
+    "face": "smug",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "boing",
+    "react": {
+     "a": {
+      "face": "scared"
+     }
+    },
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

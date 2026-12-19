@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-28-video-game-rage",
+ "slot": 1,
+ "topic": "video game rage",
+ "title": "Unstoppable Gamer Rage in the Bedroom 🎮😂 #shorts",
+ "description": "Unstoppable Gamer Rage in the Bedroom 🎮😂 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #gaming #gamerrage",
+ "tags": [
+  "gaming",
+  "gamer rage",
+  "relatable gaming",
+  "stickman",
+  "funny skit",
+  "bedroom",
+  "shorts",
+  "stickman comedy",
+  "funny",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "bedroom",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#1c7ed6",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#0ca678",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-ChristopherNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "I am never *playing* this again!",
+    "face": "angry",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "anger",
+    "sfx": "boom",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Did that final *boss* beat you?",
+    "face": "shock",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "a": {
+      "face": "angry"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "He *dodged* every single power hit!",
+    "face": "angry",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "whoosh",
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "You threw your *controller* on bed!",
+    "face": "think",
+    "pose": "facepalm",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "sweat",
+    "react": {
+     "a": {
+      "face": "sad"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "The game is totally *rigged* today!",
+    "face": "sad",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "tick",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Take a deep *breath* right now.",
+    "face": "normal",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "angry"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "I spent three *hours* trying here!",
+    "face": "angry",
+    "pose": "hips",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Look at the *screen* for once.",
+    "face": "think",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "a": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "a",
+    "say": "What *button* did I press wrong?",
+    "face": "shock",
+    "pose": "think",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "?",
+    "react": {
+     "b": {
+      "face": "smug"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "You lost the *tutorial* menu screen!",
+    "face": "smug",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "boing",
+    "react": {
+     "a": {
+      "face": "scared"
+     }
+    },
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}
