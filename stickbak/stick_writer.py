@@ -116,6 +116,12 @@ except Exception:
     hist = []
 recent = [h.get("title", "") for h in hist[-40:]]
 scenes = random.sample(SCENES[:-1], len(missing)); topics = random.sample(TOPICS, len(missing))
+try:  # today's trend topics from the backup brain (empire-maps-pipeline, branch "brain")
+    tr = json.loads(get("https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/brain/brain/trends.json"))
+    pool = [t for t in tr.get("comedy_topics", []) if isinstance(t, str)]
+    if len(pool) >= len(missing): topics = random.sample(pool, len(missing)); print("using trend topics:", topics)
+except Exception as e:
+    print("no brain trends:", e)
 example = {"title": "I Begged My Friend For Zero Spoilers… 🍿😂", "slug": "no-spoilers", "topic": "movie spoilers",
            "tags": ["movie spoilers", "friends", "relatable"],
            "lines": [{"who": "a", "say": "I saw the *big* movie last night!", "face": "happy", "pose": "wave", "shot": "wide", "sfx": "pop", "react": {"b": {"face": "shock"}}},
