@@ -79,14 +79,14 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Channels Live <small>Empire Maps · Nobody Leaves · Stick Happens</small></h1>
+    <h1>Channels Live <small>Empire Maps · Nobody Leaves · Stick Happens · Facebook · Instagram</small></h1>
     <div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div>
   </header>
   <div class="err" id="err"></div>
 
   <section class="totals">
     <div class="tot"><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 3 channels</div></div>
-    <div class="tot"><div class="k">Subscribers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all 3 channels</div></div>
+    <div class="tot"><div class="k">Subscribers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">subscribers + followers</div></div>
     <div class="tot"><div class="k">Videos</div><div class="v" id="tVids">—</div><div class="d">public uploads</div></div>
     <div class="tot"><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
   </section>
@@ -148,7 +148,9 @@ function buildCards(){
   </article>`).join("");
 }
 
+let SOC = null, LAST_ST = null;
 function render(st){
+  LAST_ST = st;
   const cur = {};
   let tv=0, ts=0, tvid=0, tl=0, tc=0;
   for (const c of CH){
@@ -172,14 +174,21 @@ function render(st){
         <div class="vw"><div class="n ${grew?'up flash':''}">${v.scheduled?"—":short(v.views)}</div><div class="bar"><i style="width:${Math.max(4,100*(v.views||0)/mx)}%"></i></div></div></a>`; }).join("")
       : `<div class="empty">No public videos yet — first one goes live soon.</div>`;
   }
+  if (SOC) {   // Empire Maps Facebook + Instagram count in every total
+    for (const [k, v, f, n, l, c] of [["facebook", "views", "followers", "videos", "reel_likes", null], ["instagram", "views", "followers", "posts", "likes_total", "comments_total"]]) {
+      const d = SOC[k]; if (!d || d[v] == null) continue;
+      cur[k] = d[v]; tv += d[v] || 0; ts += d[f] || 0; tvid += d[n] || 0; tl += d[l] || 0; if (c) tc += d[c] || 0;
+    }
+  }
+  if (base.day === today && SOC && base.facebook == null && cur.facebook != null) { base.facebook = cur.facebook; base.instagram = cur.instagram; try { localStorage.setItem("chlive_base", JSON.stringify(base)); } catch (_) {} }
   saveBase(cur);
   countTo(document.getElementById("tViews"), tv);
   countTo(document.getElementById("tSubs"), ts);
   document.getElementById("tVids").textContent = fmt(tvid);
   document.getElementById("tLikes").textContent = fmt(tl);
   document.getElementById("tCom").textContent = fmt(tc) + " comments";
-  const btot = CH.reduce((a,c)=>a+(base[c.key]||0),0); const dtot = tv - btot;
-  const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "all channels"; el.classList.toggle("up", dtot>0);
+  const dtot = Object.keys(cur).reduce((a,k)=> a + (base[k] != null ? (cur[k]||0) - base[k] : 0), 0);
+  const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "YouTube + Facebook + Instagram"; el.classList.toggle("up", dtot>0);
   updAgo(st.updated);
 }
 let lastUpd = null;
@@ -188,8 +197,8 @@ function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; retu
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
 function renderSocial(so){
   const P = [
-    { k: "facebook", name: "Facebook Page", logo: "f", c: "#1877f2", f: d => [[d.followers, "Followers"], [d.likes, "Page likes"], [d.views25, "Views (last 25 reels)"]] },
-    { k: "instagram", name: "Instagram", logo: "◎", c: "#e1306c", f: d => [[d.followers, "Followers"], [d.posts, "Posts"], [d.views25, "Views (last 25 reels)"]] },
+    { k: "facebook", name: "Facebook Page", logo: "f", c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
+    { k: "instagram", name: "Instagram", logo: "◎", c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
   ];
   document.getElementById("social").innerHTML = P.map(p => { const d = so[p.k]; if (!d) return "";
     const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
@@ -199,6 +208,7 @@ function renderSocial(so){
       <div class="list"><h3><span>Latest reels</span><span>views</span></h3>${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${ago(v.published)}</div></div>
         <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; }).join("");
   document.getElementById("soc-ago").textContent = so.updated ? "updated " + ago(so.updated) : "";
+  SOC = so; if (LAST_ST) render(LAST_ST);
 }
 async function loadSocial(){
   try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) renderSocial(await r.json()); } catch (e) {}
