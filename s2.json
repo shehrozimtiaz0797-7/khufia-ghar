@@ -1,0 +1,74 @@
+{
+ "title": "POV: Never answer your phone at 3 AM 😨 #shorts",
+ "summary": "A late-night phone call reveals you are not alone in your bedroom.",
+ "description": "A late-night phone call reveals you are not alone in your bedroom.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-GuyNeural",
+ "theme": "a phone call at 3 AM",
+ "segments": [
+  {
+   "text": "Your phone buzzes loudly from the bedside table.",
+   "scene": "bedroom",
+   "event": "none",
+   "label": "3:04 AM · BEDROOM"
+  },
+  {
+   "text": "It is an incoming call from your mother downstairs.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Mom",
+    "msgs": [
+     [
+      "in",
+      "Don't pick up."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "A text pops up right beneath the ringing screen.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Mom",
+    "msgs": [
+     [
+      "in",
+      "Don't pick up."
+     ],
+     [
+      "in",
+      "I am not calling you."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Heavy footsteps start creeping up the basement stairs.",
+   "scene": "stairs",
+   "event": "figure"
+  },
+  {
+   "text": "You lock the bedroom door as the doorknob rattles.",
+   "scene": "door",
+   "event": "handle"
+  },
+  {
+   "text": "The voice on the phone whispers from under your bed.",
+   "scene": "bedroom",
+   "event": "eyes"
+  }
+ ]
+}

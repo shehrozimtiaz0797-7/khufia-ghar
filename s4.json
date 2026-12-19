@@ -1,0 +1,79 @@
+{
+ "title": "POV: Babysitting a house with no basement 😨 #shorts",
+ "summary": "A babysitter hears noises from a cellar door that should not exist.",
+ "description": "A babysitter hears noises from a cellar door that should not exist.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-EricNeural",
+ "theme": "babysitting",
+ "segments": [
+  {
+   "text": "The parents told you the baby never wakes up crying.",
+   "scene": "bedroom",
+   "event": "none",
+   "label": "9:15 PM · THE NURSERY"
+  },
+  {
+   "text": "Yet a soft laugh echoes from the basement stairs.",
+   "scene": "stairs",
+   "event": "eyes"
+  },
+  {
+   "text": "You text the mother to ask if someone returned.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Mrs. Vance",
+    "msgs": [
+     [
+      "out",
+      "Did your husband come back?"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Her reply appears instantly on your screen.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Mrs. Vance",
+    "msgs": [
+     [
+      "out",
+      "Did your husband come back?"
+     ],
+     [
+      "in",
+      "We do not have a basement."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The basement door handle slowly starts to turn.",
+   "scene": "door",
+   "event": "handle"
+  },
+  {
+   "text": "Something tall steps onto the first wooden step.",
+   "scene": "stairs",
+   "event": "figure"
+  },
+  {
+   "text": "And the sleeping baby in your arms opens glowing eyes.",
+   "scene": "room",
+   "event": "eyes"
+  }
+ ]
+}

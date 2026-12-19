@@ -1,0 +1,52 @@
+{
+ "title": "POV: You forgot to lock the front door 😨 #shorts",
+ "summary": "A strange late-night knock reveals a sinister presence inside your home.",
+ "description": "A strange late-night knock reveals a sinister presence inside your home.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-ChristopherNeural",
+ "theme": "home alone at night",
+ "segments": [
+  {
+   "text": "Rule one of living alone: never answer late knocks.",
+   "scene": "door",
+   "event": "knock",
+   "label": "11:42 PM · FRONT HALL"
+  },
+  {
+   "text": "You check the outdoor window to see who arrived.",
+   "scene": "house",
+   "event": "figure"
+  },
+  {
+   "text": "The shadowy figure outside is staring directly at your window.",
+   "scene": "house",
+   "event": "eyes"
+  },
+  {
+   "text": "You hurry to the bathroom to splash cold water.",
+   "scene": "mirror",
+   "event": "flicker"
+  },
+  {
+   "text": "Your reflection smiles, but you are not smiling.",
+   "scene": "mirror",
+   "event": "smile"
+  },
+  {
+   "text": "It points behind you, toward the cracked closet door.",
+   "scene": "bedroom",
+   "event": "closet"
+  }
+ ]
+}
