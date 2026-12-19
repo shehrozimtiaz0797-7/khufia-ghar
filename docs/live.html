@@ -4,9 +4,9 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Channels Live · Empire · Nobody · Stick Happens</title>
+<title>Shehroz Channels · Live Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0b10; --panel:#12141c; --panel2:#171a24; --line:#232736; --text:#eef0f6; --muted:#8a90a6; --dim:#5d6378;
@@ -74,28 +74,68 @@
   .err{display:none;background:#2a1517;border:1px solid #5a2328;color:#ffb3b8;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
   @media (max-width:980px){.cards{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:420px){.big .v{font-size:32px}.tot .v{font-size:22px}}
+  /* ---- Shehroz Channels: professional theme (19 Dec) ---- */
+  :root{ --bg:#07090f; --panel:#0e121b; --panel2:#131926; --line:#1e2533; --text:#e9edf5; --muted:#8892a8; --dim:#5b6479;
+         --yt:#ff3b3b; --fb:#1877f2; --ig:#e1306c; --accent:#6c8cff; }
+  body{background:radial-gradient(1100px 520px at 10% -12%,#16204a 0,transparent 60%),radial-gradient(900px 480px at 105% -5%,#2b1030 0,transparent 55%),var(--bg)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:18px;color:#fff;
+        background:linear-gradient(135deg,#6c8cff 0%,#b44cff 55%,#ff4d7a 100%);box-shadow:0 8px 24px rgba(108,140,255,.35)}
+  h1{font-family:Sora,Inter,sans-serif;font-size:24px;letter-spacing:-.02em}
+  h1 small{font-family:Inter,sans-serif}
+  .hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .clock{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--muted)}
+  .clock b{color:var(--text);font-family:"JetBrains Mono",monospace;font-weight:600}
+  .tot{position:relative;overflow:hidden}
+  .tot::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .tot .ic{position:absolute;right:14px;top:12px;font-size:18px;opacity:.55}
+  .split{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:22px}
+  .split h3{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+  .sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--panel2)}
+  .sbar i{display:block;height:100%;transition:width .8s ease}
+  .slegend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .sl{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .sl .sw{width:10px;height:28px;border-radius:4px}
+  .sl .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px}
+  .sl .k{font-size:11px;color:var(--muted)}
+  .sl .p{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+  .sech{font-family:Sora,Inter,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 2px 12px}
+  .sech small{text-transform:none;letter-spacing:0}
+  .card{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .card .glow{opacity:.07}
+  footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+  @media (max-width:980px){.slegend{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Channels Live <small>Empire Maps · Nobody Leaves · Stick Happens · Facebook · Instagram</small></h1>
-    <div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div>
+    <div class="brand"><div class="mark">SC</div><h1>Shehroz Channels <small>Live performance · YouTube · Facebook · Instagram</small></h1></div>
+    <div class="hright"><div class="clock">Malaysia <b id="clock">—</b></div><div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div></div>
   </header>
   <div class="err" id="err"></div>
 
   <section class="totals">
-    <div class="tot"><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 3 channels</div></div>
-    <div class="tot"><div class="k">Subscribers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">subscribers + followers</div></div>
-    <div class="tot"><div class="k">Videos</div><div class="v" id="tVids">—</div><div class="d">public uploads</div></div>
-    <div class="tot"><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
+    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 3 channels</div></div>
+    <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
+    <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
+    <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
   </section>
 
+  <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
+    <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i></div>
+    <div class="slegend">
+      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 3 channels</div></div><span class="p" id="pYT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · Empire Maps</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · @empiremaps01</div></div><span class="p" id="pIG"></span></div>
+    </div></section>
+
+  <h2 class="sech">YouTube channels</h2>
   <section class="cards" id="cards"></section>
 
   <h2 class="sech">Empire Maps on Facebook &amp; Instagram <small id="soc-ago"></small></h2>
   <section class="cards two" id="social"><div class="empty">loading…</div></section>
-  <footer>Numbers refresh by themselves every minute (YouTube data updates about every 5 min). “+” shows growth since you first opened this page today.</footer>
+  <footer>Shehroz Channels · numbers refresh every minute (YouTube about every 5 min, Facebook &amp; Instagram every hour) · “+” = growth since this morning</footer>
 </div>
 
 <script>
@@ -174,6 +214,10 @@ function render(st){
         <div class="vw"><div class="n ${grew?'up flash':''}">${v.scheduled?"—":short(v.views)}</div><div class="bar"><i style="width:${Math.max(4,100*(v.views||0)/mx)}%"></i></div></div></a>`; }).join("")
       : `<div class="empty">No public videos yet — first one goes live soon.</div>`;
   }
+  const ytv = tv;
+  { const fbv = (SOC && SOC.facebook && SOC.facebook.views) || 0, igv = (SOC && SOC.instagram && SOC.instagram.views) || 0, all = Math.max(1, ytv + fbv + igv);
+    for (const [id, v] of [["YT", ytv], ["FB", fbv], ["IG", igv]]) { document.getElementById("b" + id).style.width = (100 * v / all) + "%"; document.getElementById("n" + id).textContent = fmt(v); document.getElementById("p" + id).textContent = Math.round(100 * v / all) + "%"; }
+    document.getElementById("splitT").textContent = fmt(ytv + fbv + igv) + " total"; }
   if (SOC) {   // Empire Maps Facebook + Instagram count in every total
     for (const [k, v, f, n, l, c] of [["facebook", "views", "followers", "videos", "reel_likes", null], ["instagram", "views", "followers", "posts", "likes_total", "comments_total"]]) {
       const d = SOC[k]; if (!d || d[v] == null) continue;
@@ -227,6 +271,8 @@ async function load(){
 buildCards(); load();
 setInterval(load, 60 * 1000);
 setInterval(() => updAgo(), 15 * 1000);
+function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
+tick(); setInterval(tick, 20 * 1000);
 </script>
 </body>
 </html>
