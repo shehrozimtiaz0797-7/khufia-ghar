@@ -127,15 +127,15 @@
     <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i></div>
     <div class="slegend">
       <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 3 channels</div></div><span class="p" id="pYT"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · Empire Maps</div></div><span class="p" id="pFB"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · @empiremaps01</div></div><span class="p" id="pIG"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 3 pages</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 3 accounts</div></div><span class="p" id="pIG"></span></div>
     </div></section>
 
   <h2 class="sech">YouTube channels</h2>
   <section class="cards" id="cards"></section>
 
-  <h2 class="sech">Empire Maps on Facebook &amp; Instagram <small id="soc-ago"></small></h2>
-  <section class="cards two" id="social"><div class="empty">loading…</div></section>
+  <h2 class="sech">Facebook &amp; Instagram <small id="soc-ago"></small></h2>
+  <section class="cards" id="social"><div class="empty">loading…</div></section>
   <footer>Shehroz Channels · numbers refresh every minute (YouTube about every 5 min, Facebook &amp; Instagram every hour) · “+” = growth since this morning</footer>
 </div>
 
@@ -190,6 +190,16 @@ function buildCards(){
 }
 
 let SOC = null, LAST_ST = null;
+// every Facebook Page / Instagram account in social.json: Empire at the top level, Nobody + Stick under "others"
+function socList(so){
+  if (!so) return [];
+  const L = [];
+  for (const plat of ["facebook", "instagram"]) {
+    if (so[plat]) L.push({ ch: "empire", label: "Empire Maps", plat, key: plat, d: so[plat] });
+    for (const [ch, o] of Object.entries(so.others || {})) if (o && o[plat]) L.push({ ch, label: o.label || ch, plat, key: plat + ":" + ch, d: o[plat] });
+  }
+  return L;
+}
 function render(st){
   LAST_ST = st;
   const cur = {};
@@ -216,16 +226,16 @@ function render(st){
       : `<div class="empty">No public videos yet — first one goes live soon.</div>`;
   }
   const ytv = tv;
-  { const fbv = (SOC && SOC.facebook && SOC.facebook.views) || 0, igv = (SOC && SOC.instagram && SOC.instagram.views) || 0, all = Math.max(1, ytv + fbv + igv);
+  { let fbv = 0, igv = 0; for (const a of socList(SOC)) { if (a.plat === "facebook") fbv += a.d.views || 0; else igv += a.d.views || 0; }
+    const all = Math.max(1, ytv + fbv + igv);
     for (const [id, v] of [["YT", ytv], ["FB", fbv], ["IG", igv]]) { document.getElementById("b" + id).style.width = (100 * v / all) + "%"; document.getElementById("n" + id).textContent = fmt(v); document.getElementById("p" + id).textContent = Math.round(100 * v / all) + "%"; }
     document.getElementById("splitT").textContent = fmt(ytv + fbv + igv) + " total"; }
-  if (SOC) {   // Empire Maps Facebook + Instagram count in every total
-    for (const [k, v, f, n, l, c] of [["facebook", "views", "followers", "videos", "reel_likes", null], ["instagram", "views", "followers", "posts", "likes_total", "comments_total"]]) {
-      const d = SOC[k]; if (!d || d[v] == null) continue;
-      cur[k] = d[v]; tv += d[v] || 0; ts += d[f] || 0; tvid += d[n] || 0; tl += d[l] || 0; if (c) tc += d[c] || 0;
-    }
+  for (const a of socList(SOC)) {   // every Facebook Page + Instagram account counts in every total
+    const d = a.d; if (d.views == null) continue; const fb = a.plat === "facebook";
+    cur[a.key] = d.views; tv += d.views || 0; ts += d.followers || 0; tvid += (fb ? d.videos : d.posts) || 0;
+    tl += (fb ? d.reel_likes : d.likes_total) || 0; if (!fb) tc += d.comments_total || 0;
   }
-  if (base.day === today && SOC && base.facebook == null && cur.facebook != null) { base.facebook = cur.facebook; base.instagram = cur.instagram; try { localStorage.setItem("chlive_base", JSON.stringify(base)); } catch (_) {} }
+  if (base.day === today) { let ch = false; for (const k in cur) if (base[k] == null) { base[k] = cur[k]; ch = true; } if (ch) try { localStorage.setItem("chlive_base", JSON.stringify(base)); } catch (_) {} }
   saveBase(cur);
   countTo(document.getElementById("tViews"), tv);
   countTo(document.getElementById("tSubs"), ts);
@@ -241,16 +251,16 @@ function updAgo(iso){ if (iso) lastUpd = iso; if (!lastUpd) return; document.get
 function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"}); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
 function renderSocial(so){
-  const P = [
-    { k: "facebook", name: "Facebook Page", logo: "f", c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
-    { k: "instagram", name: "Instagram", logo: "◎", c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
-  ];
-  document.getElementById("social").innerHTML = P.map(p => { const d = so[p.k]; if (!d) return "";
+  const P = {
+    facebook: { name: "Facebook", logo: "f", c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
+    instagram: { name: "Instagram", logo: "◎", c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
+  };
+  document.getElementById("social").innerHTML = socList(so).map(a => { const p = P[a.plat], d = a.d;
     const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
     return `<article class="card" style="--c:${p.c}"><div class="glow"></div>
-      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(d.name || "@" + (d.username || ""))} · reels from Empire Maps Shorts</div></div></div>
+      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${esc(a.label)}</a></div><div class="sub">${p.name} · ${esc(a.plat === "instagram" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
       <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
-      <div class="list"><h3><span>Latest reels</span><span>views</span></h3>${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${ago(v.published)}</div></div>
+      <div class="list"><h3><span>Latest reels</span><span>views</span></h3>${L.length ? "" : `<div class="empty">First reel goes up soon.</div>`}${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${(v.published || "").length > 5 ? ago(v.published) : "new"}</div></div>
         <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; }).join("");
   document.getElementById("soc-ago").textContent = so.updated ? "updated " + ago(so.updated) : "";
   SOC = so; if (LAST_ST) render(LAST_ST);
