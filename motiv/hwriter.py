@@ -26,7 +26,14 @@ THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleep
           # 19 Dec trend research (YouTube search, last 7 days): "Hat Man, the Mimic & Baba Yaga vs the Sandman" 491K, Malayalam
           # "Don't answer even if Mom calls!" 608K, Hindi animated ghost stories 600-735K; our best Short is a phone/message one (Part 4: 729)
           "sleep paralysis and a tall shadow in a hat at the foot of your bed", "Mom calls your name from the kitchen, but she just texted she is still at work",
-          "a winter storm night and slow knocking from outside in the snow", "a sound downstairs on Christmas Eve that is not your family"]
+          "a winter storm night and slow knocking from outside in the snow", "a sound downstairs on Christmas Eve that is not your family",
+          # 20 Dec trend research (YouTube search, Shorts of the last 7 days): the "double" of a family member is the top idea
+          # across languages ("Mama kocht in der Kueche... aber Mama klopft am Fenster" 59K, "I held my mom's hand in the dark...
+          # it wasn't her" 50K, Indonesian "Tiara yang Kugandeng... Bukan Tiara?!" 45K); Indonesian POV Shorts that end on a
+          # choice ("STOP button or pull your brother?" 153K, "start again or get out and run?" 53K). Our best: Part 4 (a
+          # message) 930 and Part 9 (front door left unlocked) 650.
+          "Mom is cooking in the kitchen, but Mom is also knocking on your window", "you hold your mom's hand in the dark, then she calls you from upstairs",
+          "your car dies on an empty road at night and someone walks toward it", "your little brother says someone else sleeps in his room"]
 
 def call(prompt):
     for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
@@ -51,6 +58,8 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 - 6 to 8 segments, 50-70 spoken words in total (the Short must stay under 30 seconds), each segment ONE short sentence of at most 11 words.
 - Segment 1 is a hook that makes people stay (a rule, a strange fact, a time). Give segment 1 a "label" like "3:07 AM · YOUR ROOM".
 - Slow-burn: something small and wrong, then worse, then a twist in the LAST segment that is scary and makes people comment/rewatch.
+- In stories 2 and 4 the twist is followed by one extra final segment that asks the viewer a two-option choice, like
+  "Open the door or hide? Comment A or B." (choice endings get the most comments on POV horror Shorts right now).
 - No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
 - Each segment picks ONE scene and ONE event from this list (use 3 to 5 different scenes per story, events must match the scene):
 {json.dumps(SCENES, indent=1)}
