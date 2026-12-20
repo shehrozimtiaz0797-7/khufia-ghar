@@ -1,8 +1,10 @@
 name: Nobody Leaves daily (4 cinematic horror stories)
 on:
   schedule:
-    - cron: "7 10 * * *"    # 18:07 MY: write + voice + render 4 standalone stories, upload them scheduled
-    - cron: "41 11 * * *"   # backup if GitHub skipped the first; the history guard stops duplicates
+    # 20 Dec: GitHub ran the 10:07 / 11:41 UTC schedules 5-6 h late (15:25 / 16:01 UTC on 19 Dec), after the 13:00 UTC slot,
+    # so both days needed a manual dispatch. Earlier crons leave room for that delay; the history guard stops duplicates.
+    - cron: "7 5 * * *"     # 13:07 MY: write + voice + render 4 standalone stories, upload them scheduled
+    - cron: "41 6 * * *"    # backup if GitHub skipped the first
   workflow_dispatch:
     inputs:
       count: { description: "how many stories", default: "4" }
