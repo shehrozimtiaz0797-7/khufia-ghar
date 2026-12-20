@@ -290,12 +290,13 @@ let SEEN = { s: "", y: "" };
 try { SEEN = Object.assign(SEEN, JSON.parse(localStorage.getItem("chlive_seen") || "{}")); } catch (_) {}
 function fresh(kind, d){
   const u = String((d && d.updated) || "");
-  if (u && SEEN[kind] && u < SEEN[kind]) return false;
+  if (u && SEEN[kind] && Date.parse(u) < Date.parse(SEEN[kind])) return false;
   SEEN[kind] = u; try { localStorage.setItem("chlive_seen", JSON.stringify(SEEN)); } catch (_) {}
   return true;
 }
+let SOC_DONE = false;  // 21 Dec: always draw the first social.json, guard only later ones
 async function loadSocial(){
-  try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (fresh("s", d)) renderSocial(d); } } catch (e) {}
+  try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (fresh("s", d) || !SOC_DONE) { renderSocial(d); SOC_DONE = true; } } } catch (e) {}
 }
 async function load(){
   loadSocial();
