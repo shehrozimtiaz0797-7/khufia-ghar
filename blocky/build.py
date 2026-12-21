@@ -8,6 +8,7 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 TIMING, MODE, OUTDIR = argv[0], argv[1], argv[2]
+PART, NPARTS = (int(argv[3]), int(argv[4])) if len(argv) > 4 else (0, 1)
 T = json.load(open(TIMING))
 FPS = T["fps"]
 SH = {s["id"]: s for s in T["shots"]}
@@ -202,8 +203,8 @@ box("disp", (0.6, 0.04, 0.22), (0, 1.22, 3.0), (0.05, 0.05, 0.05), shadow=False)
 disp = text("disp_t", "1", (0, 1.19, 3.0), (math.radians(90), 0, 0), 0.17, (1, 0.3, 0.2))
 
 # room beyond the doors (y > 1.3)
-WALL = (0.36, 0.42, 0.38)
-box("rm_floor", (24, 24, 0.1), (0, 13.3, -0.05), (0.26, 0.28, 0.27), shadow=False)
+WALL = (0.5, 0.56, 0.5)
+box("rm_floor", (24, 24, 0.1), (0, 13.3, -0.05), (0.36, 0.38, 0.36), shadow=False)
 for k in range(-6, 7):
     box("rm_gx%d" % k, (0.04, 24, 0.012), (k * 2.0, 13.3, 0.006), (0.18, 0.2, 0.19), shadow=False)
 for k in range(12):
@@ -245,12 +246,12 @@ for yy in (6.6, 9.2, 11.8):
 # ------------------------------------------------------------------ exterior cutaway (x≈EX)
 GRASS, DIRT = (0.35, 0.68, 0.25), (0.45, 0.3, 0.18)
 box("ex_grass", (40, 14, 0.8), (EX, 0, -0.4), GRASS, bevel=0.05)
-box("ex_dirt", (40, 14, 44), (EX, 0, -22.8), DIRT, shadow=False)
-for k in range(1, 6):
+box("ex_dirt", (40, 14, 90), (EX, 0, -45.8), DIRT, shadow=False)
+for k in range(1, 13):
     box("ex_band", (40, 0.05, 1.2), (EX, -7.03, -6.5 * k), (0.4, 0.26, 0.15), shadow=False)
-for k in range(40):
+for k in range(60):
     s = random.uniform(0.3, 0.9)
-    box("ex_rock", (s * 1.3, 0.1, s), (EX + random.uniform(-19, 19), -7.06, random.uniform(-42, -2)),
+    box("ex_rock", (s * 1.3, 0.1, s), (EX + random.uniform(-19, 19), -7.06, random.uniform(-60, -2)),
         random.choice([(0.5, 0.48, 0.45), (0.4, 0.38, 0.36), (0.55, 0.42, 0.3)]), shadow=False)
 # building
 box("bld", (10, 7, 11), (EX, 0, 5.5), (0.93, 0.88, 0.78), bevel=0.05)
@@ -298,12 +299,13 @@ sd.shading.cavity_ridge_factor = 0.6
 sd.shading.cavity_valley_factor = 1.0
 sd.shading.show_specular_highlight = True
 sd.light_direction = (0.35, -0.55, 0.75)
-sd.render_aa = "16"
+sd.render_aa = "8"
 scene.view_settings.view_transform = "Standard"
 try:
     scene.view_settings.look = "Medium High Contrast"
-except Exception:
-    pass
+except Exception as e:
+    print("look fail", e)
+print("look", scene.view_settings.look, flush=True)
 
 # ------------------------------------------------------------------ cameras / shots
 cams = {}
@@ -345,15 +347,15 @@ wcolor(fr("ext_intro"), SKY)
 
 # 2 inside the elevator
 wcolor(fr("elev_in"), DARK)
-cam("elev_in", 22, [(0.0, (-1.1, -1.05, 2.55), (0.7, 1.0, 1.55)), (1.0, (-0.95, -0.95, 2.5), (0.75, 0.95, 1.45))])
-leo.place(fr("elev_in"), (-0.15, 0.2, 0), math.pi)
+cam("elev_in", 17, [(0.0, (-1.2, -1.2, 2.85), (0.8, 0.9, 1.35)), (1.0, (-1.1, -1.1, 2.75), (0.85, 0.8, 1.25))])
+leo.place(fr("elev_in"), (0.05, 0.5, 0), math.pi)
 key(leo.head, "rotation_euler", fr("elev_in"), (0, 0, 0))
 key(leo.head, "rotation_euler", fr("elev_in", 0.5), (0, 0, -0.55))
 key(doorL, "location", fr("elev_in"), (-0.41, 1.25, 1.45), "CONSTANT")
 key(doorR, "location", fr("elev_in"), (0.41, 1.25, 1.45), "CONSTANT")
 
 # 3 press B7
-cam("press", 30, [(0.0, (0.0, 1.05, 1.95), (1.3, 0.45, 1.2)), (1.0, (0.35, 0.95, 1.7), (1.3, 0.55, 1.05))])
+cam("press", 28, [(0.0, (0.5, -1.2, 2.05), (1.3, 0.5, 1.2)), (1.0, (0.75, -1.0, 1.75), (1.3, 0.55, 1.1))])
 leo.place(fr("press"), (0.42, -0.14, 0), math.pi / 2)
 key(leo.head, "rotation_euler", fr("press"), (0, 0, 0), "CONSTANT")
 la = leo.arms[1]
@@ -398,7 +400,7 @@ key(copy.root, "rotation_euler", fr("turn", 0.8), (0, 0, 0.0))
 leo.place(fr("turn"), (-0.6, -0.15, 0), math.pi)
 
 # 7 it was me
-cam("reveal", 55, [(0.0, (0.0, 2.7, 2.36), (0.0, 4.4, 2.36)), (1.0, (0.0, 3.0, 2.34), (0.0, 4.4, 2.34))])
+cam("reveal", 40, [(0.0, (0.0, 2.45, 2.4), (0.0, 4.4, 2.3)), (1.0, (0.0, 2.8, 2.38), (0.0, 4.4, 2.32))])
 copy.face(fr("reveal", 0.45), "s")
 copy.face(1, "n")
 copy.face(fr("reveal", 0.45), "s")
@@ -409,7 +411,7 @@ leo.place(f8, (-2.2, 3.4, 0), 0.73)
 leo.face(f8, "o")
 leo.face(1, "n")
 leo.face(f8, "o")
-cam("ending", 26, [(0.0, (3.4, 4.9, 2.8), (-0.6, 1.5, 1.6)), (1.0, (3.0, 4.4, 2.7), (-0.5, 1.3, 1.6))])
+cam("ending", 22, [(0.0, (2.7, 6.1, 3.7), (-0.4, 1.4, 1.4)), (1.0, (2.5, 5.6, 3.4), (-0.3, 1.3, 1.5))])
 copy.walk(fr("ending", 0.04), fr("ending", 0.42), (0.0, 4.4, 0), (0.0, 0.2, 0), 0.0)
 key(copy.root, "rotation_euler", fr("ending", 0.44), (0, 0, 0.0))
 key(copy.root, "rotation_euler", fr("ending", 0.56), (0, 0, math.pi))
@@ -441,6 +443,11 @@ else:
     R.ffmpeg.codec = "H264"
     R.ffmpeg.constant_rate_factor = "HIGH"
     R.ffmpeg.ffmpeg_preset = "GOOD"
-    R.filepath = f"{OUTDIR}/picture.mp4"
+    F = scene.frame_end
+    per = -(-F // NPARTS)
+    scene.frame_start = 1 + PART * per
+    scene.frame_end = min(F, (PART + 1) * per)
+    R.filepath = f"{OUTDIR}/p{PART}_"
+    print("frames", scene.frame_start, scene.frame_end, flush=True)
     bpy.ops.render.render(animation=True)
 print("done", flush=True)
