@@ -9,7 +9,7 @@ import story
 import edge_tts
 
 OUT = "out"
-FPS = 30
+FPS = 24
 
 
 VOICES = [story.VOICE, "en-US-AndrewNeural", "en-US-BrianNeural", "en-US-ChristopherNeural", "en-US-GuyNeural"]
