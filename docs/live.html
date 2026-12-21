@@ -114,6 +114,70 @@
   .card .glow{opacity:.07}
   footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
   @media (max-width:980px){.slegend{grid-template-columns:1fr}}
+  /* ---- v3 look (22 Dec): channel colours, thumbnails, glass panels ---- */
+  :root{ --bg:#06070c; --panel:rgba(18,21,32,.72); --panel2:rgba(26,30,45,.8); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+         --empire:#f5b942; --nobody:#ff4d6d; --stick:#38d996; --blocky:#a78bfa; }
+  body{background:
+      radial-gradient(900px 480px at 8% -8%,rgba(108,140,255,.22) 0,transparent 62%),
+      radial-gradient(800px 460px at 96% -6%,rgba(167,139,250,.18) 0,transparent 58%),
+      radial-gradient(1000px 600px at 50% 110%,rgba(255,77,109,.08) 0,transparent 60%),var(--bg);
+    background-attachment:fixed}
+  .wrap{max-width:1240px;padding:26px 20px 70px}
+  header{margin-bottom:22px}
+  h1{font-size:28px;background:linear-gradient(90deg,#fff 0,#c9d3ff 55%,#b9a6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 small{-webkit-text-fill-color:var(--muted);color:var(--muted);font-size:12.5px}
+  .live,.clock{backdrop-filter:blur(10px);background:var(--panel);border-color:var(--line2)}
+  .tot,.split,.card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .totals{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px}
+  .tot{padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(32,37,56,.85),rgba(16,19,29,.85));transition:transform .2s,border-color .2s}
+  .tot:hover{transform:translateY(-2px);border-color:var(--line2)}
+  .tot:first-child{background:linear-gradient(150deg,rgba(84,102,214,.35),rgba(16,19,29,.9) 70%);border-color:rgba(108,140,255,.35)}
+  .tot:first-child .v{font-size:40px}
+  .tot .ic{opacity:1;font-size:16px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.06);top:14px;right:14px}
+  .tot::after{height:3px;background:linear-gradient(90deg,var(--accent),#b9a6ff,transparent)}
+  .tot .v{font-size:30px}
+  .split{border-radius:20px;background:linear-gradient(160deg,rgba(26,30,45,.85),rgba(14,17,26,.85))}
+  .sbar{height:14px;gap:3px;background:transparent}
+  .sbar i{border-radius:999px}
+  .sl{border-radius:14px;background:rgba(255,255,255,.03)}
+  .sech{display:flex;align-items:center;gap:10px;font-size:13px;color:#aeb6cc}
+  .sech::before{content:"";width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--accent),#b9a6ff);box-shadow:0 0 12px rgba(108,140,255,.8)}
+  .sech::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+  .card{border-radius:22px;background:linear-gradient(170deg,rgba(26,30,45,.9),rgba(12,14,22,.92));box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent)}
+  .card::before{height:4px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,transparent))}
+  .card .glow{opacity:.16;width:260px;height:260px;right:-90px;top:-110px;filter:blur(50px)}
+  .head{padding:20px 20px 8px}
+  .card .logo{width:46px;height:46px;border-radius:14px;font-family:Sora,Inter,sans-serif;font-size:15px;letter-spacing:.02em;
+        background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));color:#0b0b10;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .ytb{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#ff6b6b;background:rgba(255,59,59,.12);border:1px solid rgba(255,59,59,.3);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .name{font-size:17px;font-family:Sora,Inter,sans-serif}
+  .big{padding:6px 20px 4px}
+  .big .v{font-size:44px;background:linear-gradient(180deg,#fff,#cfd5e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .delta{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.3);border-radius:999px;padding:2px 9px;font-size:12px}
+  .delta:empty{display:none}
+  .stats{padding:12px 20px}
+  .s{border-radius:14px;background:rgba(255,255,255,.035);border-color:var(--line)}
+  .sched{padding:2px 20px 12px}
+  .sched span{background:color-mix(in srgb,var(--c) 10%,transparent);border-color:color-mix(in srgb,var(--c) 28%,transparent)}
+  .list{border-top:1px solid var(--line);padding:10px 12px 14px}
+  .row{grid-template-columns:auto 1fr auto;padding:7px 8px;border-radius:12px;transition:background .15s}
+  .row:hover{background:rgba(255,255,255,.05)}
+  .th{width:46px;height:64px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 35%,#111),#111);border:1px solid var(--line2);display:block}
+  .th.none{display:grid;place-items:center;font-size:18px}
+  .bar{width:78px;height:4px}
+  .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent),var(--c));border-radius:4px}
+  #social{grid-template-columns:repeat(3,1fr)}
+  #social .card .big{display:none}
+  .chgrp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:10px 4px 0;font-family:Sora,Inter,sans-serif;font-weight:700;font-size:15px}
+  .chgrp i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+  .chgrp:first-child{margin-top:0}
+  .card.tt{background:linear-gradient(170deg,#121218,#050506)}
+  footer{opacity:.8}
+  @media (max-width:1100px){#social{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:980px){.totals{grid-template-columns:repeat(3,1fr)}.tot:first-child{grid-column:1/-1}#social{grid-template-columns:1fr}.slegend{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.tot{padding:12px}.tot .v{font-size:21px}.tot .k{font-size:9.5px;letter-spacing:.05em}.tot .ic{display:none}.tot .d{font-size:10.5px}
+    .big .v{font-size:36px}.tot:first-child .v{font-size:34px}h1{font-size:23px}.sl{padding:8px}.sl .n{font-size:14px}.sl .p{display:none}}
 </style>
 </head>
 <body>
@@ -135,9 +199,9 @@
     <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i><i id="bTT" style="background:var(--tt);width:0%"></i></div>
     <div class="slegend">
       <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 4 channels</div></div><span class="p" id="pYT"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 3 pages</div></div><span class="p" id="pFB"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 3 accounts</div></div><span class="p" id="pIG"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 3 accounts</div></div><span class="p" id="pTT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 4 pages</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 4 accounts</div></div><span class="p" id="pIG"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 4 accounts</div></div><span class="p" id="pTT"></span></div>
     </div></section>
 
   <h2 class="sech">YouTube channels</h2>
@@ -154,13 +218,13 @@ const URL_STATS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-
 const URL_BLOCKY = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats.json";  // 22 Dec: 4th channel
 let BLOCKY = null;
 const CH = [
-  { key: "empire", name: "Empire Maps", short: "EM", color: "var(--yt)", tag: "4 Shorts / day",
+  { key: "empire", name: "Empire Maps", short: "EM", color: "var(--empire)", tag: "4 Shorts / day",
     sched: ["7 AM","11 AM","7 PM","12 AM"], url: "https://www.youtube.com/channel/UCVdXw8lLp-Ap4OQR_S2LmRA" },
-  { key: "nobody", name: "Nobody Leaves", short: "NL", color: "var(--yt)", tag: "4 horror stories / day",
+  { key: "nobody", name: "Nobody Leaves", short: "NL", color: "var(--nobody)", tag: "4 horror stories / day",
     sched: ["7 AM","9 AM","11 AM","9 PM"], url: "https://www.youtube.com/channel/UCMhJcTmQZvKaAXWhWbsWduQ" },
-  { key: "stick", name: "Stick Happens", short: "SH", color: "var(--yt)", tag: "4 Shorts / day",
+  { key: "stick", name: "Stick Happens", short: "SH", color: "var(--stick)", tag: "4 Shorts / day",
     sched: ["8 AM","11 AM","6 PM","8 PM"], url: "https://www.youtube.com/channel/UCs1lPyPxwIF3Kk9BGd4ShmA" },
-  { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--yt)", tag: "4 horror Shorts / day",
+  { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--blocky)", tag: "4 horror Shorts / day",
     sched: ["8 AM","11 AM","6 PM","8 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
 ];
 const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
@@ -194,8 +258,8 @@ function buildCards(){
   document.getElementById("cards").innerHTML = CH.map(c => `
   <article class="card" style="--c:${c.color}">
     <div class="glow"></div>
-    <div class="head"><div class="logo" title="YouTube">${ICON.play}</div>
-      <div><div class="name"><a href="${c.url}" target="_blank" style="color:inherit;text-decoration:none">${c.name}</a></div><div class="sub" id="${c.key}-subline">loading…</div></div>
+    <div class="head"><div class="logo" title="YouTube">${c.short}</div>
+      <div><div class="name"><a href="${c.url}" target="_blank" style="color:inherit;text-decoration:none">${c.name}</a><span class="ytb">▶ YT</span></div><div class="sub" id="${c.key}-subline">loading…</div></div>
       <div class="tag">${c.tag}</div></div>
     <div class="big"><span class="v" id="${c.key}-views">—</span><span class="delta" id="${c.key}-dv"></span><div class="l">total views</div></div>
     <div class="stats">
@@ -242,7 +306,7 @@ function render(st){
     document.getElementById(c.key+"-list").innerHTML = L.length ? L.map(v => {
       const link = (c.key==="dastan" && !v.short) ? `https://youtu.be/${v.id}` : `https://youtube.com/shorts/${v.id}`;
       const pk = v.id+":"+c.key; const grew = prev[pk] != null && v.views > prev[pk]; prev[pk] = v.views;
-      return `<a class="row" href="${link}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${c.key==="dastan"?`<span class="pill">${v.short?"SHORT":"EPISODE"}</span>`:""}${v.scheduled?`<span class="pill sch">⏰ LIVE AT ${liveAt(v.scheduled)}</span>`:ago(v.published)}</div></div>
+      return `<a class="row" href="${link}" target="_blank"><img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.outerHTML='<div class=&quot;th none&quot;>▶</div>'"><div><div class="t">${esc(v.title)}</div><div class="meta">${c.key==="dastan"?`<span class="pill">${v.short?"SHORT":"EPISODE"}</span>`:""}${v.scheduled?`<span class="pill sch">⏰ LIVE AT ${liveAt(v.scheduled)}</span>`:ago(v.published)}</div></div>
         <div class="vw"><div class="n ${grew?'up flash':''}">${v.scheduled?"—":short(v.views)}</div><div class="bar"><i style="width:${Math.max(4,100*(v.views||0)/mx)}%"></i></div></div></a>`; }).join("")
       : `<div class="empty">No public videos yet — first one goes live soon.</div>`;
   }
@@ -279,10 +343,15 @@ function renderSocial(so){
     instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
     tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
   };
-  document.getElementById("social").innerHTML = socList(so).map(a => { const p = P[a.plat], d = a.d;
+  const CHC = { empire: "var(--empire)", nobody: "var(--nobody)", stick: "var(--stick)", blocky: "var(--blocky)" };
+  const ORD = ["empire", "nobody", "stick", "blocky"], PO = { facebook: 0, instagram: 1, tiktok: 2 };
+  const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
+  let lastCh = null;
+  document.getElementById("social").innerHTML = SL.map(a => { const p = P[a.plat], d = a.d;
+    const grp = a.ch !== lastCh ? `<div class="chgrp" style="--c:${CHC[a.ch] || "var(--accent)"}"><i></i>${esc(a.label)}</div>` : ""; lastCh = a.ch;
     const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
-    return `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
-      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${esc(a.label)}</a></div><div class="sub">${p.name} · ${esc(a.plat !== "facebook" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
+    return grp + `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
+      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(a.plat !== "facebook" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
       <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
       <div class="list"><h3><span>${a.plat === "tiktok" ? "Latest videos" : "Latest reels"}</span><span>views</span></h3>${L.length ? "" : `<div class="empty">${a.plat === "tiktok" && !d.connected ? (d.videos ? fmt(d.videos) + (d.videos === 1 ? " video" : " videos") + " sent · views show once TikTok is connected" : "First video goes up soon.") : "First reel goes up soon."}</div>`}${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${(v.published || "").length > 5 ? ago(v.published) : "new"}</div></div>
         <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; }).join("");
