@@ -32,7 +32,7 @@
   .tot .v{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
   .tot .d{font-size:12px;margin-top:2px;color:var(--dim)}
   .up{color:var(--green)!important}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
   .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
   .card .glow{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.10;filter:blur(30px)}
@@ -125,7 +125,7 @@
   <div class="err" id="err"></div>
 
   <section class="totals">
-    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 3 channels</div></div>
+    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 4 channels</div></div>
     <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
     <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
     <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
@@ -134,7 +134,7 @@
   <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
     <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i><i id="bTT" style="background:var(--tt);width:0%"></i></div>
     <div class="slegend">
-      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 3 channels</div></div><span class="p" id="pYT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 4 channels</div></div><span class="p" id="pYT"></span></div>
       <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 3 pages</div></div><span class="p" id="pFB"></span></div>
       <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 3 accounts</div></div><span class="p" id="pIG"></span></div>
       <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 3 accounts</div></div><span class="p" id="pTT"></span></div>
@@ -151,6 +151,8 @@
 <script>
 const URL_SOCIAL = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-social/stats/social.json";
 const URL_STATS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/stats/stats.json";
+const URL_BLOCKY = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats.json";  // 22 Dec: 4th channel
+let BLOCKY = null;
 const CH = [
   { key: "empire", name: "Empire Maps", short: "EM", color: "var(--yt)", tag: "4 Shorts / day",
     sched: ["7 AM","11 AM","7 PM","12 AM"], url: "https://www.youtube.com/channel/UCVdXw8lLp-Ap4OQR_S2LmRA" },
@@ -158,6 +160,8 @@ const CH = [
     sched: ["7 AM","9 AM","11 AM","9 PM"], url: "https://www.youtube.com/channel/UCMhJcTmQZvKaAXWhWbsWduQ" },
   { key: "stick", name: "Stick Happens", short: "SH", color: "var(--yt)", tag: "4 Shorts / day",
     sched: ["8 AM","11 AM","6 PM","8 PM"], url: "https://www.youtube.com/channel/UCs1lPyPxwIF3Kk9BGd4ShmA" },
+  { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--yt)", tag: "4 horror Shorts / day",
+    sched: ["8 AM","11 AM","6 PM","8 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
 ];
 const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
 const short = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
@@ -218,6 +222,7 @@ function socList(so){
 }
 function render(st){
   LAST_ST = st;
+  if (BLOCKY) st.blocky = BLOCKY;
   const cur = {};
   let tv=0, ts=0, tvid=0, tl=0, tc=0;
   for (const c of CH){
@@ -298,8 +303,12 @@ let SOC_DONE = false;  // 21 Dec: always draw the first social.json, guard only 
 async function loadSocial(){
   try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (fresh("s", d) || !SOC_DONE) { renderSocial(d); SOC_DONE = true; } } } catch (e) {}
 }
+async function loadBlocky(){
+  try { const r = await fetch(URL_BLOCKY + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json();
+    if (!BLOCKY || Date.parse(d.updated) >= Date.parse(BLOCKY.updated)) { BLOCKY = d; if (LAST_ST) render(LAST_ST); } } } catch (e) {}
+}
 async function load(){
-  loadSocial();
+  loadSocial(); loadBlocky();
   try {
     const r = await fetch(URL_STATS + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("HTTP " + r.status);
