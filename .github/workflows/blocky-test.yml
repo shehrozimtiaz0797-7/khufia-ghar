@@ -8,48 +8,88 @@ on:
 permissions:
   contents: write
 jobs:
-  render:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts
+          python blocky/voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: |
+            out/voice.wav
+            out/timing.json
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'full' || matrix.part == 0
       - name: Cache Blender
+        if: inputs.mode == 'full' || matrix.part == 0
         id: bl
         uses: actions/cache@v4
         with:
           path: ~/blender
           key: blender-4.2.3
       - name: Get Blender
-        if: steps.bl.outputs.cache-hit != 'true'
+        if: (inputs.mode == 'full' || matrix.part == 0) && steps.bl.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/blender
           curl -sSL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C ~/blender --strip-components=1
-      - name: System packages
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'full' || matrix.part == 0
+        with:
+          name: voice
+          path: out
+      - name: Render
+        if: inputs.mode == 'full' || matrix.part == 0
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libgl1-mesa-dri ffmpeg fonts-dejavu-core > /dev/null
-          pip install -q edge-tts numpy
-          mkdir -p fonts
-          curl -sSL -o fonts/Poppins-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf
-      - name: Voice
-        run: python blocky/voice.py
-      - name: Render
-        run: |
-          mkdir -p out/st
-          D=out; [ "${{ inputs.mode }}" = "stills" ] && D=out/st
-          xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -noaudio --factory-startup -P blocky/build.py -- out/timing.json ${{ inputs.mode }} $D 2>&1 | grep -vE "^Fra:|Rendering|^$" | tail -80
+          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libgl1-mesa-dri > /dev/null
+          mkdir -p r
+          if [ "${{ inputs.mode }}" = "stills" ]; then ARGS="stills r"; else ARGS="full r ${{ matrix.part }} 6"; fi
+          xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -noaudio --factory-startup -P blocky/build.py -- out/timing.json $ARGS 2>&1 | grep -vE "^Fra:|Rendering|^$" | tail -60
+          ls -la r | head
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'full' || matrix.part == 0
+        with:
+          name: part${{ matrix.part }}
+          path: r
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
       - name: Finish
-        if: inputs.mode == 'full'
-        run: python blocky/finish.py out
-      - name: Publish to branch blocky-out
         run: |
-          mkdir -p pub
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy
+          mkdir -p fonts out pub
+          curl -sSL -o fonts/Poppins-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf
+          cp art/voice/* out/
           cp out/timing.json pub/
           if [ "${{ inputs.mode }}" = "stills" ]; then
-            for f in out/st/*.png; do ffmpeg -v error -y -i "$f" -vf scale=540:-1 -q:v 3 "pub/$(basename "${f%.png}").jpg"; done
+            for f in art/part0/*.png; do ffmpeg -v error -y -i "$f" -vf scale=540:-1 -q:v 3 "pub/$(basename "${f%.png}").jpg"; done
           else
+            ls art/part*/*.mp4 | sort -V | sed "s|^|file '$PWD/|; s|$|'|" > out/parts.txt
+            cat out/parts.txt
+            ffmpeg -v error -y -f concat -safe 0 -i out/parts.txt -c copy out/picture.mp4
+            python blocky/finish.py out
             cp out/final.mp4 pub/
           fi
+      - name: Publish to branch blocky-out
+        run: |
           cd pub
           git init -q -b blocky-out
           git config user.name "github-actions"; git config user.email "actions@github.com"
