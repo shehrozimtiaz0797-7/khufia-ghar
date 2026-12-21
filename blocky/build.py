@@ -372,11 +372,11 @@ SKY, DARK = (0.42, 0.66, 0.95), (0.03, 0.035, 0.04)
 
 R = scene.render
 R.engine = "CYCLES"
-R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, 100
+R.resolution_x, R.resolution_y, R.resolution_percentage = 720, 1280, 100
 R.fps = FPS
 cy = scene.cycles
 cy.device = "CPU"
-cy.samples = int(__import__("os").environ.get("SAMPLES", "40"))
+cy.samples = int(__import__("os").environ.get("SAMPLES", "14"))
 cy.use_adaptive_sampling = True
 cy.adaptive_threshold = 0.04
 cy.use_denoising = True
@@ -384,8 +384,8 @@ try:
     cy.denoiser = "OPENIMAGEDENOISE"
 except Exception:
     pass
-cy.max_bounces = 4
-cy.diffuse_bounces = 3
+cy.max_bounces = 3
+cy.diffuse_bounces = 2
 cy.glossy_bounces = 2
 cy.transmission_bounces = 0
 cy.volume_bounces = 0
@@ -394,21 +394,21 @@ cy.caustics_reflective = False
 cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0
 R.use_persistent_data = True
-R.use_motion_blur = True
+R.use_motion_blur = False
 R.motion_blur_shutter = 0.45
 world.use_nodes = True
 bg = world.node_tree.nodes["Background"]
 bg.inputs["Color"].default_value = (0.012, 0.018, 0.045, 1)
 bg.inputs["Strength"].default_value = 1.0
 scene.view_settings.view_transform = "AgX"
-for lk in ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast"):
+for lk in ("AgX - Punchy", "Punchy", "AgX - Medium High Contrast"):
     try:
         scene.view_settings.look = lk
         break
     except Exception:
         pass
 print("look", scene.view_settings.look, flush=True)
-scene.view_settings.exposure = 0.3
+scene.view_settings.exposure = 0.0
 
 # ------------------------------------------------------------------ cameras / shots
 cams = {}
