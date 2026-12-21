@@ -3,6 +3,9 @@ python blocky/finish.py out
 """
 import json, subprocess, sys, wave
 import numpy as np
+import importlib, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+story = importlib.import_module(os.environ.get("STORY", "story"))
 
 D = sys.argv[1]
 T = json.load(open(f"{D}/timing.json"))
@@ -23,7 +26,7 @@ ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920"
        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
        "Style: W,Poppins ExtraBold,138,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,1,0,0,0,100,100,0,0,1,10,5,5,40,40,0,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-KEY = {"b7", "down", "neighbors", "still", "me", "smiled", "five", "new", "button", "turned", "two"}
+KEY = getattr(story, "KEYWORDS", {"b7", "down", "neighbors", "still", "me", "smiled", "five", "new", "button", "turned", "two"})
 words = [w for s in T["shots"] for w in s["words"]]
 for i, (a, b, w) in enumerate(words):
     end = words[i + 1][0] if i + 1 < len(words) and words[i + 1][0] - a < 1.2 else b + 0.25
@@ -45,55 +48,60 @@ def at(shot):
             return s["start"], s["dur"]
 
 
-# low uneasy drone from the elevator onward
-s2, _ = at("elev_in")
-drone = (0.5 * np.sin(2 * np.pi * 55 * t) + 0.35 * np.sin(2 * np.pi * 82.4 * t + 0.5)
-         + 0.2 * np.sin(2 * np.pi * 110.7 * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t))
-env = np.clip((t - s2) / 2.5, 0, 1)
-bed += 0.07 * drone * env
-# soft music box-ish notes in the intro
-s1, d1 = at("ext_intro")
-notes = [659.3, 587.3, 523.3, 493.9, 523.3, 440.0]
-for k, f in enumerate(notes):
-    st = s1 + 0.3 + k * d1 / len(notes)
-    i0 = int(st * SR); L = int(1.6 * SR)
-    tt = np.arange(L) / SR
-    tone = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 3)
-    bed[i0:i0 + L] += 0.08 * tone[: max(0, min(L, n - i0))]
-# elevator ding at the start of shot 2 and when the doors open
-for shot in ("elev_in", "doors_open"):
-    st, _ = at(shot)
-    i0 = int((st + 0.05) * SR); L = int(1.5 * SR); tt = np.arange(L) / SR
-    ding = (np.sin(2 * np.pi * 1318.5 * tt) * np.exp(-tt * 4) + 0.7 * np.sin(2 * np.pi * 1046.5 * np.clip(tt - 0.25, 0, None)) * np.exp(-np.clip(tt - 0.25, 0, None) * 4) * (tt > 0.25))
-    bed[i0:i0 + L] += 0.12 * ding
-# button click
-st, dd = at("press")
-i0 = int((st + dd * 0.5) * SR); L = int(0.06 * SR)
-bed[i0:i0 + L] += 0.3 * rng.standard_normal(L) * np.exp(-np.arange(L) / (0.01 * SR))
-# falling rumble
-st, dd = at("drop")
-i0, i1 = int(st * SR), int((st + dd) * SR)
-noise = np.cumsum(rng.standard_normal(i1 - i0)); noise -= np.convolve(noise, np.ones(400) / 400, "same")
-noise /= (np.abs(noise).max() + 1e-9)
-ramp = np.linspace(0.3, 1.0, i1 - i0)
-bed[i0:i1] += 0.25 * noise * ramp * (1 + 0.3 * np.sin(2 * np.pi * 9 * np.arange(i1 - i0) / SR))
-# door slide + stinger on "It was me"
-st, dd = at("doors_open")
-i0 = int((st + dd * 0.08) * SR); L = int(dd * 0.37 * SR)
-w = rng.standard_normal(L); w = np.convolve(w, np.ones(60) / 60, "same")
-bed[i0:i0 + L] += 0.25 * w * np.hanning(L)
-st, dd = at("reveal")
-i0 = int(st * SR); L = int(2.5 * SR); tt = np.arange(L) / SR
-sting = (np.sin(2 * np.pi * 61.7 * tt) + 0.6 * np.sin(2 * np.pi * 92.5 * tt) + 0.4 * np.sin(2 * np.pi * 130.8 * tt)
-         + 0.3 * rng.standard_normal(L) * np.exp(-tt * 6)) * np.exp(-tt * 1.2)
-bed[i0:i0 + min(L, n - i0)] += 0.2 * sting[: min(L, n - i0)]
-# doors closing at the end
-st, dd = at("ending")
-i0 = int((st + dd * 0.66) * SR); L = int(dd * 0.2 * SR)
-w = rng.standard_normal(L); w = np.convolve(w, np.ones(60) / 60, "same")
-bed[i0:i0 + L] += 0.25 * w * np.hanning(L)
-i0 = int((st + dd * 0.86) * SR); L = int(0.25 * SR)
-bed[i0:i0 + L] += 0.35 * np.sin(2 * np.pi * 70 * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.05 * SR))
+def add(i0, sig):
+    i0 = max(0, i0); L = min(len(sig), n - i0)
+    if L > 0:
+        bed[i0:i0 + L] += sig[:L]
+
+
+def ev(kind, st):
+    i0 = int(st * SR)
+    if kind == "drone":
+        drone = (0.5 * np.sin(2 * np.pi * 55 * t) + 0.35 * np.sin(2 * np.pi * 82.4 * t + 0.5)
+                 + 0.2 * np.sin(2 * np.pi * 110.7 * t)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t))
+        bed[:] += 0.07 * drone * np.clip((t - st) / 2.5, 0, 1)
+    elif kind == "musicbox":
+        for k, f in enumerate([659.3, 587.3, 523.3, 493.9, 523.3, 440.0, 415.3]):
+            L = int(1.6 * SR); tt = np.arange(L) / SR
+            tone = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 3)
+            add(i0 + int((0.3 + k * 0.62) * SR), 0.08 * tone)
+    elif kind == "ding":
+        L = int(1.5 * SR); tt = np.arange(L) / SR; t2 = np.clip(tt - 0.25, 0, None)
+        add(i0, 0.12 * (np.sin(2 * np.pi * 1318.5 * tt) * np.exp(-tt * 4) + 0.7 * np.sin(2 * np.pi * 1046.5 * t2) * np.exp(-t2 * 4) * (tt > 0.25)))
+    elif kind == "click":
+        L = int(0.06 * SR); add(i0, 0.3 * rng.standard_normal(L) * np.exp(-np.arange(L) / (0.01 * SR)))
+    elif kind in ("slide", "rumble"):
+        L = int(1.6 * SR); w = rng.standard_normal(L); w = np.convolve(w, np.ones(60) / 60, "same")
+        add(i0, 0.25 * w * np.hanning(L))
+    elif kind == "sting":
+        L = int(2.8 * SR); tt = np.arange(L) / SR
+        s = (np.sin(2 * np.pi * 61.7 * tt) + 0.6 * np.sin(2 * np.pi * 92.5 * tt) + 0.5 * np.sin(2 * np.pi * 130.8 * tt * (1 + 0.02 * tt))
+             + 0.35 * rng.standard_normal(L) * np.exp(-tt * 5)) * np.exp(-tt * 1.1)
+        add(i0, 0.22 * s)
+    elif kind == "buzz":
+        L = int(1.3 * SR); tt = np.arange(L) / SR
+        gate = ((tt % 0.45) < 0.28).astype(float)
+        add(i0, 0.16 * np.sign(np.sin(2 * np.pi * 150 * tt)) * gate * np.exp(-tt * 0.5) * 0.6)
+    elif kind == "knock":
+        L = int(0.35 * SR); tt = np.arange(L) / SR
+        s = (np.sin(2 * np.pi * 95 * tt) + 0.5 * np.sin(2 * np.pi * 180 * tt)) * np.exp(-tt * 28) + 0.3 * rng.standard_normal(L) * np.exp(-tt * 90)
+        add(i0, 0.55 * s)
+    elif kind == "slam":
+        L = int(0.8 * SR); tt = np.arange(L) / SR
+        add(i0, 0.5 * (np.sin(2 * np.pi * 60 * tt) * np.exp(-tt * 9) + 0.4 * rng.standard_normal(L) * np.exp(-tt * 40)))
+    elif kind == "heartbeat":
+        for k in range(8):
+            for d, a in ((0.0, 1.0), (0.22, 0.7)):
+                L = int(0.25 * SR); tt = np.arange(L) / SR
+                add(i0 + int((k * 0.78 + d) * SR), 0.35 * a * np.sin(2 * np.pi * 48 * tt) * np.exp(-tt * 18))
+
+
+EVENTS = getattr(story, "SFX", [("elev_in", 0.0, "drone"), ("ext_intro", 0.0, "musicbox"), ("elev_in", 0.0, "ding"),
+                                ("press", 0.5, "click"), ("drop", 0.0, "rumble"), ("doors_open", 0.0, "ding"),
+                                ("doors_open", 0.1, "slide"), ("reveal", 0.0, "sting"), ("ending", 0.66, "slide")])
+for shot, frac, kind in EVENTS:
+    s0, d0 = at(shot)
+    ev(kind, s0 + d0 * frac)
 
 bed = np.clip(bed, -1, 1)
 with wave.open(f"{D}/sfx.wav", "wb") as wf:
