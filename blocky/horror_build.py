@@ -327,7 +327,7 @@ box("hx_path", (1.6, 8, 0.42), (HX, -7, -0.18), (0.4, 0.38, 0.36), kind="rough")
 box("hx_house", (10, 7, 6.2), (HX, 0, 3.1), (0.72, 0.68, 0.62), bevel=0.05, kind="noise")
 for sx in (-1, 1):
     r = box("hx_roof", (5.9, 7.8, 0.35), (HX + 2.45 * sx, 0, 7.35), (0.28, 0.14, 0.12), bevel=0.04, kind="rough")
-    r.rotation_euler = (0, math.radians(-35 * sx), 0)
+    r.rotation_euler = (0, math.radians(35 * sx), 0)
 box("hx_gable", (7.0, 6.6, 0.1), (HX, 0, 6.3), (0.72, 0.68, 0.62))
 box("hx_door", (1.4, 0.15, 2.3), (HX - 2.5, -3.55, 1.15), (0.3, 0.16, 0.1), bevel=0.02)
 box("hx_porch", (0.4, 0.3, 0.25), (HX - 2.5, -3.6, 2.6), (1, 0.75, 0.4), emit=3)
@@ -366,7 +366,7 @@ box("hw_back", (3, 0.1, 3), (BX + 1.2, 4.6, 1.5), (0.4, 0.35, 0.3))
 box("hw_ceil", (3, 2.2, 0.1), (BX + 1.2, 3.6, 3.0), (0.4, 0.35, 0.3))
 box("hw_l", (0.1, 2.2, 3), (BX - 0.3, 3.6, 1.5), (0.4, 0.35, 0.3))
 box("hw_r", (0.1, 2.2, 3), (BX + 2.7, 3.6, 1.5), (0.4, 0.35, 0.3))
-light("hw_light", "AREA", (BX + 1.2, 3.4, 1.2), 45, (1, 0.7, 0.4), 1.0, rot=(math.radians(-90), 0, 0))
+light("hw_light", "AREA", (BX + 1.2, 3.4, 0.6), 160, (1, 0.7, 0.4), 1.0, rot=(math.radians(-90), 0, 0))
 feet = [box("feet", (0.32, 0.5, 0.18), (BX + 1.02 + 0.36 * k, 2.95, -50), (0.05, 0.05, 0.05)) for k in range(2)]
 # bed, nightstand, desk, rug, posters, window
 box("bed_frame", (1.3, 2.4, 0.35), (BX - 1.8, -1.2, 0.18), (0.3, 0.2, 0.14), bevel=0.03)
@@ -404,9 +404,10 @@ box("st_back", (6, 0.1, 6), (SX2, -9.5, -0.3), (0.25, 0.22, 0.2), kind="noise")
 box("st_bwl", (0.1, 6, 6), (SX2 - 3, -7, -0.3), (0.3, 0.27, 0.24))
 box("st_bwr", (0.1, 6, 6), (SX2 + 3, -7, -0.3), (0.3, 0.27, 0.24))
 box("st_win", (1.2, 0.05, 1.4), (SX2 + 1.6, -9.44, -1.2), (0.35, 0.45, 0.8), emit=0.8)
-light("st_moon", "AREA", (SX2 + 1.6, -9.2, -1.2), 40, (0.5, 0.6, 1.0), 1.2, rot=(math.radians(90), 0, 0))
+light("st_moon", "AREA", (SX2 + 1.6, -9.2, -1.2), 160, (0.5, 0.6, 1.0), 1.2, rot=(math.radians(90), 0, 0))
 box("st_bulb", (0.25, 0.25, 0.12), (SX2, 1.0, 2.9), (1, 0.75, 0.45), emit=6)
-light("st_bulb_l", "POINT", (SX2, 1.0, 2.7), 35, (1, 0.72, 0.42), 0.2)
+light("st_bulb_l", "POINT", (SX2, 1.0, 2.7), 110, (1, 0.72, 0.42), 0.2)
+light("st_fill", "POINT", (SX2, -3.8, -1.2), 25, (0.55, 0.65, 1.0), 0.8)
 box("bag", (0.5, 0.35, 0.5), (SX2 - 0.5, -5.4, -3.05), (0.75, 0.62, 0.42), bevel=0.04)
 
 # ------------------------------------------------------------------ phone close-up (x≈400)
@@ -469,7 +470,7 @@ key(kid.head, "rotation_euler", fr("bed"), (0.15, 0, 0))
 key(kid.head, "rotation_euler", fr("bed", 0.55), (0.15, 0, 0))
 key(kid.head, "rotation_euler", fr("bed", 0.75), (0, 0, -0.55))
 kid.face(fr("bed", 0.6), "o")
-cam("bed", 32, [(0.0, (BX + 0.3, 1.3, 1.9), (BX - 1.8, -1.3, 1.75)), (1.0, (BX - 0.1, 0.8, 1.85), (BX - 1.8, -1.35, 1.85))])
+cam("bed", 34, [(0.0, (BX - 0.3, 1.9, 2.3), (BX - 1.8, -1.4, 1.75)), (1.0, (BX - 0.6, 1.5, 2.2), (BX - 1.8, -1.45, 1.85))])
 
 # 3 the stairs, empty, the voice calls from below
 thing.place(1, (SX2, -6.3, -200), math.pi)
@@ -485,7 +486,7 @@ thing.place(fr("stairs_thing"), (SX2, -6.3, -3.3), math.pi)
 cam("stairs_thing", 24, [(0.0, (SX2 + 0.05, 0.6, 1.5), (SX2, -6.2, -2.6)), (1.0, (SX2, 0.1, 1.35), (SX2, -6.3, -1.8))])
 
 # 6 close: way too tall
-cam("thing_close", 26, [(0.0, (SX2 + 0.5, -4.3, -2.6), (SX2, -6.3, 0.2)), (1.0, (SX2 + 0.4, -4.6, -2.5), (SX2, -6.3, 0.35))])
+cam("thing_close", 30, [(0.0, (SX2 + 0.35, -3.1, -2.2), (SX2, -6.3, -0.3)), (1.0, (SX2 + 0.3, -3.5, -2.1), (SX2, -6.3, -0.15))])
 key(thing.head, "rotation_euler", fr("thing_close", 0.2), (0, 0.28, 0))
 key(thing.head, "rotation_euler", fr("thing_close", 0.7), (0, -0.2, 0))
 
@@ -503,7 +504,7 @@ kphone.hide_render = False
 for k in range(0, 12):
     f = fr("run_lock", k / 12)
     key(kid.root, "scale", f, (1, 1, 1.0 if k % 2 else 1.015))
-cam("run_lock", 26, [(0.0, (BX - 0.2, -0.4, 1.7), (BX + 1.2, 2.0, 1.75)), (1.0, (BX + 0.1, 0.2, 1.75), (BX + 1.2, 2.0, 1.8))])
+cam("run_lock", 30, [(0.0, (BX - 0.9, -1.0, 2.0), (BX + 1.2, 2.0, 1.85)), (1.0, (BX - 0.5, -0.5, 1.95), (BX + 1.2, 2.0, 1.95))])
 
 # 8 knock knock knock (low on the door, light under it, feet appear)
 for k, ft in enumerate(feet):
