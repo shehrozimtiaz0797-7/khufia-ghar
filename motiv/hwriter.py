@@ -33,7 +33,23 @@ THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleep
           # choice ("STOP button or pull your brother?" 153K, "start again or get out and run?" 53K). Our best: Part 4 (a
           # message) 930 and Part 9 (front door left unlocked) 650.
           "Mom is cooking in the kitchen, but Mom is also knocking on your window", "you hold your mom's hand in the dark, then she calls you from upstairs",
-          "your car dies on an empty road at night and someone walks toward it", "your little brother says someone else sleeps in his room"]
+          "your car dies on an empty road at night and someone walks toward it", "your little brother says someone else sleeps in his room",
+          # 21 Dec trend research (YouTube search, Shorts since 14 Dec, by views): Indonesian "POV: invited to play music at a
+          # ghost pavilion at midnight" 1.2M + "the guests are all here... the singer turned to me" 472K, Malayalam "don't stop
+          # your car on this mountain road at night" 996K, Telugu "who is on the 13th floor?" 640K, Hindi "witch under the bed"
+          # 684K, Indonesian "Mom, don't turn around, there is a man behind you, only visible on the phone camera" 37K,
+          # "POV: when the music stops, don't move" 75K. Original stories, nothing copied.
+          "you play music at a midnight party, and the guests are not alive", "the elevator stops at a floor your building does not have",
+          "your phone camera shows someone standing behind your mom", "the store music stops and a voice says do not move",
+          "something under your bed whispers your name after lights out"]
+# 21 Dec: our own numbers favor home / family-double / phone-and-door themes (Part 4 message 934, Part 9 front door 855,
+# Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment
+# 277, babysitting 317, hotel 364, winter storm 91). Two of the four daily stories now come from HOT.
+HOT = ["a text from someone who is dead", "a voice that copies someone you love", "a door that should be locked", "a phone call at 3 AM",
+       "Mom calls your name from the kitchen, but she just texted she is still at work",
+       "Mom is cooking in the kitchen, but Mom is also knocking on your window", "you hold your mom's hand in the dark, then she calls you from upstairs",
+       "your little brother says someone else sleeps in his room", "your phone camera shows someone standing behind your mom",
+       "something under your bed whispers your name after lights out"]
 
 def call(prompt):
     for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
@@ -51,7 +67,9 @@ def call(prompt):
     raise SystemExit("gemini failed")
 
 recent = [h.get("title", "") for h in hist[-60:]]
-themes = random.sample(THEMES, N)
+hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
+themes = hot + random.sample([t for t in THEMES if t not in hot], N - len(hot))
+random.shuffle(themes)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
 Write {N} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
 Each story is ONE Short of 24-32 seconds, second person ("you"), simple English, short punchy lines:
