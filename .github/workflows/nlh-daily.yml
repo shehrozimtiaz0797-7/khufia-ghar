@@ -5,6 +5,10 @@ on:
     # so both days needed a manual dispatch. Earlier crons leave room for that delay; the history guard stops duplicates.
     - cron: "7 5 * * *"     # 13:07 MY: write + voice + render 4 standalone stories, upload them scheduled
     - cron: "41 6 * * *"    # backup if GitHub skipped the first
+    # 21 Dec: GitHub fired neither schedule above (no run at all by 11:14 UTC; dispatched by hand). Two more backups;
+    # a scheduled run that finds 3+ stories already queued exits at once, so these cannot make duplicates.
+    - cron: "19 8 * * *"
+    - cron: "47 9 * * *"
   workflow_dispatch:
     inputs:
       count: { description: "how many stories", default: "4" }
