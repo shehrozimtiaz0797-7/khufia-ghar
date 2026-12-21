@@ -12,8 +12,12 @@ OUT = "out"
 FPS = 30
 
 
-async def one(text, path):
-    kw = dict(voice=story.VOICE, rate=story.RATE, pitch=story.PITCH)
+VOICES = [story.VOICE, "en-US-AndrewNeural", "en-US-BrianNeural", "en-US-ChristopherNeural", "en-US-GuyNeural"]
+PICK = {}
+
+
+async def one_try(text, path, voice):
+    kw = dict(voice=voice, rate=story.RATE, pitch=story.PITCH)
     try:
         com = edge_tts.Communicate(text, boundary="WordBoundary", **kw)
     except TypeError:
@@ -30,6 +34,22 @@ async def one(text, path):
     return words
 
 
+def one(text, path):
+    import time
+    order = [PICK["v"]] if "v" in PICK else VOICES
+    for v in order:
+        for attempt in range(3):
+            try:
+                w = asyncio.run(one_try(text, path, v))
+                if os.path.getsize(path) > 1000:
+                    PICK["v"] = v
+                    return w
+            except Exception as e:
+                print("voice fail", v, attempt, str(e)[:120])
+                time.sleep(3 + 4 * attempt)
+    raise SystemExit("no voice worked")
+
+
 def dur(path):
     o = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                         "-of", "csv=p=0", path], capture_output=True, text=True).stdout
@@ -41,7 +61,7 @@ def main():
     shots, t, parts = [], 0.0, []
     for i, s in enumerate(story.SHOTS):
         mp3 = f"{OUT}/v{i}.mp3"
-        words = asyncio.run(one(s["text"], mp3))
+        words = one(s["text"], mp3)
         wav = f"{OUT}/v{i}.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "48000", wav], check=True)
         d = dur(wav)
@@ -65,7 +85,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i",
                     f"{OUT}/list.txt", f"{OUT}/voice.wav"], check=True)
     json.dump({"fps": FPS, "shots": shots, "total": round(t, 3)}, open(f"{OUT}/timing.json", "w"), indent=1)
-    print("total", round(t, 2), "s")
+    print("total", round(t, 2), "s", "voice", PICK.get("v"))
 
 
 if __name__ == "__main__":
