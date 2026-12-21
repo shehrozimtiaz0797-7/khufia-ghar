@@ -25,44 +25,41 @@ jobs:
   render:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
+      fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
-        if: inputs.mode == 'full' || matrix.part == 0
       - name: Cache Blender
-        if: inputs.mode == 'full' || matrix.part == 0
         id: bl
         uses: actions/cache@v4
         with:
           path: ~/blender
           key: blender-4.2.3
       - name: Get Blender
-        if: (inputs.mode == 'full' || matrix.part == 0) && steps.bl.outputs.cache-hit != 'true'
+        if: steps.bl.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/blender
           curl -sSL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C ~/blender --strip-components=1
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'full' || matrix.part == 0
         with:
           name: voice
           path: out
       - name: Render
-        if: inputs.mode == 'full' || matrix.part == 0
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libgl1-mesa-dri > /dev/null
           mkdir -p r
-          if [ "${{ inputs.mode }}" = "stills" ]; then ARGS="stills r"; else ARGS="full r ${{ matrix.part }} 6"; fi
+          ARGS="${{ inputs.mode }} r ${{ matrix.part }} 16"
           xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -noaudio --factory-startup -P blocky/build.py -- out/timing.json $ARGS 2>&1 | grep -vE "^Fra:|Rendering|^$" | tail -60
           ls -la r | head
       - uses: actions/upload-artifact@v4
-        if: inputs.mode == 'full' || matrix.part == 0
         with:
           name: part${{ matrix.part }}
           path: r
+          if-no-files-found: ignore
   finish:
     needs: render
     runs-on: ubuntu-latest
@@ -80,7 +77,7 @@ jobs:
           cp art/voice/* out/
           cp out/timing.json pub/
           if [ "${{ inputs.mode }}" = "stills" ]; then
-            for f in art/part0/*.png; do ffmpeg -v error -y -i "$f" -vf scale=540:-1 -q:v 3 "pub/$(basename "${f%.png}").jpg"; done
+            for f in art/part*/*.png; do ffmpeg -v error -y -i "$f" -vf scale=540:-1 -q:v 3 "pub/$(basename "${f%.png}").jpg"; done
           else
             ls art/part*/*.mp4 | sort -V | sed "s|^|file '$PWD/|; s|$|'|" > out/parts.txt
             cat out/parts.txt
