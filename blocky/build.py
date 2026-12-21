@@ -24,15 +24,45 @@ scene = bpy.context.scene
 col = scene.collection
 
 
-def mat(c):
+def mat(c, kind=None, emit=0.0, unique=False):
     c = tuple(round(v, 3) for v in c)
-    if c not in MATS:
-        m = bpy.data.materials.new("m%d" % len(MATS))
-        m.diffuse_color = (c[0], c[1], c[2], 1.0)
-        m.roughness = 0.6
-        m.specular_intensity = 0.25
-        MATS[c] = m
-    return MATS[c]
+    k = (c, kind, emit)
+    if k in MATS and not unique:
+        return MATS[k]
+    m = bpy.data.materials.new("m%d" % len(MATS))
+    m.diffuse_color = (c[0], c[1], c[2], 1.0)
+    m.use_nodes = True
+    nt = m.node_tree
+    bs = nt.nodes["Principled BSDF"]
+    bs.inputs["Base Color"].default_value = (c[0], c[1], c[2], 1)
+    bs.inputs["Roughness"].default_value = 0.55
+    if kind == "metal":
+        bs.inputs["Metallic"].default_value = 0.75
+        bs.inputs["Roughness"].default_value = 0.32
+    if kind in ("noise", "tile", "rough"):
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        if kind == "tile":
+            tx = nt.nodes.new("ShaderNodeTexChecker")
+            tx.inputs["Scale"].default_value = 1.0
+            tx.inputs["Color1"].default_value = (c[0], c[1], c[2], 1)
+            tx.inputs["Color2"].default_value = (c[0] * 0.78, c[1] * 0.78, c[2] * 0.78, 1)
+            nt.links.new(tc.outputs["Object"], tx.inputs["Vector"])
+            nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"])
+        else:
+            nz = nt.nodes.new("ShaderNodeTexNoise")
+            nz.inputs["Scale"].default_value = 3.0 if kind == "noise" else 9.0
+            nz.inputs["Detail"].default_value = 6.0
+            ramp = nt.nodes.new("ShaderNodeValToRGB")
+            ramp.color_ramp.elements[0].color = (c[0] * 0.72, c[1] * 0.72, c[2] * 0.72, 1)
+            ramp.color_ramp.elements[1].color = (min(1, c[0] * 1.12), min(1, c[1] * 1.12), min(1, c[2] * 1.12), 1)
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+            nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+            nt.links.new(ramp.outputs["Color"], bs.inputs["Base Color"])
+    if emit > 0:
+        bs.inputs["Emission Color"].default_value = (c[0], c[1], c[2], 1)
+        bs.inputs["Emission Strength"].default_value = emit
+    MATS[k] = m
+    return m
 
 
 def empty(name, loc=(0, 0, 0), parent=None):
@@ -44,7 +74,7 @@ def empty(name, loc=(0, 0, 0), parent=None):
     return e
 
 
-def box(name, size, loc, color, parent=None, bevel=0.0, shadow=True):
+def box(name, size, loc, color, parent=None, bevel=0.0, shadow=True, kind=None, emit=0.0, unique=False):
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -55,7 +85,7 @@ def box(name, size, loc, color, parent=None, bevel=0.0, shadow=True):
     col.objects.link(o)
     o.parent = parent
     o.location = loc
-    o.data.materials.append(mat(color))
+    o.data.materials.append(mat(color, kind, emit, unique))
     if bevel > 0:
         b = o.modifiers.new("bev", "BEVEL")
         b.width = bevel; b.segments = 3; b.limit_method = "NONE"
@@ -63,15 +93,34 @@ def box(name, size, loc, color, parent=None, bevel=0.0, shadow=True):
     return o
 
 
-def text(name, body, loc, rot, size, color, parent=None):
+def text(name, body, loc, rot, size, color, parent=None, emit=0.0):
     cu = bpy.data.curves.new(name, "FONT")
     cu.body = body; cu.align_x = "CENTER"; cu.align_y = "CENTER"
     cu.size = size; cu.extrude = 0.004
     o = bpy.data.objects.new(name, cu)
     col.objects.link(o)
     o.parent = parent; o.location = loc; o.rotation_euler = rot
-    o.data.materials.append(mat(color))
+    o.data.materials.append(mat(color, None, emit))
     o.display.show_shadows = False
+    return o
+
+
+def light(name, kind, loc, power, color=(1, 1, 1), size=1.0, rot=(0, 0, 0), size_y=None):
+    ld = bpy.data.lights.new(name, kind)
+    ld.energy = power
+    ld.color = color
+    if kind == "AREA":
+        ld.shape = "RECTANGLE"
+        ld.size = size
+        ld.size_y = size_y or size
+    elif kind in ("POINT", "SPOT"):
+        ld.shadow_soft_size = size
+    elif kind == "SUN":
+        ld.angle = math.radians(size)
+    o = bpy.data.objects.new(name, ld)
+    col.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
     return o
 
 
@@ -134,10 +183,13 @@ class Char:
         if long_hair:
             for sx in (-1, 1):
                 box(name + "_side", (0.1, 0.6, 0.6), (0.34 * sx, 0.02, 0.3), hair, h, 0.03)
+        self.eyes, self.pupils, self.brows = [], [], []
         for sx in (-1, 1):
-            box(name + "_eyew", (0.13, 0.02, 0.17), (0.13 * sx, -0.315, 0.39), (1, 1, 1), h)
-            box(name + "_pupil", (0.075, 0.02, 0.1), (0.13 * sx, -0.326, 0.37), (0.05, 0.05, 0.07), h)
-            box(name + "_brow", (0.15, 0.02, 0.035), (0.13 * sx, -0.316, 0.51), tuple(c * 0.6 for c in hair), h)
+            ep = empty(name + "_eye", (0.13 * sx, -0.315, 0.39), h)
+            box(name + "_eyew", (0.13, 0.02, 0.17), (0, 0, 0), (1, 1, 1), ep)
+            self.pupils.append(box(name + "_pupil", (0.075, 0.02, 0.1), (0, -0.011, -0.02), (0.03, 0.03, 0.05), ep))
+            self.brows.append(box(name + "_brow", (0.15, 0.02, 0.035), (0.13 * sx, -0.316, 0.51), tuple(c * 0.6 for c in hair), h))
+            self.eyes.append(ep)
         mouth_c = (0.35, 0.1, 0.1)
         self.m_n = box(name + "_mn", (0.17, 0.02, 0.035), (0, -0.316, 0.2), mouth_c, h)
         self.m_o = box(name + "_mo", (0.1, 0.02, 0.12), (0, -0.316, 0.2), mouth_c, h)
@@ -147,6 +199,23 @@ class Char:
         box(name + "_ms3", (0.04, 0.02, 0.07), (-0.11, -0.316, 0.21), mouth_c, sm)
         self.m_s = sm
         self.face(1, "n")
+
+    def blinks(self, f0, f1):
+        f = f0 + random.randint(10, 40)
+        while f < f1:
+            for e in self.eyes:
+                key(e, "scale", f - 1, (1, 1, 1))
+                key(e, "scale", f + 1, (1, 1, 0.08))
+                key(e, "scale", f + 3, (1, 1, 1))
+            f += random.randint(60, 120)
+
+    def scared(self, f, on=True):
+        for i, b in enumerate(self.brows):
+            sx = -1 if i == 0 else 1
+            key(b, "location", f, (0.13 * sx, -0.316, 0.56 if on else 0.51), "CONSTANT")
+            key(b, "rotation_euler", f, (0, (0.25 if on else 0) * sx, 0), "CONSTANT")
+        for p in self.pupils:
+            key(p, "scale", f, (0.6, 1, 0.6) if on else (1, 1, 1), "CONSTANT")
 
     def face(self, f, kind):
         show(self.m_n, f, kind == "n")
@@ -175,18 +244,19 @@ class Char:
 
 # ------------------------------------------------------------------ elevator + room (x≈0)
 STEEL = (0.55, 0.57, 0.6)
-box("el_floor", (2.8, 2.6, 0.1), (0, 0, -0.05), (0.22, 0.22, 0.24), shadow=False)
-box("el_back", (2.8, 0.1, 3.4), (0, -1.3, 1.7), STEEL, shadow=False)
-box("el_left", (0.1, 2.6, 3.4), (-1.4, 0, 1.7), STEEL, shadow=False)
-box("el_right", (0.1, 2.6, 3.4), (1.4, 0, 1.7), STEEL, shadow=False)
+box("el_floor", (2.8, 2.6, 0.1), (0, 0, -0.05), (0.2, 0.2, 0.22), shadow=False, kind="rough")
+box("el_back", (2.8, 0.1, 3.4), (0, -1.3, 1.7), STEEL, shadow=False, kind="metal")
+box("el_left", (0.1, 2.6, 3.4), (-1.4, 0, 1.7), STEEL, shadow=False, kind="metal")
+box("el_right", (0.1, 2.6, 3.4), (1.4, 0, 1.7), STEEL, shadow=False, kind="metal")
 box("el_ceil", (2.8, 2.6, 0.1), (0, 0, 3.4), (0.75, 0.75, 0.72), shadow=False)
-box("el_light", (1.4, 0.8, 0.04), (0, 0, 3.34), (1, 1, 0.92), shadow=False)
-box("el_rail", (0.06, 2.4, 0.08), (-1.33, 0, 1.0), (0.75, 0.75, 0.78))
-box("el_frontL", (0.6, 0.12, 3.4), (-1.1, 1.3, 1.7), STEEL, shadow=False)
-box("el_frontR", (0.6, 0.12, 3.4), (1.1, 1.3, 1.7), STEEL, shadow=False)
-box("el_frontT", (1.6, 0.12, 0.5), (0, 1.3, 3.15), STEEL, shadow=False)
-doorL = box("el_doorL", (0.82, 0.08, 2.9), (-0.41, 1.25, 1.45), (0.68, 0.7, 0.73), bevel=0.01, shadow=False)
-doorR = box("el_doorR", (0.82, 0.08, 2.9), (0.41, 1.25, 1.45), (0.68, 0.7, 0.73), bevel=0.01, shadow=False)
+box("el_light", (1.4, 0.8, 0.04), (0, 0, 3.34), (1, 0.95, 0.85), shadow=False, emit=6)
+box("el_rail", (0.06, 2.4, 0.08), (-1.33, 0, 1.0), (0.85, 0.85, 0.88), kind="metal")
+box("el_rail2", (2.6, 0.06, 0.08), (0, -1.23, 1.0), (0.85, 0.85, 0.88), kind="metal")
+box("el_frontL", (0.6, 0.12, 3.4), (-1.1, 1.3, 1.7), STEEL, shadow=False, kind="metal")
+box("el_frontR", (0.6, 0.12, 3.4), (1.1, 1.3, 1.7), STEEL, shadow=False, kind="metal")
+box("el_frontT", (1.6, 0.12, 0.5), (0, 1.3, 3.15), STEEL, shadow=False, kind="metal")
+doorL = box("el_doorL", (0.82, 0.08, 2.9), (-0.41, 1.25, 1.45), (0.68, 0.7, 0.73), bevel=0.01, shadow=False, kind="metal")
+doorR = box("el_doorR", (0.82, 0.08, 2.9), (0.41, 1.25, 1.45), (0.68, 0.7, 0.73), bevel=0.01, shadow=False, kind="metal")
 # button panel on the right wall (faces -x)
 PX = 1.33
 box("panel", (0.05, 0.42, 1.2), (PX, 0.55, 1.55), (0.18, 0.18, 0.2), shadow=False)
@@ -194,38 +264,41 @@ TROT = (math.radians(90), 0, math.radians(-90))
 btns = {}
 for i, lab in enumerate(["5", "4", "3", "2", "1"]):
     z = 2.0 - i * 0.18
-    btns[lab] = box("btn" + lab, (0.04, 0.12, 0.12), (PX - 0.03, 0.62, z), (0.8, 0.8, 0.82), bevel=0.02)
-    text("lab" + lab, lab, (PX - 0.03, 0.45, z), TROT, 0.11, (0.95, 0.95, 0.95))
-b7 = box("btnB7", (0.05, 0.14, 0.14), (PX - 0.04, 0.62, 1.04), (1.0, 0.75, 0.1), bevel=0.02)
-text("labB7", "B7", (PX - 0.03, 0.42, 1.04), TROT, 0.12, (1.0, 0.25, 0.15))
+    btns[lab] = box("btn" + lab, (0.04, 0.12, 0.12), (PX - 0.03, 0.62, z), (0.8, 0.8, 0.82), bevel=0.02, emit=0.4)
+    text("lab" + lab, lab, (PX - 0.03, 0.45, z), TROT, 0.11, (0.95, 0.95, 0.95), emit=1.0)
+b7 = box("btnB7", (0.05, 0.14, 0.14), (PX - 0.04, 0.62, 1.04), (1.0, 0.45, 0.08), bevel=0.02, emit=8)
+text("labB7", "B7", (PX - 0.03, 0.42, 1.04), TROT, 0.12, (1.0, 0.2, 0.1), emit=6)
 # floor display above door (inside)
 box("disp", (0.6, 0.04, 0.22), (0, 1.22, 3.0), (0.05, 0.05, 0.05), shadow=False)
-disp = text("disp_t", "1", (0, 1.19, 3.0), (math.radians(90), 0, 0), 0.17, (1, 0.3, 0.2))
+disp = text("disp_t", "1", (0, 1.19, 3.0), (math.radians(90), 0, 0), 0.17, (1, 0.2, 0.1), emit=8)
 
 # room beyond the doors (y > 1.3)
 WALL = (0.58, 0.63, 0.57)
-box("rm_floor", (24, 24, 0.1), (0, 13.3, -0.05), (0.36, 0.38, 0.36), shadow=False)
-for k in range(-6, 7):
-    box("rm_gx%d" % k, (0.04, 24, 0.012), (k * 2.0, 13.3, 0.006), (0.18, 0.2, 0.19), shadow=False)
-for k in range(12):
-    box("rm_gy%d" % k, (24, 0.04, 0.012), (0, 1.3 + k * 2.0, 0.006), (0.18, 0.2, 0.19), shadow=False)
-box("rm_back", (24, 0.2, 7), (0, 25.3, 3.5), WALL, shadow=False)
-box("rm_left", (0.2, 24, 7), (-12, 13.3, 3.5), WALL, shadow=False)
-box("rm_right", (0.2, 24, 7), (12, 13.3, 3.5), WALL, shadow=False)
-box("rm_frontL", (11.2, 0.2, 7), (-6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False)
-box("rm_frontR", (11.2, 0.2, 7), (6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False)
-box("rm_frontT", (1.6, 0.2, 4.1), (0, 1.42, 4.95), (0.6, 0.64, 0.6), shadow=False)
+box("rm_floor", (24, 24, 0.1), (0, 13.3, -0.05), (0.34, 0.36, 0.34), shadow=False, kind="tile")
+box("rm_back", (24, 0.2, 7), (0, 25.3, 3.5), WALL, shadow=False, kind="noise")
+box("rm_left", (0.2, 24, 7), (-12, 13.3, 3.5), WALL, shadow=False, kind="noise")
+box("rm_right", (0.2, 24, 7), (12, 13.3, 3.5), WALL, shadow=False, kind="noise")
+box("rm_frontL", (11.2, 0.2, 7), (-6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False, kind="noise")
+box("rm_frontR", (11.2, 0.2, 7), (6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False, kind="noise")
+box("rm_frontT", (1.6, 0.2, 4.1), (0, 1.42, 4.95), (0.6, 0.64, 0.6), shadow=False, kind="noise")
 box("rm_ceil", (24, 24, 0.2), (0, 13.3, 7.0), (0.3, 0.32, 0.31), shadow=False)
-box("rm_stripe", (24, 0.05, 0.5), (0, 1.3, 0.25), (0.75, 0.62, 0.1), shadow=False)
+box("rm_stripe", (24, 0.05, 0.5), (0, 1.3, 0.25), (0.75, 0.62, 0.1), shadow=False, kind="rough")
+LAMPS = []
 for yy in (5, 11, 17, 23):
     for xx in (-6, 0, 6):
-        box("rm_lamp", (2.6, 0.35, 0.08), (xx, yy, 6.86), (1, 1, 0.9), shadow=False)
+        if (xx, yy) == (0, 5):
+            FLICK = box("rm_lamp_f", (2.6, 0.35, 0.08), (xx, yy, 6.86), (0.85, 1, 0.9), shadow=False, emit=10, unique=True)
+        else:
+            box("rm_lamp", (2.6, 0.35, 0.08), (xx, yy, 6.86), (0.85, 1, 0.9), shadow=False, emit=10)
+        LAMPS.append(light("rm_l", "AREA", (xx, yy, 6.7), 160, (0.8, 1.0, 0.88), 2.4, size_y=0.5))
 for xx in (-8, 8):
     for yy in (8, 16):
-        box("rm_pillar", (0.9, 0.9, 7), (xx, yy, 3.5), (0.42, 0.46, 0.43), bevel=0.04)
+        box("rm_pillar", (0.9, 0.9, 7), (xx, yy, 3.5), (0.42, 0.46, 0.43), bevel=0.04, kind="noise")
 box("rm_pipe", (0.25, 24, 0.25), (-11.6, 13.3, 5.6), (0.5, 0.3, 0.2))
 box("rm_pipe2", (0.25, 24, 0.25), (11.6, 13.3, 5.2), (0.5, 0.3, 0.2))
-text("rm_sign", "B7", (0, 1.3, 4.6), (math.radians(90), 0, math.radians(180)), 0.9, (0.85, 0.2, 0.15))
+text("rm_sign", "B7", (0, 1.3, 4.6), (math.radians(90), 0, math.radians(180)), 0.9, (0.9, 0.15, 0.1), emit=3)
+text("rm_exit", "EXIT", (-6, 1.3, 5.6), (math.radians(90), 0, math.radians(180)), 0.4, (0.2, 1.0, 0.3), emit=5)
+light("el_l", "AREA", (0, 0, 3.3), 90, (1, 0.93, 0.82), 1.3, size_y=0.7)
 
 # ------------------------------------------------------------------ characters
 LEO = dict(shirt=(0.95, 0.48, 0.12), pants=(0.16, 0.24, 0.52), hair=(0.32, 0.18, 0.08))
@@ -245,8 +318,8 @@ for yy in (6.6, 9.2, 11.8):
 
 # ------------------------------------------------------------------ exterior cutaway (x≈EX)
 GRASS, DIRT = (0.35, 0.68, 0.25), (0.45, 0.3, 0.18)
-box("ex_grass", (40, 14, 0.8), (EX, 0, -0.4), GRASS, bevel=0.05)
-box("ex_dirt", (40, 14, 90), (EX, 0, -45.8), DIRT, shadow=False)
+box("ex_grass", (40, 14, 0.8), (EX, 0, -0.4), GRASS, bevel=0.05, kind="rough")
+box("ex_dirt", (40, 14, 90), (EX, 0, -45.8), DIRT, shadow=False, kind="noise")
 for k in range(1, 13):
     box("ex_band", (40, 0.05, 1.2), (EX, -7.03, -6.5 * k), (0.4, 0.26, 0.15), shadow=False)
 for k in range(60):
@@ -254,28 +327,41 @@ for k in range(60):
     box("ex_rock", (s * 1.3, 0.1, s), (EX + random.uniform(-19, 19), -7.06, random.uniform(-60, -2)),
         random.choice([(0.5, 0.48, 0.45), (0.4, 0.38, 0.36), (0.55, 0.42, 0.3)]), shadow=False)
 # building
-box("bld", (10, 7, 11), (EX, 0, 5.5), (0.93, 0.88, 0.78), bevel=0.05)
+box("bld", (10, 7, 11), (EX, 0, 5.5), (0.9, 0.84, 0.74), bevel=0.05, kind="noise")
 box("bld_roof", (10.6, 7.6, 0.5), (EX, 0, 11.25), (0.45, 0.25, 0.2), bevel=0.05)
 for fl in range(5):
     for wx in (-3.4, -1.2, 1.2, 3.4):
-        box("win", (1.2, 0.1, 1.1), (EX + wx, -3.52, 1.4 + fl * 2.05), (0.5, 0.75, 0.95), bevel=0.02)
+        lit = random.random() < 0.55
+        box("win", (1.2, 0.1, 1.1), (EX + wx, -3.52, 1.4 + fl * 2.05), (1.0, 0.78, 0.45) if lit else (0.12, 0.16, 0.25), bevel=0.02, emit=3.5 if lit else 0)
 box("bld_door", (1.6, 0.12, 1.9), (EX, -3.55, 0.95), (0.45, 0.3, 0.2))
 for tx in (-14, -9, 9, 14):
     box("trunk", (0.6, 0.6, 2.4), (EX + tx, -2, 1.2), (0.45, 0.3, 0.18))
     box("crown", (2.6, 2.6, 2.6), (EX + tx, -2, 3.4), (0.25, 0.6, 0.25), bevel=0.2)
+for lx in (-8.0, 8.0):
+    box("post", (0.2, 0.2, 4.2), (EX + lx, -5.0, 2.1), (0.15, 0.15, 0.17), kind="metal")
+    box("bulb", (0.6, 0.4, 0.25), (EX + lx, -5.0, 4.3), (1, 0.85, 0.55), emit=12)
+    light("post_l", "POINT", (EX + lx, -5.0, 3.9), 400, (1, 0.8, 0.5), 0.3)
+box("moon", (3, 0.5, 3), (EX - 9, 40, 22), (0.95, 0.95, 1.0), bevel=0.3, emit=6)
+light("moon_sun", "SUN", (EX, 0, 30), 0.9, (0.6, 0.7, 1.0), 2.0, rot=(math.radians(50), 0, math.radians(-25)))
+light("fill", "AREA", (EX, -24, -10), 9000, (0.55, 0.65, 1.0), 30, rot=(math.radians(90), 0, 0), size_y=40)
 # shaft (cut open, in front of the dirt face)
 SX = EX + 3.0
-box("shaft", (1.6, 0.2, 40), (SX, -7.1, -19.8), (0.16, 0.16, 0.18), shadow=False)
+box("shaft", (1.6, 0.2, 40), (SX, -7.1, -19.8), (0.13, 0.13, 0.15), shadow=False, kind="rough")
+for kk in range(20):
+    box("shaft_lt", (0.18, 0.05, 0.08), (SX - 0.6, -7.22, -1.5 - kk * 2), (1, 0.4, 0.2), emit=4)
 box("shaft_l", (0.08, 0.22, 40), (SX - 0.84, -7.12, -19.8), (0.6, 0.6, 0.62), shadow=False)
 box("shaft_r", (0.08, 0.22, 40), (SX + 0.84, -7.12, -19.8), (0.6, 0.6, 0.62), shadow=False)
 # hidden room at the bottom
-box("hid_room", (12, 0.2, 5), (EX + 1, -7.1, -38.5), (0.85, 0.82, 0.6), shadow=False)
+box("hid_room", (12, 0.2, 5), (EX + 1, -7.1, -38.5), (0.75, 0.95, 0.8), shadow=False, emit=1.6)
+light("hid_l", "POINT", (EX + 1, -9.5, -38.5), 900, (0.75, 1.0, 0.8), 1.5)
 box("hid_floor", (12, 0.3, 0.3), (EX + 1, -7.2, -41.0), (0.3, 0.3, 0.3), shadow=False)
 for k in range(9):
     cx = EX - 3.5 + k * 1.1
     box("tiny_body", (0.5, 0.1, 0.8), (cx, -7.25, -40.2), SHIRTS[k], shadow=False)
     box("tiny_head", (0.34, 0.1, 0.34), (cx, -7.25, -39.6), SKIN, shadow=False)
-car = box("car", (1.3, 0.25, 1.6), (SX, -7.22, 0.85), (0.8, 0.8, 0.84), bevel=0.04, shadow=False)
+car = box("car", (1.3, 0.25, 1.6), (SX, -7.22, 0.85), (0.8, 0.8, 0.84), bevel=0.04, shadow=False, kind="metal")
+carwin = box("carwin", (0.8, 0.06, 0.7), (0, -0.14, 0.2), (1, 0.92, 0.7), car, emit=6)
+carl = light("car_l", "POINT", (0, -1.2, 0), 120, (1, 0.9, 0.7), 0.4); carl.parent = car
 text("car_dot", "o", (SX, -7.36, 0.95), (math.radians(90), 0, 0), 0.5, (1, 0.35, 0.2))
 car_dot = bpy.data.objects["car_dot"]; car_dot.parent = car; car_dot.location = (0, -0.14, 0.1)
 
@@ -285,27 +371,44 @@ scene.world = world
 SKY, DARK = (0.42, 0.66, 0.95), (0.03, 0.035, 0.04)
 
 R = scene.render
-R.engine = "BLENDER_WORKBENCH"
+R.engine = "CYCLES"
 R.resolution_x, R.resolution_y, R.resolution_percentage = 1080, 1920, 100
 R.fps = FPS
-sd = scene.display
-sd.shading.light = "STUDIO"
-sd.shading.color_type = "MATERIAL"
-sd.shading.show_shadows = True
-sd.shading.shadow_intensity = 0.45
-sd.shading.show_cavity = True
-sd.shading.cavity_type = "BOTH"
-sd.shading.cavity_ridge_factor = 0.6
-sd.shading.cavity_valley_factor = 1.0
-sd.shading.show_specular_highlight = True
-sd.light_direction = (0.35, -0.55, 0.75)
-sd.render_aa = "8"
-scene.view_settings.view_transform = "Standard"
+cy = scene.cycles
+cy.device = "CPU"
+cy.samples = int(__import__("os").environ.get("SAMPLES", "40"))
+cy.use_adaptive_sampling = True
+cy.adaptive_threshold = 0.04
+cy.use_denoising = True
 try:
-    scene.view_settings.look = "Medium High Contrast"
-except Exception as e:
-    print("look fail", e)
+    cy.denoiser = "OPENIMAGEDENOISE"
+except Exception:
+    pass
+cy.max_bounces = 4
+cy.diffuse_bounces = 3
+cy.glossy_bounces = 2
+cy.transmission_bounces = 0
+cy.volume_bounces = 0
+cy.transparent_max_bounces = 2
+cy.caustics_reflective = False
+cy.caustics_refractive = False
+cy.sample_clamp_indirect = 4.0
+R.use_persistent_data = True
+R.use_motion_blur = True
+R.motion_blur_shutter = 0.45
+world.use_nodes = True
+bg = world.node_tree.nodes["Background"]
+bg.inputs["Color"].default_value = (0.012, 0.018, 0.045, 1)
+bg.inputs["Strength"].default_value = 1.0
+scene.view_settings.view_transform = "AgX"
+for lk in ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast"):
+    try:
+        scene.view_settings.look = lk
+        break
+    except Exception:
+        pass
 print("look", scene.view_settings.look, flush=True)
+scene.view_settings.exposure = 0.3
 
 # ------------------------------------------------------------------ cameras / shots
 cams = {}
@@ -334,11 +437,7 @@ def cam(shot, lens, keys, shake=0.0):
 
 
 def wcolor(f, c):
-    world.color = c
-    world.keyframe_insert("color", frame=f)
-    for fc in world.animation_data.action.fcurves:
-        for kp in fc.keyframe_points:
-            kp.interpolation = "CONSTANT"
+    pass
 
 
 # 1 exterior intro
@@ -424,16 +523,59 @@ key(doorR, "location", fr("ending", 0.86), (0.41, 1.25, 1.45))
 
 scene.frame_start = 1
 scene.frame_end = int(round(T["total"] * FPS))
+
+# ---- polish: handheld camera, depth of field, blinking, scared faces, flicker
+SHAKE = {"drop": 0.10, "press": 0.012, "reveal": 0.006, "turn": 0.01}
+for sid, c in cams.items():
+    ad = c.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            if fc.data_path == "location":
+                m = fc.modifiers.new("NOISE")
+                m.scale = 9 if sid == "drop" else 45
+                m.strength = SHAKE.get(sid, 0.025)
+                m.phase = random.uniform(0, 100)
+for sid, tgt_obj, fst in (("reveal", copy.head, 2.0), ("turn", copy.head, 2.8), ("press", b7, 2.2), ("elev_in", leo.head, 4.0)):
+    cd = cams[sid].data
+    cd.dof.use_dof = True
+    cd.dof.focus_object = tgt_obj
+    cd.dof.aperture_fstop = fst
+F_END = scene.frame_end
+leo.blinks(1, F_END)
+copy.blinks(1, fr("turn", 0.9))   # the copy stops blinking once it has turned...
+leo.scared(1, False)
+leo.scared(fr("drop"), True)
+leo.scared(fr("doors_open"), False)
+leo.scared(fr("ending"), True)
+copy.scared(1, False)
+# one tube light flickers while the copy turns and in the ending
+fl = FLICK.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+fl_light = LAMPS[1]
+f = fr("turn")
+while f < F_END:
+    on = random.random() > 0.35
+    fl.default_value = 10 if on else 0.3
+    fl.keyframe_insert("default_value", frame=f)
+    fl_light.data.energy = 160 if on else 5
+    fl_light.data.keyframe_insert("energy", frame=f)
+    f += random.randint(2, 9)
+for anim in (FLICK.data.materials[0].node_tree.animation_data, fl_light.data.animation_data):
+    if anim and anim.action:
+        for fc in anim.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
 scene.camera = cams["ext_intro"]
 
 # ------------------------------------------------------------------ render
 if MODE == "stills":
     R.image_settings.file_format = "PNG"
     only = [x for x in __import__("os").environ.get("ONLY", "").split(",") if x]
-    for s in T["shots"]:
+    for si, s in enumerate(T["shots"]):
         if only and s["id"] not in only:
             continue
-        for frac in (0.15, 0.6, 0.95):
+        if si % NPARTS != PART:
+            continue
+        for frac in (0.2, 0.75):
             f = fr(s["id"], frac)
             scene.frame_set(f)
             scene.camera = cams[s["id"]]
