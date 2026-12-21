@@ -203,7 +203,7 @@ box("disp", (0.6, 0.04, 0.22), (0, 1.22, 3.0), (0.05, 0.05, 0.05), shadow=False)
 disp = text("disp_t", "1", (0, 1.19, 3.0), (math.radians(90), 0, 0), 0.17, (1, 0.3, 0.2))
 
 # room beyond the doors (y > 1.3)
-WALL = (0.5, 0.56, 0.5)
+WALL = (0.58, 0.63, 0.57)
 box("rm_floor", (24, 24, 0.1), (0, 13.3, -0.05), (0.36, 0.38, 0.36), shadow=False)
 for k in range(-6, 7):
     box("rm_gx%d" % k, (0.04, 24, 0.012), (k * 2.0, 13.3, 0.006), (0.18, 0.2, 0.19), shadow=False)
@@ -212,9 +212,9 @@ for k in range(12):
 box("rm_back", (24, 0.2, 7), (0, 25.3, 3.5), WALL, shadow=False)
 box("rm_left", (0.2, 24, 7), (-12, 13.3, 3.5), WALL, shadow=False)
 box("rm_right", (0.2, 24, 7), (12, 13.3, 3.5), WALL, shadow=False)
-box("rm_frontL", (11.2, 0.2, 7), (-6.4, 1.42, 3.5), (0.4, 0.45, 0.42), shadow=False)
-box("rm_frontR", (11.2, 0.2, 7), (6.4, 1.42, 3.5), (0.4, 0.45, 0.42), shadow=False)
-box("rm_frontT", (1.6, 0.2, 4.1), (0, 1.42, 4.95), (0.4, 0.45, 0.42), shadow=False)
+box("rm_frontL", (11.2, 0.2, 7), (-6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False)
+box("rm_frontR", (11.2, 0.2, 7), (6.4, 1.42, 3.5), (0.6, 0.64, 0.6), shadow=False)
+box("rm_frontT", (1.6, 0.2, 4.1), (0, 1.42, 4.95), (0.6, 0.64, 0.6), shadow=False)
 box("rm_ceil", (24, 24, 0.2), (0, 13.3, 7.0), (0.3, 0.32, 0.31), shadow=False)
 box("rm_stripe", (24, 0.05, 0.5), (0, 1.3, 0.25), (0.75, 0.62, 0.1), shadow=False)
 for yy in (5, 11, 17, 23):
@@ -355,7 +355,7 @@ key(doorL, "location", fr("elev_in"), (-0.41, 1.25, 1.45), "CONSTANT")
 key(doorR, "location", fr("elev_in"), (0.41, 1.25, 1.45), "CONSTANT")
 
 # 3 press B7
-cam("press", 28, [(0.0, (0.5, -1.2, 2.05), (1.3, 0.5, 1.2)), (1.0, (0.75, -1.0, 1.75), (1.3, 0.55, 1.1))])
+cam("press", 30, [(0.0, (0.98, -1.18, 1.95), (1.3, 0.5, 1.2)), (1.0, (1.02, -0.95, 1.7), (1.3, 0.58, 1.1))])
 leo.place(fr("press"), (0.42, -0.14, 0), math.pi / 2)
 key(leo.head, "rotation_euler", fr("press"), (0, 0, 0), "CONSTANT")
 la = leo.arms[1]
@@ -407,11 +407,11 @@ copy.face(fr("reveal", 0.45), "s")
 
 # 8 the copy takes the elevator
 f8 = fr("ending")
-leo.place(f8, (-2.2, 3.4, 0), 0.73)
+leo.place(f8, (-1.5, 3.1, 0), 0.35)
 leo.face(f8, "o")
 leo.face(1, "n")
 leo.face(f8, "o")
-cam("ending", 22, [(0.0, (2.7, 6.1, 3.7), (-0.4, 1.4, 1.4)), (1.0, (2.5, 5.6, 3.4), (-0.3, 1.3, 1.5))])
+cam("ending", 24, [(0.0, (1.3, 5.9, 2.7), (-0.2, 1.3, 1.6)), (1.0, (1.1, 5.4, 2.55), (-0.2, 1.3, 1.6))])
 copy.walk(fr("ending", 0.04), fr("ending", 0.42), (0.0, 4.4, 0), (0.0, 0.2, 0), 0.0)
 key(copy.root, "rotation_euler", fr("ending", 0.44), (0, 0, 0.0))
 key(copy.root, "rotation_euler", fr("ending", 0.56), (0, 0, math.pi))
@@ -429,7 +429,10 @@ scene.camera = cams["ext_intro"]
 # ------------------------------------------------------------------ render
 if MODE == "stills":
     R.image_settings.file_format = "PNG"
+    only = [x for x in __import__("os").environ.get("ONLY", "").split(",") if x]
     for s in T["shots"]:
+        if only and s["id"] not in only:
+            continue
         for frac in (0.15, 0.6, 0.95):
             f = fr(s["id"], frac)
             scene.frame_set(f)
