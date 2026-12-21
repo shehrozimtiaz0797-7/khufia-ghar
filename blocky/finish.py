@@ -21,7 +21,7 @@ ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920"
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: W,Poppins ExtraBold,96,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1",
+       "Style: W,Poppins ExtraBold,138,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,1,0,0,0,100,100,0,0,1,10,5,5,40,40,0,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 KEY = {"b7", "down", "neighbors", "still", "me", "smiled", "five", "new", "button", "turned", "two"}
 words = [w for s in T["shots"] for w in s["words"]]
@@ -29,7 +29,7 @@ for i, (a, b, w) in enumerate(words):
     end = words[i + 1][0] if i + 1 < len(words) and words[i + 1][0] - a < 1.2 else b + 0.25
     clean = w.strip(".,!?").lower()
     colr = "\\c&H00D7FF&" if clean in KEY else ""
-    txt = "{\\pos(540,1180)\\fscx80\\fscy80\\t(0,90,\\fscx108\\fscy108)\\t(90,160,\\fscx100\\fscy100)" + colr + "}" + clean
+    txt = "{\\pos(540,1250)\\fscx80\\fscy80\\t(0,90,\\fscx108\\fscy108)\\t(90,160,\\fscx100\\fscy100)" + colr + "}" + clean
     ass.append(f"Dialogue: 0,{ts(a)},{ts(end)},W,,0,0,0,,{txt}")
 open(f"{D}/cap.ass", "w").write("\n".join(ass) + "\n")
 
