@@ -5,7 +5,8 @@ Usage: python blocky/voice.py
 """
 import asyncio, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import story
+import importlib
+story = importlib.import_module(os.environ.get("STORY", "story"))
 import edge_tts
 
 OUT = "out"
@@ -16,8 +17,8 @@ VOICES = [story.VOICE, "en-US-AndrewNeural", "en-US-BrianNeural", "en-US-Christo
 PICK = {}
 
 
-async def one_try(text, path, voice):
-    kw = dict(voice=voice, rate=story.RATE, pitch=story.PITCH)
+async def one_try(text, path, voice, rate=None, pitch=None):
+    kw = dict(voice=voice, rate=rate or story.RATE, pitch=pitch or story.PITCH)
     try:
         com = edge_tts.Communicate(text, boundary="WordBoundary", **kw)
     except TypeError:
@@ -34,15 +35,20 @@ async def one_try(text, path, voice):
     return words
 
 
-def one(text, path):
+def one(text, path, shot=None):
     import time
-    order = [PICK["v"]] if "v" in PICK else VOICES
+    shot = shot or {}
+    if shot.get("voice"):
+        order = [shot["voice"], "en-US-JennyNeural", "en-US-AriaNeural"]
+    else:
+        order = [PICK["v"]] if "v" in PICK else VOICES
     for v in order:
         for attempt in range(3):
             try:
-                w = asyncio.run(one_try(text, path, v))
+                w = asyncio.run(one_try(text, path, v, shot.get("rate"), shot.get("pitch")))
                 if os.path.getsize(path) > 1000:
-                    PICK["v"] = v
+                    if not shot.get("voice"):
+                        PICK["v"] = v
                     return w
             except Exception as e:
                 print("voice fail", v, attempt, str(e)[:120])
@@ -61,9 +67,10 @@ def main():
     shots, t, parts = [], 0.0, []
     for i, s in enumerate(story.SHOTS):
         mp3 = f"{OUT}/v{i}.mp3"
-        words = one(s["text"], mp3)
+        words = one(s["text"], mp3, s)
         wav = f"{OUT}/v{i}.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "48000", wav], check=True)
+        af = ["-af", "aecho=0.8:0.75:90|180:0.4|0.25,lowpass=f=3800,volume=0.9"] if s.get("fx") == "far" else []
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3] + af + ["-ac", "1", "-ar", "48000", wav], check=True)
         d = dur(wav)
         # shot length = voice + pad, rounded to whole frames
         sd = round((d + story.PAD) * FPS) / FPS
