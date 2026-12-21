@@ -104,7 +104,7 @@ cmd = ["ffmpeg", "-v", "error", "-y", "-i", f"{D}/picture.mp4", "-i", f"{D}/voic
        "-filter_complex",
        "[1:a]highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=120,volume=1.35[v];"
        "[v][2:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a];"
-       f"[0:v]subtitles={D}/cap.ass:fontsdir=fonts[vv]",
+       f"[0:v]scale=1080:1920:flags=lanczos,subtitles={D}/cap.ass:fontsdir=fonts[vv]",
        "-map", "[vv]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
        "-shortest", f"{D}/final.mp4"]
