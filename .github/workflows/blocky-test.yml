@@ -1,0 +1,57 @@
+name: Blocky 3D story (test)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: stills or full
+        default: stills
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        id: bl
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.2.3
+      - name: Get Blender
+        if: steps.bl.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -sSL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C ~/blender --strip-components=1
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libgl1-mesa-dri ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q edge-tts numpy
+          mkdir -p fonts
+          curl -sSL -o fonts/Poppins-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf
+      - name: Voice
+        run: python blocky/voice.py
+      - name: Render
+        run: |
+          mkdir -p out/st
+          D=out; [ "${{ inputs.mode }}" = "stills" ] && D=out/st
+          xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -noaudio --factory-startup -P blocky/build.py -- out/timing.json ${{ inputs.mode }} $D 2>&1 | grep -vE "^Fra:|Rendering|^$" | tail -80
+      - name: Finish
+        if: inputs.mode == 'full'
+        run: python blocky/finish.py out
+      - name: Publish to branch blocky-out
+        run: |
+          mkdir -p pub
+          cp out/timing.json pub/
+          if [ "${{ inputs.mode }}" = "stills" ]; then
+            for f in out/st/*.png; do ffmpeg -v error -y -i "$f" -vf scale=540:-1 -q:v 3 "pub/$(basename "${f%.png}").jpg"; done
+          else
+            cp out/final.mp4 pub/
+          fi
+          cd pub
+          git init -q -b blocky-out
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A; git commit -qm "blocky ${{ inputs.mode }} $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" blocky-out
