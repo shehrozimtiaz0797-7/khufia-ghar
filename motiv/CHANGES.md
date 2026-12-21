@@ -1,5 +1,15 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-21 (19:45 MY) Growth task
+- Numbers: 4,687 channel views (yesterday 1,865, +2,822), 6 subs (yesterday 4). Part 14 "Mom is cooking dinner downstairs"
+  709 in 8 h, Part 9 front door 855, Part 8 3 AM call 634; weak: Part 12 winter storm 91 / 12 h, Part 7 ward B 182,
+  Part 11 apartment 277, Part 10 babysitting 317, Part 13 hotel 364 / 10 h.
+- GitHub fired neither nlh-daily schedule today (05:07 / 06:41 UTC): dispatched by hand 11:14 UTC, Parts 15-18 uploaded
+  (13:00, 23:00, 01:00, 03:00 UTC). 1) Two more backup crons (08:19, 09:47 UTC); the 3-ahead guard stops duplicates.
+- 2) hwriter.py: 2 of the 4 daily stories now come from HOT (home / family double / phone / door themes, our best Shorts),
+  + 5 themes from today's trend research (Indonesian midnight-party ghost POV 1.2M / 472K, Telugu 13th floor 640K, Hindi
+  under-the-bed 684K, "when the music stops, don't move" 75K, phone camera shows someone behind Mom 37K). Original stories.
+
 ## 2026-12-20 (19:30 MY) Growth task
 - Numbers: 1,865 channel views (yesterday 1,466), 4 subs (yesterday 3). Part 9 "You forgot to lock the front door" 650 in
   10 h (best start so far), Part 8 301 / 12 h, Part 7 246 / 22 h, Part 10 141 / 8 h.
