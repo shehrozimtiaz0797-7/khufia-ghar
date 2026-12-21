@@ -178,6 +178,20 @@
   @media (max-width:980px){.totals{grid-template-columns:repeat(3,1fr)}.tot:first-child{grid-column:1/-1}#social{grid-template-columns:1fr}.slegend{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.tot{padding:12px}.tot .v{font-size:21px}.tot .k{font-size:9.5px;letter-spacing:.05em}.tot .ic{display:none}.tot .d{font-size:10.5px}
     .big .v{font-size:36px}.tot:first-child .v{font-size:34px}h1{font-size:23px}.sl{padding:8px}.sl .n{font-size:14px}.sl .p{display:none}}
+  /* ---- 22 Dec: one row per channel: YouTube · Instagram · Facebook · TikTok ---- */
+  .wrap{max-width:1520px}
+  .chrow{margin-bottom:30px}
+  .chrow .chgrp{margin:0 4px 12px;font-size:18px}
+  .chrow .chgrp small{margin-left:8px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
+        background:color-mix(in srgb,var(--c) 10%,transparent);padding:3px 8px;border-radius:999px}
+  .rowcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+  .soc{display:contents}
+  .rowcards .tag{display:none}
+  .rowcards .big .v{font-size:38px}
+  .rowcards .head{padding:18px 16px 6px}.rowcards .stats{padding:10px 16px}.rowcards .sched{padding:2px 16px 10px}
+  .rowcards .s .v{font-size:15px}
+  @media (max-width:1250px){.rowcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.rowcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -204,11 +218,8 @@
       <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 4 accounts</div></div><span class="p" id="pTT"></span></div>
     </div></section>
 
-  <h2 class="sech">YouTube channels</h2>
-  <section class="cards" id="cards"></section>
-
-  <h2 class="sech">Facebook, Instagram &amp; TikTok <small id="soc-ago"></small></h2>
-  <section class="cards" id="social"><div class="empty">loading…</div></section>
+  <h2 class="sech">Channels · YouTube · Instagram · Facebook · TikTok <small id="soc-ago"></small></h2>
+  <section id="cards"></section>
   <footer>Shehroz Channels · numbers refresh every minute (YouTube about every 5 min, Facebook, Instagram &amp; TikTok every hour) · “+” = growth since this morning</footer>
 </div>
 
@@ -255,7 +266,8 @@ const ICON = {  // simple original icons (not the platforms' trademarked logos)
   note: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M10 4h7v4h-4v9.5A3.5 3.5 0 1 1 10 14.1z"/></svg>',
 };
 function buildCards(){
-  document.getElementById("cards").innerHTML = CH.map(c => `
+  document.getElementById("cards").innerHTML = CH.map(c => `<div class="chrow" style="--c:${c.color}">
+  <div class="chgrp"><i></i>${c.name}<small>${c.tag}</small></div><div class="rowcards">
   <article class="card" style="--c:${c.color}">
     <div class="glow"></div>
     <div class="head"><div class="logo" title="YouTube">${c.short}</div>
@@ -269,7 +281,7 @@ function buildCards(){
     </div>
     <div class="sched">${c.sched.length?`Goes live (MY): ${c.sched.map(s=>`<span><b>${s}</b></span>`).join("")}`:"Scheduled Shorts show their go-live time below"}</div>
     <div class="list"><h3><span>Latest uploads</span><span>views</span></h3><div id="${c.key}-list"><div class="empty">loading…</div></div></div>
-  </article>`).join("");
+  </article><div class="soc" id="soc-${c.key}"><div class="empty">loading…</div></div></div></div>`).join("");
 }
 
 let SOC = null, LAST_ST = null;
@@ -300,7 +312,7 @@ function render(st){
     document.getElementById(c.key+"-likes").textContent = fmt(d.likes);
     const b = base[c.key]; const dv = (b != null) ? d.views - b : 0;
     document.getElementById(c.key+"-dv").textContent = dv > 0 ? `+${fmt(dv)} today` : "";
-    const L = (d.latest||[]).slice(0,8); const mx = Math.max(1,...L.map(x=>x.views||0));
+    const L = (d.latest||[]).slice(0,6); const mx = Math.max(1,...L.map(x=>x.views||0));
     const newest = L[0] ? "newest: " + ago(L[0].published) : "";
     document.getElementById(c.key+"-subline").textContent = `${fmt(d.subscribers)} subscribers · ${newest}`;
     document.getElementById(c.key+"-list").innerHTML = L.length ? L.map(v => {
@@ -344,17 +356,18 @@ function renderSocial(so){
     tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
   };
   const CHC = { empire: "var(--empire)", nobody: "var(--nobody)", stick: "var(--stick)", blocky: "var(--blocky)" };
-  const ORD = ["empire", "nobody", "stick", "blocky"], PO = { facebook: 0, instagram: 1, tiktok: 2 };
+  const ORD = ["empire", "nobody", "stick", "blocky"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
   const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
   let lastCh = null;
-  document.getElementById("social").innerHTML = SL.map(a => { const p = P[a.plat], d = a.d;
-    const grp = a.ch !== lastCh ? `<div class="chgrp" style="--c:${CHC[a.ch] || "var(--accent)"}"><i></i>${esc(a.label)}</div>` : ""; lastCh = a.ch;
+  const HT = {};
+  SL.forEach(a => { const p = P[a.plat], d = a.d;
     const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
-    return grp + `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
+    HT[a.ch] = (HT[a.ch] || "") + `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
       <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(a.plat !== "facebook" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
       <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
       <div class="list"><h3><span>${a.plat === "tiktok" ? "Latest videos" : "Latest reels"}</span><span>views</span></h3>${L.length ? "" : `<div class="empty">${a.plat === "tiktok" && !d.connected ? (d.videos ? fmt(d.videos) + (d.videos === 1 ? " video" : " videos") + " sent · views show once TikTok is connected" : "First video goes up soon.") : "First reel goes up soon."}</div>`}${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${(v.published || "").length > 5 ? ago(v.published) : "new"}</div></div>
-        <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; }).join("");
+        <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; });
+  for (const [k, h] of Object.entries(HT)) { const el = document.getElementById("soc-" + k); if (el) el.innerHTML = h; }
   document.getElementById("soc-ago").textContent = so.updated ? "updated " + ago(so.updated) : "";
   SOC = so; if (LAST_ST) render(LAST_ST);
 }
