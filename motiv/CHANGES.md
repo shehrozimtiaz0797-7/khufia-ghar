@@ -1,5 +1,16 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-22 (19:30 MY) Growth task
+- Numbers (stats 11:12 UTC): 6,749 channel views (yesterday 4,687, +2,062), 10 subs (yesterday 6, +4). Part 14 Mom cooking
+  735, Part 15 Mom calls from the kitchen 642 / 22 h, Part 16 Mom tapping on the window 620 / 12 h, Part 13 hotel 440,
+  Part 17 holding hands 210 / 10 h, Part 18 neighbor 211 / 8 h. The Mom-double stories are the three best of the week.
+- No nlh-daily run had fired today by 11:14 UTC (third day in a row GitHub skipped every schedule): dispatched by hand
+  11:14 UTC for the 13:00, 23:00, 01:00, 03:00 UTC slots.
+- 1) hwriter.py: + 4 trend themes (YouTube search, Shorts since 15 Dec: "Your Mom Only Moves When You Blink" 5K, Hindi "2 AM
+  Mummy at the door... and on the phone too" 3.3K in a day, "the same man is in every photo of your life" 3.9K, "the entire
+  classroom freezes except you" 32K); the two Mom ones also go into HOT. 2) Christmas week (23-26 Dec): one of the four
+  daily stories is a Christmas Eve / Christmas night story ("6 Rules to Survive Krampus" 37K; seasonal searches). Original.
+
 ## 2026-12-21 (19:45 MY) Growth task
 - Numbers: 4,687 channel views (yesterday 1,865, +2,822), 6 subs (yesterday 4). Part 14 "Mom is cooking dinner downstairs"
   709 in 8 h, Part 9 front door 855, Part 8 3 AM call 634; weak: Part 12 winter storm 91 / 12 h, Part 7 ward B 182,
