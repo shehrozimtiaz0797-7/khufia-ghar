@@ -41,7 +41,16 @@ THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleep
           # "POV: when the music stops, don't move" 75K. Original stories, nothing copied.
           "you play music at a midnight party, and the guests are not alive", "the elevator stops at a floor your building does not have",
           "your phone camera shows someone standing behind your mom", "the store music stops and a voice says do not move",
-          "something under your bed whispers your name after lights out"]
+          "something under your bed whispers your name after lights out",
+          # 22 Dec trend research (YouTube search, Shorts since 15 Dec): "6 Rules to Survive Krampus" 37K, "POV: The Entire
+          # Classroom Freezes... Except You" 32K, "Mom Said NEVER Hide Under The Bed" 6K / 1 day, "Your Mom Only Moves When You
+          # Blink" 5K, "POV: the same man is in every photo of your life" 3.9K, Hindi "2 AM, Mummy at the door... and on the
+          # phone too" 3.3K / 1 day. Our Mom-double Shorts are still the best (Part 14 735, Part 15 642, Part 16 620). Original.
+          "your mom only moves when you blink", "the same stranger is in the background of every photo of your life",
+          "everyone in the room freezes at midnight except you", "Mom is at the door at 2 AM, and Mom is also on the phone"]
+# Christmas week (23-26 Dec): one of the four daily stories is a Christmas Eve / Christmas night story (seasonal searches).
+XMAS = ["a sound downstairs on Christmas Eve that is not your family", "a present under the tree has your name in your own handwriting",
+        "on Christmas night the family photo on the wall has one extra person in it", "someone keeps knocking to sing carols at 3 AM"]
 # 21 Dec: our own numbers favor home / family-double / phone-and-door themes (Part 4 message 934, Part 9 front door 855,
 # Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment
 # 277, babysitting 317, hotel 364, winter storm 91). Two of the four daily stories now come from HOT.
@@ -49,7 +58,8 @@ HOT = ["a text from someone who is dead", "a voice that copies someone you love"
        "Mom calls your name from the kitchen, but she just texted she is still at work",
        "Mom is cooking in the kitchen, but Mom is also knocking on your window", "you hold your mom's hand in the dark, then she calls you from upstairs",
        "your little brother says someone else sleeps in his room", "your phone camera shows someone standing behind your mom",
-       "something under your bed whispers your name after lights out"]
+       "something under your bed whispers your name after lights out",
+       "your mom only moves when you blink", "Mom is at the door at 2 AM, and Mom is also on the phone"]
 
 def call(prompt):
     for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
@@ -68,6 +78,8 @@ def call(prompt):
 
 recent = [h.get("title", "") for h in hist[-60:]]
 hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
+if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
+    hot = hot[:-1] + [random.choice(XMAS)]
 themes = hot + random.sample([t for t in THEMES if t not in hot], N - len(hot))
 random.shuffle(themes)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
