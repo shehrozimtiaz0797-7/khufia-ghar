@@ -65,7 +65,6 @@
   <section class="tiles">
     <div class="tile big"><div class="k">Total views · all platforms</div><div class="v" id="tAll">—</div></div>
     <div class="tile"><div class="k">Followers + subscribers</div><div class="v" id="tFol">—</div></div>
-    <div class="tile"><div class="k">YouTube views</div><div class="v" id="tYT">—</div></div>
     <div class="tile"><div class="k">Videos live</div><div class="v" id="tVid">—</div></div>
     <div class="tile"><div class="k">Likes</div><div class="v" id="tLk">—</div></div>
   </section>
@@ -114,7 +113,6 @@ function card(c, name, user, url, stats, list, emptyText){
 function render(){
   const yt = YT || {}, o = (SOC && SOC.others && SOC.others.wys) || {}, fb = o.facebook || {}, ig = o.instagram || {}, tt = (SOC && SOC.tiktok && SOC.tiktok.wys) || {};
   const ytViews = Math.max(yt.views || 0, (yt.latest || []).reduce((a,v) => a + (v.views||0), 0));
-  set("tYT", ytViews);
   set("tAll", ytViews + (fb.views||0) + (ig.views||0) + (tt.connected ? (tt.views||0) : 0));
   set("tFol", (yt.subscribers||0) + (fb.followers||0) + (ig.followers||0) + (tt.connected ? (tt.followers||0) : 0));
   set("tVid", yt.videos || 0);
