@@ -112,6 +112,7 @@ function card(c, name, user, url, stats, list, emptyText){
 
 function render(){
   const yt = YT || {}, o = (SOC && SOC.others && SOC.others.wys) || {}, fb = o.facebook || {}, ig = o.instagram || {}, tt = (SOC && SOC.tiktok && SOC.tiktok.wys) || {};
+  { const d = yt; if (d) { const now = Date.now(); let k = 0; (d.latest || []).forEach(v => { if (v.scheduled && Date.parse(v.scheduled) <= now) { v.published = v.scheduled; delete v.scheduled; k++; } }); if (k) d.videos = (d.videos || 0) + k; }  // 23 Dec: a scheduled video counts as live the moment its time passes }
   const ytViews = Math.max(yt.views || 0, (yt.latest || []).reduce((a,v) => a + (v.views||0), 0));
   set("tAll", ytViews + (fb.views||0) + (ig.views||0) + (tt.connected ? (tt.views||0) : 0));
   set("tFol", (yt.subscribers||0) + (fb.followers||0) + (ig.followers||0) + (tt.connected ? (tt.followers||0) : 0));
