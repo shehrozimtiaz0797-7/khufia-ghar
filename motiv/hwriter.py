@@ -95,13 +95,15 @@ if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
 if int(time.strftime("%j", time.gmtime())) % 2 == 0 and hot:
     hot[-1] = random.choice(MOM)   # at most one Mom story, every other day
 pool = [t for t in THEMES if t not in hot and "mom" not in t.lower()]
-themes = hot + random.sample(pool, N - len(hot))
+themes = hot + random.sample(pool, N + 2 - len(hot))   # 23 Dec: write 2 extra, keep the N with the strongest hooks
 random.shuffle(themes)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
-Write {N} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
+Write {len(themes)} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
 Each story is ONE Short of 24-32 seconds, second person ("you"), simple English, short punchy lines:
 - 6 to 8 segments, 50-70 spoken words in total (the Short must stay under 30 seconds), each segment ONE short sentence of at most 11 words.
 - Segment 1 is a hook that makes people stay (a rule, a strange fact, a time). Give segment 1 a "label" like "3:07 AM · YOUR ROOM".
+  Segment 1 must start with "You" or a time/number, name what is at stake (never, before, dead, lose) and leave a question open,
+  for example "You have 3 minutes before Mom gets home, but someone is already in your kitchen."
 - Slow-burn: something small and wrong, then worse, then a twist in the LAST segment that is scary and makes people comment/rewatch.
 - In stories 2 and 4 the twist is followed by one extra final segment that asks the viewer a two-option choice, like
   "Open the door or hide? Comment A or B." (choice endings get the most comments on POV horror Shorts right now).
@@ -113,7 +115,21 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 Return JSON: {{"stories": [{{"title": "POV-style curiosity title under 55 chars, no emojis", "summary": "one sentence",
  "segments": [{{"text": "...", "scene": "...", "event": "...", "label": "optional, only on segment 1", "phone": "only for scene phone"}}]}}]}}"""
 data = json.loads(re.sub(r"^```(json)?|```$", "", call(prompt).strip()))
-stories = data["stories"][:N]
+stories = data["stories"]
+# 23 Dec: hook + title quality gate (tools/ytkit = Jakeschincariol/youtube-agent-skill, MIT). Keep the N best.
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "ytkit"))
+    from check import check as _yt
+    def _q(st):
+        segs = st.get("segments") or [{}]
+        r = _yt(segs[0].get("text", ""), st.get("title", ""))
+        return 0.75 * r.get("hook_score", 0) + 0.25 * r.get("title_score", 0)
+    for st in stories: print("quality", round(_q(st)), "|", st.get("title"), "|", (st.get("segments") or [{}])[0].get("text"))
+    keep = sorted(range(len(stories)), key=lambda k: -_q(stories[k]))[:N]
+    stories = [stories[k] for k in sorted(keep)]; themes = [themes[k] for k in sorted(keep)] if len(themes) >= len(data["stories"]) else themes
+except Exception as e:
+    print("quality gate skipped:", e)
+stories = stories[:N]
 assert len(stories) == N, len(stories)
 for i, st in enumerate(stories):
     segs = []
