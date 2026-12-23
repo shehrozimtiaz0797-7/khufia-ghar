@@ -64,9 +64,9 @@
 
   <section class="tiles">
     <div class="tile big"><div class="k">Total views · all platforms</div><div class="v" id="tAll">—</div></div>
-    <div class="tile"><div class="k">Followers + subscribers</div><div class="v" id="tFol">—</div></div>
-    <div class="tile"><div class="k">Videos live</div><div class="v" id="tVid">—</div></div>
-    <div class="tile"><div class="k">Likes</div><div class="v" id="tLk">—</div></div>
+    <div class="tile"><div class="k">Followers + subscribers · all platforms</div><div class="v" id="tFol">—</div></div>
+    <div class="tile"><div class="k">Videos live · all platforms</div><div class="v" id="tVid">—</div></div>
+    <div class="tile"><div class="k">Likes · all platforms</div><div class="v" id="tLk">—</div></div>
   </section>
 
   <h2><span>Today's uploads (Malaysia time)</span><span id="nextIn"></span></h2>
@@ -115,8 +115,8 @@ function render(){
   const ytViews = Math.max(yt.views || 0, (yt.latest || []).reduce((a,v) => a + (v.views||0), 0));
   set("tAll", ytViews + (fb.views||0) + (ig.views||0) + (tt.connected ? (tt.views||0) : 0));
   set("tFol", (yt.subscribers||0) + (fb.followers||0) + (ig.followers||0) + (tt.connected ? (tt.followers||0) : 0));
-  set("tVid", yt.videos || 0);
-  set("tLk", (yt.likes||0) + (fb.reel_likes||0) + (ig.likes_total||0));
+  set("tVid", (yt.videos||0) + (ig.posts||0) + (fb.videos||0) + (tt.videos||0));   // 23 Dec owner: all platforms
+  set("tLk", (yt.likes||0) + (fb.reel_likes||0) + (ig.likes_total||0) + (tt.connected ? (tt.likes_total||0) : 0));
   const ordL = a => [...(a||[])].sort((x,y) => ((!!x.scheduled) - (!!y.scheduled)) || (x.scheduled ? Date.parse(x.scheduled) - Date.parse(y.scheduled) : Date.parse(y.published) - Date.parse(x.published)));  // 23 Dec: live videos first, then the next scheduled ones
   const ytList = ordL(yt.latest).slice(0, 6).map(v => `<a class="row" href="https://youtube.com/shorts/${v.id}" target="_blank"><img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.outerHTML='<div class=&quot;th&quot;>▶</div>'"><div><div class="t">${esc(v.title)}</div><div class="m">${v.scheduled ? `<span class="pill">⏰ LIVE AT ${myt(v.scheduled)}</span>` : ago(v.published)}</div></div><div class="vw">${v.scheduled ? "—" : short(v.views)}</div></a>`);
   const rows = L => (L || []).slice(0, 6).map(v => `<a class="row" href="${v.url || "#"}" target="_blank"><div><div class="t">${esc(v.title || "Reel")}</div><div class="m">${v.published ? ago(v.published) : ""}</div></div><div class="vw">${short(v.views)}</div></a>`);
