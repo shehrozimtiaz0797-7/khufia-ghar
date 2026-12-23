@@ -50,7 +50,14 @@ THEMES = ["home alone at night", "babysitting", "night shift at a store", "sleep
           "everyone in the room freezes at midnight except you", "Mom is at the door at 2 AM, and Mom is also on the phone"]
 # Christmas week (23-26 Dec): one of the four daily stories is a Christmas Eve / Christmas night story (seasonal searches).
 XMAS = ["a sound downstairs on Christmas Eve that is not your family", "a present under the tree has your name in your own handwriting",
-        "on Christmas night the family photo on the wall has one extra person in it", "someone keeps knocking to sing carols at 3 AM"]
+        "on Christmas night the family photo on the wall has one extra person in it", "someone keeps knocking to sing carols at 3 AM",
+        # 23 Dec trend research (YouTube Shorts since 16 Dec): "Don't get on Santa's nice list" 40K, Krampus rules 40K,
+        # "If your Christmas tree ever moves... don't open the last present" 26K, "Mom is inside the snowman" 20K. Original twists.
+        "Santa knocks on the front door, but Santa is already inside eating the cookies",
+        "every night the snowman in the yard stands a little closer to your window",
+        "the last present under the tree is breathing, and it has no name on it",
+        "the Christmas tree is in a different corner every morning, and the lights spell your name"]
+# 24-25 Dec (Christmas Eve / Day, when Christmas horror searches peak): 1 HOT + 2 Christmas + 1 other story.
 # 21 Dec: our own numbers favor home / family-double / phone-and-door themes (Part 4 message 934, Part 9 front door 855,
 # Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment
 # 277, babysitting 317, hotel 364, winter storm 91). Two of the four daily stories now come from HOT.
@@ -79,7 +86,8 @@ def call(prompt):
 recent = [h.get("title", "") for h in hist[-60:]]
 hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
 if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
-    hot = hot[:-1] + [random.choice(XMAS)]
+    nx = 2 if "12-24" <= time.strftime("%m-%d", time.gmtime()) <= "12-25" and N > 3 else 1
+    hot = hot[:-1] + random.sample(XMAS, nx)
 themes = hot + random.sample([t for t in THEMES if t not in hot], N - len(hot))
 random.shuffle(themes)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).

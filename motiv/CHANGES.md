@@ -1,5 +1,16 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-23 (19:40 MY) Growth task
+- Numbers (stats 11:12 UTC): 8,778 channel views (yesterday 6,749, +2,029), 10 subs (+0). Part 19 little brother 317 / 22 h,
+  Part 20 photo of Mom 327 / 12 h, Part 21 Mom at the door 239 / 10 h, Part 22 Mom blinks 78 / 8 h; Part 14 Mom cooking 944,
+  Part 15 kitchen 680, Part 16 window 628 still the best.
+- No nlh-daily run had fired today by 11:14 UTC (yesterday GitHub ran the crons from 12:36 UTC, after the 13:00 slot was
+  already filled by hand): dispatched by hand 11:14 UTC for Parts 23-26.
+- 1) hwriter.py XMAS: + 4 original Christmas themes from today's trend research (YouTube Shorts since 16 Dec: "Don't get on
+  Santa's nice list" 40K, Krampus rules 40K, "If your Christmas tree ever moves... don't open the last present" 26K, "Mom is
+  inside the snowman" 20K in a day). 2) On 24-25 Dec (Christmas Eve / Day) the mix is 1 HOT + 2 Christmas + 1 other story
+  (23 and 26 Dec stay 1 HOT + 1 Christmas + 2 other).
+
 ## 2026-12-22 (19:30 MY) Growth task
 - Numbers (stats 11:12 UTC): 6,749 channel views (yesterday 4,687, +2,062), 10 subs (yesterday 6, +4). Part 14 Mom cooking
   735, Part 15 Mom calls from the kitchen 642 / 22 h, Part 16 Mom tapping on the window 620 / 12 h, Part 13 hotel 440,
