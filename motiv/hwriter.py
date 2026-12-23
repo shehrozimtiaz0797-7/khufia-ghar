@@ -62,11 +62,15 @@ XMAS = ["a sound downstairs on Christmas Eve that is not your family", "a presen
 # Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment
 # 277, babysitting 317, hotel 364, winter storm 91). Two of the four daily stories now come from HOT.
 HOT = ["a text from someone who is dead", "a voice that copies someone you love", "a door that should be locked", "a phone call at 3 AM",
-       "Mom calls your name from the kitchen, but she just texted she is still at work",
+       "your little brother says someone else sleeps in his room", "something under your bed whispers your name after lights out",
+       "the same stranger is in the background of every photo of your life", "everyone in the room freezes at midnight except you",
+       "the elevator stops at a floor your building does not have", "your reflection blinks a second after you do",
+       "Dad comes home from work, but Dad's car is not in the driveway", "your best friend is at the door, but she is also on video call with you"]
+# 23 Dec: views of the Mom-double stories fell (Part 20 327, 21 239, 22 only 80 in 10 h) after 8 Mom stories in a row.
+# Keep at most ONE Mom story per day and only every other day; give the other family members / places a turn.
+MOM = ["Mom calls your name from the kitchen, but she just texted she is still at work",
        "Mom is cooking in the kitchen, but Mom is also knocking on your window", "you hold your mom's hand in the dark, then she calls you from upstairs",
-       "your little brother says someone else sleeps in his room", "your phone camera shows someone standing behind your mom",
-       "something under your bed whispers your name after lights out",
-       "your mom only moves when you blink", "Mom is at the door at 2 AM, and Mom is also on the phone"]
+       "your phone camera shows someone standing behind your mom", "your mom only moves when you blink", "Mom is at the door at 2 AM, and Mom is also on the phone"]
 
 def call(prompt):
     for m in ["gemini-flash-latest", "gemini-pro-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"]:
@@ -88,7 +92,10 @@ hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
 if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
     nx = 2 if "12-24" <= time.strftime("%m-%d", time.gmtime()) <= "12-25" and N > 3 else 1
     hot = hot[:-1] + random.sample(XMAS, nx)
-themes = hot + random.sample([t for t in THEMES if t not in hot], N - len(hot))
+if int(time.strftime("%j", time.gmtime())) % 2 == 0 and hot:
+    hot[-1] = random.choice(MOM)   # at most one Mom story, every other day
+pool = [t for t in THEMES if t not in hot and "mom" not in t.lower()]
+themes = hot + random.sample(pool, N - len(hot))
 random.shuffle(themes)
 prompt = f"""You write viral standalone POV horror Shorts for the YouTube channel "Nobody Leaves" (cinematic stickman animation, narrator voice).
 Write {N} DIFFERENT complete stories, one per theme: {json.dumps(themes)}.
@@ -101,6 +108,7 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 - No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
 - Each segment picks ONE scene and ONE event from this list (use 3 to 5 different scenes per story, events must match the scene):
 {json.dumps(SCENES, indent=1)}
+- At most ONE story may be about Mom; use other people too (Dad, grandma, a sister, a best friend, a teacher, a neighbor, a stranger).
 - Do not reuse these recent titles or their ideas: {json.dumps(recent)}
 Return JSON: {{"stories": [{{"title": "POV-style curiosity title under 55 chars, no emojis", "summary": "one sentence",
  "segments": [{{"text": "...", "scene": "...", "event": "...", "label": "optional, only on segment 1", "phone": "only for scene phone"}}]}}]}}"""
