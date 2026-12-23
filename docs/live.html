@@ -269,6 +269,7 @@ function flash(el){ el.classList.remove("flash"); void el.offsetWidth; el.classL
 function chanData(st, key){
   const d = key === "empire" ? { subscribers: st.subscribers, views: st.views, videos: st.videos, likes: st.likes, comments: st.comments, latest: st.latest || [] } : st[key];
   // YouTube's channel total lags hours behind; never show less than the sum of the listed videos (new channels show 0 for a day)
+  if (d) { const now = Date.now(); let k = 0; (d.latest || []).forEach(v => { if (v.scheduled && Date.parse(v.scheduled) <= now) { v.published = v.scheduled; delete v.scheduled; k++; } }); if (k) d.videos = (d.videos || 0) + k; }  // 23 Dec: a scheduled video counts as live the moment its time passes
   if (d && key !== "empire") { const s = (d.latest || []).reduce((a, v) => a + (v.views || 0), 0); if (s > (d.views || 0)) d.views = s; }
   return d; }
 
