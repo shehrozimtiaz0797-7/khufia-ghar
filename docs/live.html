@@ -231,6 +231,8 @@
 </div>
 
 <script>
+const ordL = a => [...(a||[])].sort((x,y) => ((!!x.scheduled) - (!!y.scheduled)) || (x.scheduled ? Date.parse(x.scheduled) - Date.parse(y.scheduled) : Date.parse(y.published) - Date.parse(x.published)));  // 23 Dec: live videos first, then the next scheduled ones
+
 const URL_SOCIAL = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-social/stats/social.json";
 const URL_STATS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/stats/stats.json";
 const URL_BLOCKY = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats.json";  // 22 Dec: 4th channel
@@ -324,7 +326,7 @@ function render(st){
     document.getElementById(c.key+"-likes").textContent = fmt(d.likes);
     const b = base[c.key]; const dv = (b != null) ? d.views - b : 0;
     document.getElementById(c.key+"-dv").textContent = dv > 0 ? `+${fmt(dv)} today` : "";
-    const L = (d.latest||[]).slice(0,6); const mx = Math.max(1,...L.map(x=>x.views||0));
+    const L = ordL(d.latest).slice(0,6); const mx = Math.max(1,...L.map(x=>x.views||0));
     const newest = L[0] ? "newest: " + ago(L[0].published) : "";
     document.getElementById(c.key+"-subline").textContent = `${fmt(d.subscribers)} subscribers · ${newest}`;
     document.getElementById(c.key+"-list").innerHTML = L.length ? L.map(v => {
@@ -373,7 +375,7 @@ function renderSocial(so){
   let lastCh = null;
   const HT = {};
   SL.forEach(a => { const p = P[a.plat], d = a.d;
-    const L = (d.latest || []).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
+    const L = ordL(d.latest).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
     HT[a.ch] = (HT[a.ch] || "") + `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
       <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(a.plat !== "facebook" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
       <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
