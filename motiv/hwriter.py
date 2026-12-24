@@ -94,12 +94,13 @@ def call(prompt):
     raise SystemExit("gemini failed")
 
 recent = [h.get("title", "") for h in hist[-60:]]
+HOT = [t for t in HOT if "mom" not in t.lower()]
 hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
 if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
     nx = 2 if "12-24" <= time.strftime("%m-%d", time.gmtime()) <= "12-25" and N > 3 else 1
     hot = hot[:-1] + random.sample(XMAS, nx)
-if int(time.strftime("%j", time.gmtime())) % 2 == 0 and hot:
-    hot[-1] = random.choice(MOM)   # at most one Mom story, every other day
+# 24 Dec: owner "koi channel kamzor na nazar aye" -> the Mom-double series is retired (views fell to 80-240);
+# fresh worldwide horror ideas instead. (MOM list kept only for reference.)
 pool = [t for t in THEMES if t not in hot and "mom" not in t.lower()]
 themes = hot + random.sample(pool, N + 2 - len(hot))   # 23 Dec: write 2 extra, keep the N with the strongest hooks
 random.shuffle(themes)
@@ -109,7 +110,7 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 - 6 to 8 segments, 50-70 spoken words in total (the Short must stay under 30 seconds), each segment ONE short sentence of at most 11 words.
 - Segment 1 is a hook that makes people stay (a rule, a strange fact, a time). Give segment 1 a "label" like "3:07 AM · YOUR ROOM".
   Segment 1 must start with "You" or a time/number, name what is at stake (never, before, dead, lose) and leave a question open,
-  for example "You have 3 minutes before Mom gets home, but someone is already in your kitchen."
+  for example "You have 3 minutes before the last train leaves, but the driver is already gone."
 - Slow-burn: something small and wrong, then worse, then a twist in the LAST segment that is scary and makes people comment/rewatch.
 - In stories 2 and 4 the twist is followed by one extra final segment that asks the viewer a two-option choice, like
   "Open the door or hide? Comment A or B." (choice endings get the most comments on POV horror Shorts right now).
@@ -120,7 +121,7 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
   rule-warning titles): stories 1 and 3 get a rule-warning title that starts with "Never" or "If Your ... Ever ...", ending
   with a short command in CAPITALS, e.g. "If The Hallway Light Ever Blinks… DON'T LOOK UP". Stories 2 and 4 keep a "POV:" title.
   The title must match what really happens in that story.
-- At most ONE story may be about Mom; use other people too (Dad, grandma, a sister, a best friend, a teacher, a neighbor, a stranger).
+- No Mom stories (that series is finished); use other people (Dad, grandma, a sister, a best friend, a teacher, a neighbor, a stranger).
 - Do not reuse these recent titles or their ideas: {json.dumps(recent)}
 Return JSON: {{"stories": [{{"title": "curiosity title under 55 chars in the style asked above, no emojis", "summary": "one sentence",
  "segments": [{{"text": "...", "scene": "...", "event": "...", "label": "optional, only on segment 1", "phone": "only for scene phone"}}]}}]}}"""
