@@ -1,5 +1,17 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-24 (19:45 MY) Growth task
+- Numbers (stats 11:10 UTC): 9,786 channel views (yesterday 8,778, +1,008; was +2,029), 11 subs (+1). Part 23 car on the
+  forest road 197 / 22 h, Part 24 Mom in the empty kitchen 33 / 12 h, Part 25 Christmas Eve 64 / 10 h, Part 26 basement
+  89 / 8 h. Parts 14-16 (21 Dec) had 630-940. Every "POV:" title since 22 Dec stays under ~350.
+- No nlh-daily schedule fired today by 11:15 UTC (fifth day): dispatched by hand 11:15 UTC for Parts 27-30.
+- Trend research (YouTube Shorts since 17 Dec, by views): the top animated horror Shorts use rule-warning titles: "Never
+  Look Under His Bed...", "Never Let Your Daughter Inside...", "If Your Bed Ever Follows You To The Bathroom... GO BACK TO
+  SLEEP", Christmas "Never Let Him Read Your Name", "Never Take Off Your New Socks on Christmas Eve".
+- 1) hwriter.py A/B title test: stories 1 and 3 get a rule-warning title ("Never..." / "If Your ... Ever ... DON'T ..."),
+  stories 2 and 4 keep "POV:". Judge on 26 Dec at 24 h. 2) HOT + 3 original rule themes (closet note, babysitting rules,
+  TV at 3 AM). Both start with the 25 Dec batch (today's batch was already writing).
+
 ## 2026-12-23 (19:40 MY) Growth task
 - Numbers (stats 11:12 UTC): 8,778 channel views (yesterday 6,749, +2,029), 10 subs (+0). Part 19 little brother 317 / 22 h,
   Part 20 photo of Mom 327 / 12 h, Part 21 Mom at the door 239 / 10 h, Part 22 Mom blinks 78 / 8 h; Part 14 Mom cooking 944,

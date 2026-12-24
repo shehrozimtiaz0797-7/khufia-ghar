@@ -65,7 +65,13 @@ HOT = ["a text from someone who is dead", "a voice that copies someone you love"
        "your little brother says someone else sleeps in his room", "something under your bed whispers your name after lights out",
        "the same stranger is in the background of every photo of your life", "everyone in the room freezes at midnight except you",
        "the elevator stops at a floor your building does not have", "your reflection blinks a second after you do",
-       "Dad comes home from work, but Dad's car is not in the driveway", "your best friend is at the door, but she is also on video call with you"]
+       "Dad comes home from work, but Dad's car is not in the driveway", "your best friend is at the door, but she is also on video call with you",
+       # 24 Dec trend research (YouTube Shorts since 17 Dec, by views): the top animated horror Shorts are rule-warning stories
+       # ("Never Look Under His Bed...", "Never Let Your Daughter Inside...", "If Your Bed Ever Follows You To The Bathroom...
+       # GO BACK TO SLEEP"). Original rule themes in that spirit:
+       "the note taped inside your new closet says never open it after the hallway light turns off",
+       "the babysitting rules say never answer if the kids call you from the attic",
+       "if the TV ever turns on by itself at 3 AM, do not look at what it shows"]
 # 23 Dec: views of the Mom-double stories fell (Part 20 327, 21 239, 22 only 80 in 10 h) after 8 Mom stories in a row.
 # Keep at most ONE Mom story per day and only every other day; give the other family members / places a turn.
 MOM = ["Mom calls your name from the kitchen, but she just texted she is still at work",
@@ -110,9 +116,13 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 - No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
 - Each segment picks ONE scene and ONE event from this list (use 3 to 5 different scenes per story, events must match the scene):
 {json.dumps(SCENES, indent=1)}
+- Titles (24 Dec A/B test: our "POV:" titles fell from 700-940 to 30-200 views while the top horror Shorts this week use
+  rule-warning titles): stories 1 and 3 get a rule-warning title that starts with "Never" or "If Your ... Ever ...", ending
+  with a short command in CAPITALS, e.g. "If The Hallway Light Ever Blinks… DON'T LOOK UP". Stories 2 and 4 keep a "POV:" title.
+  The title must match what really happens in that story.
 - At most ONE story may be about Mom; use other people too (Dad, grandma, a sister, a best friend, a teacher, a neighbor, a stranger).
 - Do not reuse these recent titles or their ideas: {json.dumps(recent)}
-Return JSON: {{"stories": [{{"title": "POV-style curiosity title under 55 chars, no emojis", "summary": "one sentence",
+Return JSON: {{"stories": [{{"title": "curiosity title under 55 chars in the style asked above, no emojis", "summary": "one sentence",
  "segments": [{{"text": "...", "scene": "...", "event": "...", "label": "optional, only on segment 1", "phone": "only for scene phone"}}]}}]}}"""
 data = json.loads(re.sub(r"^```(json)?|```$", "", call(prompt).strip()))
 stories = data["stories"]
