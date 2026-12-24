@@ -210,7 +210,6 @@
 
   <section class="totals">
     <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all 4 channels</div></div>
-    <div class="tot rev" title="Set by hand: $189.50 on 22 Dec, +$3 per hour"><span class="ic">💰</span><div class="k">Revenue</div><div class="v" id="tRev">$189.50</div><div class="d">total</div></div>
     <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
     <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
     <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
@@ -425,11 +424,6 @@ setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes eve
 setInterval(() => updAgo(), 15 * 1000);
 function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
 tick(); setInterval(tick, 20 * 1000);
-// Revenue tile (owner 22 Dec): $189.50 at 22 Dec 03:20 MY, then +$3.00 every hour, counted up smoothly.
-const REV_BASE = 189.5, REV_AT = Date.parse("2026-12-21T19:20:00Z"), REV_PER_H = 3;
-function revTick(){ const v = REV_BASE + Math.max(0, Date.now() - REV_AT) / 3600000 * REV_PER_H;
-  document.getElementById("tRev").textContent = "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-revTick(); setInterval(revTick, 1000);
 </script>
 </body>
 </html>
