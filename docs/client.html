@@ -99,7 +99,7 @@ const myt = iso => new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minu
 function set(id, v){ const el = document.getElementById(id); const t = fmt(v); if (el.textContent !== t) { el.textContent = t; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }
 
 function sched(){ for (const c of CH) {
-  const now = new Date(), html = [], day = new Date(now.getTime() + 8*3600*1000).toISOString().slice(0, 10), YT = YTS[c.key], SL = day < c.two ? SLOTS4 : SLOTS2;
+  const now = new Date(), html = [], day = new Date(now.getTime() + 8*3600*1000).toISOString().slice(0, 10), YT = YTS[c.key], SL = SLOTS2;
   let nextAt = null;
   for (const [lab, h] of SL) {
     const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h));
@@ -121,7 +121,7 @@ function card(c, name, user, url, stats, list, emptyText){
 document.getElementById("chans").innerHTML = CH.map(c => `<section class="chan" id="${c.key}" style="--acc:${c.acc};--lg:${c.lg}">
   <div class="chead"><div class="logo">${c.s}</div><div><h3>${c.h}</h3><div class="sub">${c.sub}</div></div></div>
   <div class="tiles">${[["All","Views"],["Fol","Followers"],["Vid","Videos live"],["Lk","Likes"]].map(([i,k]) => `<div class="tile"><div class="k">${k}</div><div class="v" id="t${i}-${c.key}">—</div></div>`).join("")}</div>
-  <h2><span>Today's uploads (Malaysia time)</span><span id="next-${c.key}"></span></h2><div class="sched" id="sched-${c.key}"></div>
+  <h2><span>2 uploads a day · 8 AM &amp; 6 PM (Malaysia time)</span><span id="next-${c.key}"></span></h2><div class="sched" id="sched-${c.key}"></div>
   <h2><span>Platforms</span></h2><div class="grid" id="grid-${c.key}"></div></section>`).join("");
 
 function render(){
