@@ -228,7 +228,7 @@
 
   <h2 class="sech">Channels · YouTube · Instagram · Facebook · TikTok <small id="soc-ago"></small></h2>
   <section id="cards"></section>
-  <footer>Blocky Nightmares + Would You Survive? · numbers refresh every minute (YouTube about every 5 min, Facebook, Instagram &amp; TikTok every hour) · “+” = growth since this morning</footer>
+  <footer>Blocky Nightmares + Would You Survive? · YouTube numbers refresh about every 5 min, Facebook, Instagram &amp; TikTok about every hour · “+” = growth since this morning</footer>
 </div>
 
 <script>
@@ -404,6 +404,7 @@ async function load(){
   if (ok.length) render({ updated: ok.map(d => d.updated).sort()[0] }); else box.textContent = "Could not load live numbers. Retrying in 30 seconds…";
 }
 buildCards(); load();
+for (const ev of ["visibilitychange","pageshow","online"]) (ev === "visibilitychange" ? document : window).addEventListener(ev, () => { if (!document.hidden) load(); });  // phones pause hidden pages: reload the numbers on return
 setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes every 5 min, Facebook/Instagram every 15 min)
 setInterval(() => updAgo(), 15 * 1000);
 function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
