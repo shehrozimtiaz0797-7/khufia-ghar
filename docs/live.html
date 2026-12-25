@@ -420,6 +420,7 @@ async function load(){
   }
 }
 buildCards(); load();
+for (const ev of ["visibilitychange","pageshow","online"]) (ev === "visibilitychange" ? document : window).addEventListener(ev, () => { if (!document.hidden) load(); });  // phones pause hidden pages: reload the numbers on return
 setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes every 5 min, Facebook/Instagram every 15 min)
 setInterval(() => updAgo(), 15 * 1000);
 function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
