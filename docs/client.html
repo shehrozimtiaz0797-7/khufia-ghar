@@ -1,132 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Blocky Nightmares and Would You Survive?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horror Channels · Live Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#14110f; --paper:#efe5d2; --card:#f8f1e3; --rule:#cfc1a6; --soft:#6d6252; --acc:#f4c20d; --on:#14110f;
-          --big:Anton,Impact,"Arial Narrow",sans-serif; --txt:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  body[data-ch="wys"] { --acc:#d4261f; --on:#fff6ea; }
-  * { box-sizing:border-box; margin:0; }
-  body { background:var(--paper); color:var(--ink); font:400 15px/1.45 var(--txt); -webkit-tap-highlight-color:transparent; }
-  a { color:inherit; text-decoration:none; } button { font:inherit; color:inherit; border:0; background:none; cursor:pointer; }
-  :focus-visible { outline:3px solid var(--acc); outline-offset:3px; }
-  .w { max-width:1080px; margin:0 auto; padding:0 18px; }
-  /* the two posters */
-  .top { background:var(--ink); color:var(--paper); padding:18px 0 0; }
-  .bar { display:flex; justify-content:space-between; gap:12px; font-size:13px; color:#b9ab93; padding-bottom:14px; }
-  .bar b { color:var(--paper); font-weight:600; }
-  .posters { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .poster { position:relative; overflow:hidden; height:clamp(230px,56vw,400px); text-align:left; background:#2a2420; border-radius:6px 6px 0 0; isolation:isolate; transition:opacity .25s; }
-  .poster img { position:absolute; width:242%; max-width:none; left:-71%; top:42%; z-index:-2; transform:translateY(-50%); transition:transform .6s; }   /* YouTube puts the upright picture in the middle of a wide one */
-  .poster::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to top,rgba(20,17,15,.96) 8%,rgba(20,17,15,.45) 55%,rgba(20,17,15,.15)); }
-  .poster::after { content:""; position:absolute; left:0; right:0; bottom:0; height:8px; background:var(--p); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
-  .poster[aria-selected="true"]::after { transform:none; } .poster[aria-selected="false"] { opacity:.55; } .poster:hover img { transform:translateY(-50%) scale(1.04); }
-  .poster div { position:absolute; left:14px; right:10px; bottom:22px; }
-  .poster h2 { font:400 clamp(24px,7.4vw,68px)/1.02 var(--big); text-transform:uppercase; color:var(--p); }
-  .poster p { font-size:14px; margin-top:8px; color:#efe5d2; }
-  /* headline figure */
-  .lead { background:var(--acc); color:var(--on); padding:26px 0 24px; transition:background .3s; }
-  .lead .n { font:400 clamp(84px,27vw,210px)/.92 var(--big); letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
-  .lead .l { font-size:17px; font-weight:600; margin-top:clamp(12px,4vw,34px); }
-  .split { display:flex; height:16px; gap:3px; margin:20px 0 10px; } .split i { background:currentColor; min-width:3px; transition:flex-grow .5s; }
-  .split i:nth-child(2) { opacity:.72; } .split i:nth-child(3) { opacity:.48; } .split i:nth-child(4) { opacity:.28; }
-  .key { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:8px; font-size:13px; } .key b { display:block; font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
-  .minor { display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:20px; padding-top:14px; border-top:2px solid currentColor; font-size:15px; } .minor b { font-weight:700; }
-  h3 { font:400 30px/1.1 var(--big); text-transform:uppercase; margin:38px 0 14px; }
-  /* tickets */
-  .tix { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .tk { position:relative; background:var(--card); border:1.5px solid var(--ink); padding:16px 14px 14px 26px; border-radius:4px; }
-  .tk::before { content:""; position:absolute; left:10px; top:8px; bottom:8px; border-left:3px dotted var(--ink); }
-  .tk b { display:block; font:400 38px/1 var(--big); } .tk span { display:block; margin-top:8px; font-size:14px; color:var(--soft); }
-  .tk.next { background:var(--ink); color:var(--paper); } .tk.next::before { border-color:var(--acc); } .tk.next span { color:#d9ccb4; }
-  /* video strip */
-  .strip { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; padding:0 18px 12px; margin:0 -18px; scrollbar-width:thin; }
-  .v { flex:0 0 152px; scroll-snap-align:start; scroll-margin-left:18px; } .v .im { aspect-ratio:9/16; background:#2a2420; border-radius:4px; overflow:hidden; } .v img { width:100%; height:100%; object-fit:cover; display:block; }
-  .v .c { font:400 25px/1 var(--big); margin-top:10px; } .v .c small { font:600 13px var(--txt); }
-  .v .t { font-size:14px; font-weight:600; line-height:1.3; margin-top:5px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; } .v .d { font-size:13px; color:var(--soft); margin-top:3px; }
-  /* platforms */
-  .pf { border-top:2px solid var(--ink); } .pf a { display:grid; grid-template-columns:1fr auto auto; gap:4px 18px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--rule); }
-  .pf .nm { font-weight:700; font-size:17px; } .pf .nm small { display:block; font-weight:400; font-size:13px; color:var(--soft); }
-  .pf .f { text-align:right; font-weight:700; font-size:18px; font-variant-numeric:tabular-nums; min-width:62px; } .pf .f small { display:block; font-weight:400; font-size:13px; color:var(--soft); }
-  footer { padding:34px 0 44px; font-size:13px; color:var(--soft); }
-  @media (min-width:760px) { .poster div { left:26px; bottom:32px; } .tix { max-width:560px; } .v { flex-basis:164px; } .key { justify-content:start; column-gap:56px; } h3 { font-size:38px; margin-top:52px; } }
-  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  :root{
+    --bg:#0a0b10; --panel:#12141c; --panel2:#171a24; --line:#232736; --text:#eef0f6; --muted:#8a90a6; --dim:#5d6378;
+    --green:#3ddc97; --red:#ff5a5f;
+    
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(1200px 500px at 15% -10%,#1b1f33 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#2a1418 0,transparent 55%),var(--bg);min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.02em}
+  h1 small{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:3px}
+  .live{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:pulse 1.8s infinite}
+  .dot.stale{background:#f0a23a;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+  .live b{color:var(--text);font-weight:600}
+  .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .tot{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .tot .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+  .tot .v{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .tot .d{font-size:12px;margin-top:2px;color:var(--dim)}
+  .up{color:var(--green)!important}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+  .card .glow{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.10;filter:blur(30px)}
+  .head{display:flex;align-items:center;gap:12px;padding:18px 18px 6px}
+  .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0a0b10;background:var(--c);flex:none}
+  .name{font-weight:700;font-size:16px}
+  .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .tag{margin-left:auto;font-size:11px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .big{padding:8px 18px 2px}
+  .big .v{font-family:"JetBrains Mono",monospace;font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .big .l{font-size:12px;color:var(--muted)}
+  .delta{display:inline-block;margin-left:8px;font-size:13px;font-weight:600;color:var(--green);vertical-align:middle}
+  .flash{animation:flash 1.2s ease}
+  @keyframes flash{0%{color:var(--green);text-shadow:0 0 18px rgba(61,220,151,.55)}100%{}}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px}
+  .s{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .s .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px}
+  .s .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+  .sched{padding:2px 18px 10px;font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+  .sched span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+  .sched span b{color:var(--text);font-weight:600}
+  .list{border-top:1px solid var(--line);padding:8px 10px 12px;flex:1}
+  .list h3{margin:6px 8px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+  .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:inherit}
+  .row:hover{background:var(--panel2)}
+  .t{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{font-size:11px;color:var(--dim);margin-top:2px}
+  .pill{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--line);color:var(--muted);margin-right:5px;letter-spacing:.04em}
+  .vw{text-align:right}
+  .vw .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px}
+  .bar{height:3px;border-radius:3px;background:var(--line);margin-top:5px;width:70px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--c)}
+  .pill.sch{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+  .empty{color:var(--dim);font-size:13px;padding:14px 8px}
+  .sech{font-size:15px;font-weight:700;margin:26px 2px 12px;display:flex;align-items:baseline;gap:10px}
+  .sech small{font-size:12px;color:var(--muted);font-weight:500}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:980px){.cards.two{grid-template-columns:1fr}}
+  footer{margin-top:20px;color:var(--dim);font-size:12px;text-align:center}
+  .err{display:none;background:#2a1517;border:1px solid #5a2328;color:#ffb3b8;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+  @media (max-width:980px){.cards{grid-template-columns:1fr}.totals{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:420px){.big .v{font-size:32px}.tot .v{font-size:22px}}
+  /* ---- professional theme (19 Dec) ---- */
+  :root{ --bg:#07090f; --panel:#0e121b; --panel2:#131926; --line:#1e2533; --text:#e9edf5; --muted:#8892a8; --dim:#5b6479;
+         --yt:#ff3b3b; --fb:#1877f2; --ig:#e1306c; --tt:#000000; --accent:#6c8cff; }
+  body{background:radial-gradient(1100px 520px at 10% -12%,#16204a 0,transparent 60%),radial-gradient(900px 480px at 105% -5%,#2b1030 0,transparent 55%),var(--bg)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:54px;height:54px;border-radius:16px;object-fit:contain;padding:6px;background:radial-gradient(circle at 50% 40%,#2a2213 0,#141009 70%);
+        border:1px solid #4a3a16;box-shadow:0 8px 26px rgba(245,185,66,.28)}
+  h1{font-family:Sora,Inter,sans-serif;font-size:24px;letter-spacing:-.02em}
+  h1 small{font-family:Inter,sans-serif}
+  .hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .clock{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12.5px;color:var(--muted)}
+  .clock b{color:var(--text);font-family:"JetBrains Mono",monospace;font-weight:600}
+  .tot{position:relative;overflow:hidden}
+  .tot::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .tot .ic{position:absolute;right:14px;top:12px;font-size:18px;opacity:.55}
+  .split{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:22px}
+  .split h3{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+  .sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--panel2)}
+  .sbar i{display:block;height:100%;transition:width .8s ease}
+  .slegend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .sl{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .sl .sw{width:10px;height:28px;border-radius:4px}
+  .sl .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px}
+  .sl .k{font-size:11px;color:var(--muted)}
+  .sl .p{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+  .sech{font-family:Sora,Inter,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 2px 12px}
+  .sech small{text-transform:none;letter-spacing:0}
+  .card{border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .card .logo{color:#fff}
+  .card.tt{background:#050506;border-color:#2c2c34}
+  .card.tt::before{background:#000;box-shadow:inset 0 -1px 0 #3a3a44}
+  .card.tt .logo{background:#000;border:1px solid #4a4a55;color:#fff}
+  .card.tt .bar i{background:#e8e8ee}
+  .card.tt .glow{display:none}
+  #bTT{box-shadow:inset 0 0 0 1px #55555f}
+  .sw{border:1px solid rgba(255,255,255,.18)}
+  .card .glow{opacity:.07}
+  footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+  @media (max-width:980px){.slegend{grid-template-columns:1fr}}
+  /* ---- v3 look (22 Dec): channel colours, thumbnails, glass panels ---- */
+  :root{ --bg:#06070c; --panel:rgba(18,21,32,.72); --panel2:rgba(26,30,45,.8); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+          --blocky:#a78bfa; --wys:#ef4444; }
+  body{background:
+      radial-gradient(900px 480px at 8% -8%,rgba(108,140,255,.22) 0,transparent 62%),
+      radial-gradient(800px 460px at 96% -6%,rgba(167,139,250,.18) 0,transparent 58%),
+      radial-gradient(1000px 600px at 50% 110%,rgba(255,77,109,.08) 0,transparent 60%),var(--bg);
+    background-attachment:fixed}
+  .wrap{max-width:1240px;padding:26px 20px 70px}
+  header{margin-bottom:22px}
+  h1{font-size:28px;background:linear-gradient(90deg,#fff 0,#c9d3ff 55%,#b9a6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 small{-webkit-text-fill-color:var(--muted);color:var(--muted);font-size:12.5px}
+  .live,.clock{backdrop-filter:blur(10px);background:var(--panel);border-color:var(--line2)}
+  .tot,.split,.card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .totals{grid-template-columns:1.35fr 1.2fr 1fr 1fr;gap:14px}
+  .tot{padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(32,37,56,.85),rgba(16,19,29,.85));transition:transform .2s,border-color .2s}
+  .tot:hover{transform:translateY(-2px);border-color:var(--line2)}
+  .tot:first-child{background:linear-gradient(150deg,rgba(84,102,214,.35),rgba(16,19,29,.9) 70%);border-color:rgba(108,140,255,.35)}
+  .tot:first-child .v{font-size:40px}
+  .tot .ic{opacity:1;font-size:16px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.06);top:14px;right:14px}
+  .tot::after{height:3px;background:linear-gradient(90deg,var(--accent),#b9a6ff,transparent)}
+  .tot .v{font-size:30px}
+  .split{border-radius:20px;background:linear-gradient(160deg,rgba(26,30,45,.85),rgba(14,17,26,.85))}
+  .sbar{height:14px;gap:3px;background:transparent}
+  .sbar i{border-radius:999px}
+  .sl{border-radius:14px;background:rgba(255,255,255,.03)}
+  .sech{display:flex;align-items:center;gap:10px;font-size:13px;color:#aeb6cc}
+  .sech::before{content:"";width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--accent),#b9a6ff);box-shadow:0 0 12px rgba(108,140,255,.8)}
+  .sech::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+  .card{border-radius:22px;background:linear-gradient(170deg,rgba(26,30,45,.9),rgba(12,14,22,.92));box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent)}
+  .card::before{height:4px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,transparent))}
+  .card .glow{opacity:.16;width:260px;height:260px;right:-90px;top:-110px;filter:blur(50px)}
+  .head{padding:20px 20px 8px}
+  .card .logo{width:46px;height:46px;border-radius:14px;font-family:Sora,Inter,sans-serif;font-size:15px;letter-spacing:.02em;
+        background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));color:#0b0b10;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .ytb{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#ff6b6b;background:rgba(255,59,59,.12);border:1px solid rgba(255,59,59,.3);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .name{font-size:17px;font-family:Sora,Inter,sans-serif}
+  .big{padding:6px 20px 4px}
+  .big .v{font-size:44px;background:linear-gradient(180deg,#fff,#cfd5e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .delta{background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.3);border-radius:999px;padding:2px 9px;font-size:12px}
+  .delta:empty{display:none}
+  .stats{padding:12px 20px}
+  .s{border-radius:14px;background:rgba(255,255,255,.035);border-color:var(--line)}
+  .sched{padding:2px 20px 12px}
+  .sched span{background:color-mix(in srgb,var(--c) 10%,transparent);border-color:color-mix(in srgb,var(--c) 28%,transparent)}
+  .list{border-top:1px solid var(--line);padding:10px 12px 14px}
+  .row{grid-template-columns:auto 1fr auto;padding:7px 8px;border-radius:12px;transition:background .15s}
+  .row:hover{background:rgba(255,255,255,.05)}
+  .th{width:46px;height:64px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 35%,#111),#111);border:1px solid var(--line2);display:block}
+  .th.none{display:grid;place-items:center;font-size:18px}
+  .bar{width:78px;height:4px}
+  .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent),var(--c));border-radius:4px}
+  #social{grid-template-columns:repeat(3,1fr)}
+  #social .card .big{display:none}
+  .chgrp{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:10px 4px 0;font-family:Sora,Inter,sans-serif;font-weight:700;font-size:15px}
+  .chgrp i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+  .chgrp:first-child{margin-top:0}
+  .card.tt{background:linear-gradient(170deg,#121218,#050506)}
+  footer{opacity:.8}
+  @media (max-width:1100px){#social{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:980px){.totals{grid-template-columns:repeat(2,1fr)}.tot:first-child{grid-column:1/-1}#social{grid-template-columns:1fr}.slegend{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.tot{padding:12px}.tot .v{font-size:21px}.tot .k{font-size:9.5px;letter-spacing:.05em}.tot .ic{display:none}.tot .d{font-size:10.5px}
+    .big .v{font-size:36px}.tot:first-child .v{font-size:34px}h1{font-size:23px}.sl{padding:8px}.sl .n{font-size:14px}.sl .p{display:none}}
+  /* ---- 22 Dec: one row per channel: YouTube · Instagram · Facebook · TikTok ---- */
+  .wrap{max-width:1520px}
+  .chrow{margin-bottom:30px}
+  .chrow .chgrp{margin:0 4px 12px;font-size:18px}
+  .chrow .chgrp small{margin-left:8px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
+        background:color-mix(in srgb,var(--c) 10%,transparent);padding:3px 8px;border-radius:999px}
+  .rowcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+  .soc{display:contents}
+  .rowcards .tag{display:none}
+  .rowcards .big .v{font-size:38px}
+  .rowcards .head{padding:18px 16px 6px}.rowcards .stats{padding:10px 16px}.rowcards .sched{padding:2px 16px 10px}
+  .rowcards .s .v{font-size:15px}
+  @media (max-width:1250px){.rowcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.rowcards{grid-template-columns:1fr}}
+  /* ---- 22 Dec: revenue tile ---- */
+  .tot.rev{background:linear-gradient(150deg,rgba(61,220,151,.26),rgba(16,19,29,.9) 70%);border-color:rgba(61,220,151,.35)}
+  .tot.rev::after{background:linear-gradient(90deg,#3ddc97,#b6f5d8,transparent)}
+  .tot.rev .v{color:#7ff0bf;font-size:34px}
+  .tot .k small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
+  @media (max-width:980px){.tot.rev{grid-column:1/-1}}
 </style>
 </head>
-<body data-ch="blocky">
-<div class="top"><div class="w">
-  <div class="bar"><span>Both channels: <b id="both">…</b> views</span><span id="upd"></span></div>
-  <div class="posters" role="tablist" id="posters"></div>
-</div></div>
-<main id="main"></main>
-<footer><div class="w">Times are Malaysia time. YouTube numbers refresh about every 10 minutes, the other platforms about every hour.</div></footer>
-<script>
-const RAW = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/", SOCIAL = RAW + "empire-maps-social/stats/social.json";
-const CH = [
-  { key:"blocky", name:"Blocky Nightmares", p:"#f4c20d", yt:RAW + "blocky-nightmares/stats/stats.json", ig:"blockynightmares1", tt:"blockynightmares2" },
-  { key:"wys", name:"Would You Survive?", p:"#ff5a4d", yt:RAW + "blocky-nightmares/stats/stats-wys.json", ig:"wouldyousurvive20", tt:"wouldyousurvive" } ];
-const SLOTS = [["8 AM", 0], ["6 PM", 10]];   // UTC hours
-const YT = {}; let SOC = null, cur = location.hash === "#wys" ? "wys" : "blocky";
-const $ = i => document.getElementById(i), num = n => n == null || isNaN(n) ? "–" : Number(n).toLocaleString("en-US");
-const esc = s => String(s || "").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m]));
-const safe = u => /^https:\/\//.test(u || "") ? esc(u) : "#";
-const clean = s => String(s || "").replace(/#\w+/g, "").replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s+/g, " ").trim(), id = s => clean(s).toLowerCase().replace(/[^a-z0-9]/g, "");
-const ago = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; return isNaN(s) ? "" : s < 90 ? "just now" : s < 3600 ? Math.round(s/60) + " min ago" : s < 86400 ? Math.round(s/3600) + " h ago" : Math.round(s/86400) + " d ago"; };
-const thumb = v => `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`;
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img class="mark" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E"><h1>Horror Channels <small>Blocky Nightmares + Would You Survive? · YouTube · Facebook · Instagram · TikTok</small></h1></div>
+    <div class="hright"><div class="clock">Malaysia <b id="clock">—</b></div><div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div></div>
+  </header>
+  <div class="err" id="err"></div>
 
-function data(c){
-  const y = YT[c.key] || {}, o = (SOC && SOC.others && SOC.others[c.key]) || {}, fb = o.facebook || {}, ig = o.instagram || {}, tt = (SOC && SOC.tiktok && SOC.tiktok[c.key]) || {}, now = Date.now();
-  const all = y.latest || [], due = all.filter(v => v.scheduled && Date.parse(v.scheduled) <= now).length;   // a scheduled video counts once its time passes
-  const live = all.filter(v => !v.scheduled || Date.parse(v.scheduled) <= now).sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
-  const pf = [
-    { n:"TikTok", h:"@" + (tt.username || c.tt), u:tt.url || "https://www.tiktok.com/@" + c.tt, v:tt.connected ? tt.views : null, f:tt.connected ? tt.followers : null, k:tt.videos, l:tt.connected ? tt.likes_total : 0, list:tt.latest },
-    { n:"Facebook", h:c.name, u:fb.url, v:fb.views, f:fb.followers, k:fb.videos, l:fb.reel_likes, list:fb.latest },
-    { n:"Instagram", h:"@" + (ig.username || c.ig), u:ig.url || "https://www.instagram.com/" + c.ig, v:ig.views, f:ig.followers, k:ig.posts, l:ig.likes_total, list:ig.latest },
-    { n:"YouTube", h:c.name, u:y.channelId ? "https://www.youtube.com/channel/" + y.channelId : "", v:y.updated ? Math.max(y.views || 0, live.reduce((a, v) => a + (v.views || 0), 0)) : null, f:y.subscribers, k:y.updated ? (y.videos || 0) + due : null, l:y.likes, list:live } ]
-    .sort((a, b) => (b.v || 0) - (a.v || 0));
-  const sum = q => pf.reduce((a, x) => a + (x[q] || 0), 0);
-  const vids = live.slice(0, 10).map(v => ({ ...v, total: pf.reduce((a, p) => { const m = (p.list || []).find(x => id(x.title) && id(x.title) === id(v.title)); return a + (m ? m.views || 0 : 0); }, 0) }));
-  return { y, all, live, pf, vids, v:sum("v"), f:sum("f"), k:sum("k"), l:sum("l") };
+  <section class="totals">
+    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">both channels</div></div>
+    <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
+    <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
+    <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
+  </section>
+
+  <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
+    <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i><i id="bTT" style="background:var(--tt);width:0%"></i></div>
+    <div class="slegend">
+      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 2 channels</div></div><span class="p" id="pYT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 2 pages</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 2 accounts</div></div><span class="p" id="pIG"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 2 accounts</div></div><span class="p" id="pTT"></span></div>
+    </div></section>
+
+  <h2 class="sech">Channels · YouTube · Instagram · Facebook · TikTok <small id="soc-ago"></small></h2>
+  <section id="cards"></section>
+  <footer>Blocky Nightmares + Would You Survive? · numbers refresh every minute (YouTube about every 5 min, Facebook, Instagram &amp; TikTok every hour) · “+” = growth since this morning</footer>
+</div>
+
+<script>
+const ordL = a => [...(a||[])].sort((x,y) => ((!!x.scheduled) - (!!y.scheduled)) || (x.scheduled ? Date.parse(x.scheduled) - Date.parse(y.scheduled) : Date.parse(y.published) - Date.parse(x.published)));  // 23 Dec: live videos first, then the next scheduled ones
+
+const URL_SOCIAL = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-social/stats/social.json";
+const URL_BLOCKY = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats.json";
+let BLOCKY = null;
+const URL_WYS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats-wys.json";
+let WYS = null;
+const CH = [
+  { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--blocky)", tag: "2 horror Shorts / day",
+    sched: ["8 AM","6 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
+  { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "2 choose-your-fate horror Shorts / day",
+    sched: ["8 AM","6 PM"], url: "https://www.youtube.com/channel/UCgXyut6f66tIalVXFvF7Tqg" },
+];
+const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
+const short = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
+const ago = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.round(s/60)+" min ago"; if (s < 86400) return Math.round(s/3600)+" h ago"; return Math.round(s/86400)+" d ago"; };
+let base = {}; const today = new Date().toISOString().slice(0,10);
+try { const b = JSON.parse(localStorage.getItem("client_base") || "{}"); if (b.day === today) base = b; } catch (_) {}
+function saveBase(cur){ if (base.day === today) return; base = { day: today, ...cur }; try { localStorage.setItem("client_base", JSON.stringify(base)); } catch (_) {} }
+const prev = {};
+function countTo(el, to){
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (!from || from === to) { el.textContent = fmt(to); if (from && from !== to) flash(el); return; }
+  const t0 = performance.now(), d = 900;
+  const step = t => { const p = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-p,3); el.textContent = fmt(Math.round(from+(to-from)*e)); if (p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); flash(el);
 }
-function tickets(d){
-  const now = new Date(); let next = null;
-  return SLOTS.map(([lab, h]) => {
-    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h)); if (now.getUTCHours() >= 16) t.setUTCDate(t.getUTCDate() + 1);
-    const done = t <= now, first = !done && !next; if (first) next = t;
-    const up = d.all.some(v => Math.abs(Date.parse(v.scheduled || v.published) - t) < 18e5), m = Math.round((t - now) / 6e4);
-    const say = done ? (up ? "Uploaded today" : "Checking upload") : (up ? "Ready, " : "") + "in " + (m >= 60 ? Math.floor(m/60) + " h " + m % 60 + " min" : m + " min");
-    return `<div class="tk${first ? " next" : ""}"><b>${lab}</b><span>${say}</span></div>`; }).join("");
+function flash(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+function chanData(st, key){
+  const d = st[key];
+  // YouTube's channel total lags hours behind; never show less than the sum of the listed videos (new channels show 0 for a day)
+  if (d) { const now = Date.now(); let k = 0; (d.latest || []).forEach(v => { if (v.scheduled && Date.parse(v.scheduled) <= now) { v.published = v.scheduled; delete v.scheduled; k++; } }); if (k) d.videos = (d.videos || 0) + k; }  // 23 Dec: a scheduled video counts as live the moment its time passes
+  if (d) { const s = (d.latest || []).reduce((a, v) => a + (v.views || 0), 0); if (s > (d.views || 0)) d.views = s; }
+  return d; }
+
+const ICON = {  // simple original icons (not the platforms' trademarked logos)
+  play: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',
+  thumb: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-7c1.4 0 2.2 1 2 2.4L12.5 10H19a1.8 1.8 0 0 1 1.8 2.1l-1.2 6.4A2 2 0 0 1 17.6 20H7"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>',
+  note: '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M10 4h7v4h-4v9.5A3.5 3.5 0 1 1 10 14.1z"/></svg>',
+};
+function buildCards(){
+  document.getElementById("cards").innerHTML = CH.map(c => `<div class="chrow" style="--c:${c.color}">
+  <div class="chgrp"><i></i>${c.name}<small>${c.tag}</small></div><div class="rowcards">
+  <article class="card" style="--c:${c.color}">
+    <div class="glow"></div>
+    <div class="head"><div class="logo" title="YouTube">${c.short}</div>
+      <div><div class="name"><a href="${c.url}" target="_blank" style="color:inherit;text-decoration:none">${c.name}</a><span class="ytb">▶ YT</span></div><div class="sub" id="${c.key}-subline">loading…</div></div>
+      <div class="tag">${c.tag}</div></div>
+    <div class="big"><span class="v" id="${c.key}-views">—</span><span class="delta" id="${c.key}-dv"></span><div class="l">total views</div></div>
+    <div class="stats">
+      <div class="s"><div class="v" id="${c.key}-subs">—</div><div class="k">Subscribers</div></div>
+      <div class="s"><div class="v" id="${c.key}-vids">—</div><div class="k">Videos</div></div>
+      <div class="s"><div class="v" id="${c.key}-likes">—</div><div class="k">Likes</div></div>
+    </div>
+    <div class="sched">${c.sched.length?`Goes live (MY): ${c.sched.map(s=>`<span><b>${s}</b></span>`).join("")}`:"Scheduled Shorts show their go-live time below"}</div>
+    <div class="list"><h3><span>Latest uploads</span><span>views</span></h3><div id="${c.key}-list"><div class="empty">loading…</div></div></div>
+  </article><div class="soc" id="soc-${c.key}"><div class="empty">loading…</div></div></div></div>`).join("");
 }
-let last = "";
-function render(){
-  const D = Object.fromEntries(CH.map(c => [c.key, data(c)])), c = CH.find(x => x.key === cur), d = D[cur];
-  document.body.dataset.ch = cur;
-  $("both").textContent = YT.blocky || YT.wys || SOC ? num(D.blocky.v + D.wys.v) : "…";
-  const ups = CH.map(x => (YT[x.key] || {}).updated).filter(Boolean).sort(); $("upd").textContent = ups[0] ? "Updated " + ago(ups[0]) : "Loading…";
-  const best = x => [...D[x].vids].sort((a, b) => b.total - a.total)[0];
-  const P = CH.map(x => `<button class="poster" role="tab" aria-selected="${x.key === cur}" data-k="${x.key}" style="--p:${x.p}">${best(x.key) ? `<img alt="" src="${thumb(best(x.key))}" onerror="this.remove()">` : ""}<div><h2>${x.name}</h2><p>${num(D[x.key].v)} views</p></div></button>`).join("");
-  if (P !== $("posters")._h) { $("posters").innerHTML = $("posters")._h = P; }
-  const H = `<section class="lead"><div class="w"><div class="n">${num(d.v)}</div><div class="l">views across four platforms</div>
-    <div class="split" aria-hidden="true">${d.pf.map(p => `<i style="flex:${p.v || 0} 0 0"></i>`).join("")}</div>
-    <div class="key">${d.pf.map(p => `<div><b>${num(p.v)}</b>${p.n}</div>`).join("")}</div>
-    <div class="minor"><span><b>${num(d.k)}</b> posts</span><span><b>${num(d.l)}</b> likes</span><span><b>${num(d.f)}</b> followers</span></div></div></section>
-    <div class="w"><h3>Two videos a day</h3><div class="tix">${tickets(d)}</div>
-    <h3>Latest videos</h3><div class="strip">${d.vids.map(v => `<a class="v" href="https://youtube.com/shorts/${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><div class="im"><img loading="lazy" alt="" src="${thumb(v)}" onerror="this.remove()"></div><div class="c">${num(v.total)} <small>views</small></div><div class="t">${esc(clean(v.title))}</div><div class="d">${ago(v.published)}</div></a>`).join("") || "<p>Loading videos…</p>"}</div>
-    <h3>Where people watch</h3><div class="pf">${d.pf.map(p => `<a href="${safe(p.u)}" target="_blank" rel="noopener"><span class="nm">${p.n}<small>${esc(p.h)}</small></span><span class="f">${num(p.v)}<small>views</small></span><span class="f">${num(p.f)}<small>followers</small></span></a>`).join("")}</div></div>`;
-  if (H !== last) { const s = document.querySelector(".strip"), x = s && s._k === cur ? s.scrollLeft : 0; $("main").innerHTML = last = H; const n = document.querySelector(".strip"); n._k = cur; n.scrollLeft = x; }
+
+let SOC = null, LAST_ST = null;
+// the Facebook Page, Instagram and TikTok accounts of these two channels only
+function socList(so){
+  if (!so) return [];
+  const L = [];
+  for (const plat of ["facebook", "instagram"]) {
+    for (const [ch, o] of Object.entries(so.others || {})) if (o && o[plat]) L.push({ ch, label: o.label || ch, plat, key: plat + ":" + ch, d: o[plat] });
+  }
+  for (const [ch, o] of Object.entries(so.tiktok || {})) if (o) L.push({ ch, label: o.label || ch, plat: "tiktok", key: "tiktok:" + ch, d: o });
+  return L.filter(a => CH.some(c => c.key === a.ch));
 }
-$("posters").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; history.replaceState(null, "", "#" + cur); render(); } });
-async function get(u){ try { const r = await fetch(u + "?t=" + Date.now(), { cache:"no-store" }); if (r.ok) return await r.json(); } catch (e) {} return null; }
+function render(st){
+  LAST_ST = st;
+  if (BLOCKY) st.blocky = BLOCKY;
+  if (WYS) st.wys = WYS;
+  const cur = {};
+  let tv=0, ts=0, tvid=0, tl=0, tc=0;
+  for (const c of CH){
+    const d = chanData(st, c.key);
+    if (!d || (!d.videos && !(d.latest||[]).length)){ if (d){ document.getElementById(c.key+"-views").textContent=fmt(d.views); document.getElementById(c.key+"-subs").textContent=fmt(d.subscribers); document.getElementById(c.key+"-vids").textContent=fmt(d.videos); document.getElementById(c.key+"-likes").textContent=fmt(d.likes); ts+=d.subscribers||0; } document.getElementById(c.key+"-subline").textContent = "waiting for first public video"; document.getElementById(c.key+"-list").innerHTML = `<div class="empty">No public videos yet — first one goes live soon.</div>`; continue; }
+    cur[c.key] = d.views;
+    tv += d.views||0; ts += d.subscribers||0; tvid += d.videos||0; tl += d.likes||0; tc += d.comments||0;
+    countTo(document.getElementById(c.key+"-views"), d.views);
+    document.getElementById(c.key+"-subs").textContent = fmt(d.subscribers);
+    document.getElementById(c.key+"-vids").textContent = fmt(d.videos);
+    document.getElementById(c.key+"-likes").textContent = fmt(d.likes);
+    const b = base[c.key]; const dv = (b != null) ? d.views - b : 0;
+    document.getElementById(c.key+"-dv").textContent = dv > 0 ? `+${fmt(dv)} today` : "";
+    const L = ordL(d.latest).slice(0,6); const mx = Math.max(1,...L.map(x=>x.views||0));
+    const newest = L[0] ? "newest: " + ago(L[0].published) : "";
+    document.getElementById(c.key+"-subline").textContent = `${fmt(d.subscribers)} subscribers · ${newest}`;
+    document.getElementById(c.key+"-list").innerHTML = L.length ? L.map(v => {
+      const link = `https://youtube.com/shorts/${v.id}`;
+      const pk = v.id+":"+c.key; const grew = prev[pk] != null && v.views > prev[pk]; prev[pk] = v.views;
+      return `<a class="row" href="${link}" target="_blank"><img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.outerHTML='<div class=&quot;th none&quot;>▶</div>'"><div><div class="t">${esc(v.title)}</div><div class="meta">${v.scheduled?`<span class="pill sch">⏰ LIVE AT ${liveAt(v.scheduled)}</span>`:ago(v.published)}</div></div>
+        <div class="vw"><div class="n ${grew?'up flash':''}">${v.scheduled?"—":short(v.views)}</div><div class="bar"><i style="width:${Math.max(4,100*(v.views||0)/mx)}%"></i></div></div></a>`; }).join("")
+      : `<div class="empty">No public videos yet — first one goes live soon.</div>`;
+  }
+  const ytv = tv;
+  { let fbv = 0, igv = 0, ttv = 0; for (const a of socList(SOC)) { const v = a.d.views || 0; if (a.plat === "facebook") fbv += v; else if (a.plat === "instagram") igv += v; else ttv += v; }
+    const all = Math.max(1, ytv + fbv + igv + ttv);
+    for (const [id, v] of [["YT", ytv], ["FB", fbv], ["IG", igv], ["TT", ttv]]) { document.getElementById("b" + id).style.width = (100 * v / all) + "%"; document.getElementById("n" + id).textContent = fmt(v); document.getElementById("p" + id).textContent = Math.round(100 * v / all) + "%"; }
+    document.getElementById("splitT").textContent = fmt(ytv + fbv + igv + ttv) + " total"; }
+  for (const a of socList(SOC)) {   // every Facebook Page + Instagram account counts in every total
+    const d = a.d, fb = a.plat === "facebook", tt = a.plat === "tiktok";
+    if (tt) { tvid += d.videos || 0; ts += d.followers || 0; tl += d.likes_total || 0; if (d.views == null) continue; cur[a.key] = d.views; tv += d.views || 0; continue; }
+    if (d.views == null) continue;
+    cur[a.key] = d.views; tv += d.views || 0; ts += d.followers || 0; tvid += (fb ? d.videos : d.posts) || 0;
+    tl += (fb ? d.reel_likes : d.likes_total) || 0; if (!fb) tc += d.comments_total || 0;
+  }
+  if (base.day === today) { let ch = false; for (const k in cur) if (base[k] == null) { base[k] = cur[k]; ch = true; } if (ch) try { localStorage.setItem("client_base", JSON.stringify(base)); } catch (_) {} }
+  saveBase(cur);
+  countTo(document.getElementById("tViews"), tv);
+  countTo(document.getElementById("tSubs"), ts);
+  document.getElementById("tVids").textContent = fmt(tvid);
+  document.getElementById("tLikes").textContent = fmt(tl);
+  document.getElementById("tCom").textContent = fmt(tc) + " comments";
+  const dtot = Object.keys(cur).reduce((a,k)=> a + (base[k] != null ? (cur[k]||0) - base[k] : 0), 0);
+  const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "YouTube + Facebook + Instagram + TikTok"; el.classList.toggle("up", dtot>0);
+  updAgo(st.updated);
+}
+let lastUpd = null;
+function updAgo(iso){ if (iso) lastUpd = iso; if (!lastUpd) return; document.getElementById("ago").textContent = ago(lastUpd); document.getElementById("dot").classList.toggle("stale", (Date.now()-Date.parse(lastUpd)) > 20*60*1000); }
+function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"}); }
+function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
+function renderSocial(so){
+  const P = {
+    facebook: { name: "Facebook", logo: ICON.thumb, c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
+    instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
+    tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
+  };
+  const ORD = ["blocky", "wys"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
+  const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
+  let lastCh = null;
+  const HT = {};
+  SL.forEach(a => { const p = P[a.plat], d = a.d;
+    const L = ordL(d.latest).slice(0, 6); const mx = Math.max(1, ...L.map(x => x.views || 0));
+    HT[a.ch] = (HT[a.ch] || "") + `<article class="card${a.plat === "tiktok" ? " tt" : ""}" style="--c:${p.c}"><div class="glow"></div>
+      <div class="head"><div class="logo" style="color:#fff">${p.logo}</div><div><div class="name"><a href="${d.url}" target="_blank" style="color:inherit;text-decoration:none">${p.name}</a></div><div class="sub">${esc(a.plat !== "facebook" ? "@" + (d.username || "") : (d.name || a.label))}</div></div></div>
+      <div class="stats">${p.f(d).map(([v, k]) => `<div class="s"><div class="v">${fmt(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
+      <div class="list"><h3><span>${a.plat === "tiktok" ? "Latest videos" : "Latest reels"}</span><span>views</span></h3>${L.length ? "" : `<div class="empty">${a.plat === "tiktok" && !d.connected ? (d.videos ? fmt(d.videos) + (d.videos === 1 ? " video" : " videos") + " sent · views show once TikTok is connected" : "First video goes up soon.") : "First reel goes up soon."}</div>`}${L.map(v => `<a class="row" href="${v.url || d.url}" target="_blank"><div><div class="t">${esc(v.title)}</div><div class="meta">${(v.published || "").length > 5 ? ago(v.published) : "new"}</div></div>
+        <div class="vw"><div class="n">${short(v.views)}</div><div class="bar"><i style="width:${Math.max(4, 100 * (v.views || 0) / mx)}%"></i></div></div></a>`).join("")}</div></article>`; });
+  for (const [k, h] of Object.entries(HT)) { const el = document.getElementById("soc-" + k); if (el) el.innerHTML = h; }
+  document.getElementById("soc-ago").textContent = so.updated ? "updated " + ago(so.updated) : "";
+  SOC = so; if (LAST_ST) render(LAST_ST);
+}
+// GitHub's file CDN sometimes hands out an older copy for a few minutes. Never go back to older data:
+// keep the newest "updated" time seen and ignore any file older than it (this stopped the numbers jumping up and down).
+let SEEN = { s: "", y: "" };
+try { SEEN = Object.assign(SEEN, JSON.parse(localStorage.getItem("client_seen") || "{}")); } catch (_) {}
+function fresh(kind, d){
+  const u = String((d && d.updated) || "");
+  if (u && SEEN[kind] && Date.parse(u) < Date.parse(SEEN[kind])) return false;
+  SEEN[kind] = u; try { localStorage.setItem("client_seen", JSON.stringify(SEEN)); } catch (_) {}
+  return true;
+}
+let SOC_DONE = false;  // 21 Dec: always draw the first social.json, guard only later ones
+async function loadSocial(){
+  try { const r = await fetch(URL_SOCIAL + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (fresh("s", d) || !SOC_DONE) { renderSocial(d); SOC_DONE = true; } } } catch (e) {}
+}
+async function getStats(url, old){
+  try { const r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const d = await r.json(); if (!old || Date.parse(d.updated) >= Date.parse(old.updated)) return d; } } catch (e) {}
+  return old;
+}
 async function load(){
-  const [s, ...a] = await Promise.all([get(SOCIAL), ...CH.map(c => get(c.yt))]);
-  CH.forEach((c, i) => { if (a[i]) YT[c.key] = a[i]; }); if (s) SOC = s; render();
+  loadSocial();
+  [BLOCKY, WYS] = await Promise.all([getStats(URL_BLOCKY, BLOCKY), getStats(URL_WYS, WYS)]);
+  const box = document.getElementById("err"), ok = [BLOCKY, WYS].filter(Boolean);
+  box.style.display = ok.length ? "none" : "block";
+  if (ok.length) render({ updated: ok.map(d => d.updated).sort()[0] }); else box.textContent = "Could not load live numbers. Retrying in 30 seconds…";
 }
-render(); load(); setInterval(load, 60000); setInterval(render, 30000);
+buildCards(); load();
+setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes every 5 min, Facebook/Instagram every 15 min)
+setInterval(() => updAgo(), 15 * 1000);
+function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
+tick(); setInterval(tick, 20 * 1000);
 </script>
 </body>
 </html>
