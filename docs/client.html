@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Channels · Live</title>
+<style>
+  :root { --bg:#08080d; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.09); --txt:#ececf3; --mut:#9a9aac;
+          --red:#a855f7; --red2:#6d5dfc; --yt:#ff0033; --fb:#1877f2; --ig:#e1306c; --tt:#25f4ee; --ok:#38d996; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--txt);
+         background:radial-gradient(1200px 600px at 20% -10%, rgba(168,85,247,.18), transparent 60%),
+                    radial-gradient(900px 500px at 100% 0%, rgba(109,93,252,.10), transparent 60%), var(--bg); min-height:100vh; }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 18px 40px; }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .logo { width:58px; height:58px; border-radius:50%; background:linear-gradient(160deg,#4c1d95,#140a24); display:grid; place-items:center;
+          border:2px solid rgba(168,85,247,.6); box-shadow:0 0 24px rgba(168,85,247,.35); font-weight:900; letter-spacing:.5px; }
+  h1 { margin:0; font-size:26px; } h1 span { color:var(--red); }
+  .sub { color:var(--mut); font-size:13px; margin-top:3px; }
+  .live { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mut); }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok); animation:p 1.6s infinite; }
+  .dot.stale { background:#f59e0b; box-shadow:0 0 10px #f59e0b; }
+  @keyframes p { 50% { opacity:.35; } }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:20px 0 8px; }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; backdrop-filter:blur(8px); }
+  .tile .k { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.6px; }
+  .tile .v { font-size:28px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .tile.big { background:linear-gradient(140deg, rgba(168,85,247,.22), rgba(255,255,255,.03)); border-color:rgba(168,85,247,.35); }
+  .flash { animation:f 1s; } @keyframes f { 0% { color:var(--ok); } }
+  h2 { font-size:15px; color:var(--mut); font-weight:600; margin:26px 0 10px; display:flex; justify-content:space-between; }
+  .sched { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .slot { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; }
+  .slot b { display:block; font-size:18px; } .slot small { color:var(--mut); font-size:12px; }
+  .slot.next { border-color:var(--red); box-shadow:0 0 0 1px var(--red) inset; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:980px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .tiles { grid-template-columns:1fr 1fr; } .grid { grid-template-columns:1fr; } .sched { grid-template-columns:1fr 1fr; } h1 { font-size:21px; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--c); }
+  .ch { display:flex; align-items:center; gap:10px; }
+  .ic { flex:none; width:34px; height:34px; border-radius:10px; background:var(--c); display:grid; place-items:center; color:#fff; font-weight:900; font-size:14px; }
+  .ch .n { font-weight:700; } .ch .u { color:var(--mut); font-size:12px; }
+  .st { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:12px 0 8px; }
+  .st > div { background:rgba(255,255,255,.03); border-radius:10px; padding:8px 6px; text-align:center; }
+  .st .v { font-weight:800; font-size:16px; font-variant-numeric:tabular-nums; } .st .k { color:var(--mut); font-size:11px; }
+  .row { display:flex; gap:9px; align-items:center; padding:7px 4px; border-top:1px solid var(--line); text-decoration:none; color:inherit; }
+  .row:hover { background:rgba(255,255,255,.03); }
+  .th { width:42px; height:56px; border-radius:7px; object-fit:cover; background:#16161f; flex:none; display:grid; place-items:center; color:var(--mut); }
+  .row .t { font-size:12.5px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .row .m { color:var(--mut); font-size:11px; margin-top:2px; } .row .vw { margin-left:auto; font-weight:700; font-size:13px; }
+  .pill { display:inline-block; font-size:10px; padding:1px 6px; border-radius:20px; background:rgba(168,85,247,.18); color:#d8b4fe; }
+  .empty { color:var(--mut); font-size:12.5px; padding:10px 4px; border-top:1px solid var(--line); }
+  .chan { margin-top:30px; padding-top:20px; border-top:1px solid var(--line); --red:var(--acc); }
+  .chead { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .chead .logo { width:48px; height:48px; font-size:14px; border-color:var(--acc); box-shadow:0 0 20px color-mix(in srgb, var(--acc) 40%, transparent); background:var(--lg); }
+  .chead h3 { margin:0; font-size:21px; } .chead h3 span { color:var(--acc); }
+  .chan .tiles { margin:14px 0 0; } .chan .tile { padding:10px 14px; } .chan .tile .v { font-size:21px; }
+  .chan h2 { margin:18px 0 10px; }
+  .tabs { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .tabs a { color:var(--txt); text-decoration:none; font-size:13px; font-weight:600; padding:8px 14px; border-radius:20px; border:1px solid var(--line); background:var(--panel); }
+  footer { color:var(--mut); font-size:12px; margin-top:26px; text-align:center; }
+  a.back { color:#d8b4fe; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Horror <span>Channels</span></h1><div class="sub">Blocky Nightmares + Would You Survive? · YouTube · Instagram · Facebook · TikTok</div></div>
+    <div class="live"><span class="dot" id="dot"></span><span>live · updated <b id="ago">—</b></span></div>
+  </header>
+  <section class="tiles">
+    <div class="tile big"><div class="k">Total views</div><div class="v" id="tAll">—</div></div>
+    <div class="tile"><div class="k">Followers</div><div class="v" id="tFol">—</div></div>
+    <div class="tile"><div class="k">Videos live</div><div class="v" id="tVid">—</div></div>
+    <div class="tile"><div class="k">Likes</div><div class="v" id="tLk">—</div></div>
+  </section>
+  <div class="sub">Both channels, all platforms together</div>
+  <nav class="tabs"><a href="#blocky">Blocky Nightmares</a><a href="#wys">Would You Survive?</a></nav>
+  <main id="chans"></main>
+  <footer>YouTube refreshes about every 10 min · Instagram, Facebook &amp; TikTok about every hour</footer>
+</div>
+<script>
+const RAW = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/";
+const CH = [   // two: first day with 2 longer videos instead of 4
+  { key:"blocky", name:"Blocky Nightmares", h:"Blocky <span>Nightmares</span>", s:"BN", sub:"3D blocky horror stories, new parts every day", acc:"#a855f7", lg:"linear-gradient(160deg,#4c1d95,#140a24)",
+    yt: RAW + "blocky-nightmares/stats/stats.json", ig:"blockynightmares1", tt:"blockynightmares2", two:"2026-12-27" },
+  { key:"wys", name:"Would You Survive?", h:"Would You <span>Survive?</span>", s:"WYS", sub:"Choose-your-fate horror", acc:"#ef4444", lg:"linear-gradient(160deg,#7f1d1d,#1f0a12)",
+    yt: RAW + "blocky-nightmares/stats/stats-wys.json", ig:"wouldyousurvive20", tt:"wouldyousurvive", two:"2026-12-26" },
+];
+const URL_SOC = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-social/stats/social.json";
+const SLOTS4 = [["8 AM", 0], ["11 AM", 3], ["6 PM", 10], ["8 PM", 12]], SLOTS2 = [["8 AM", 0], ["6 PM", 10]];   // [label, UTC hour]
+const YTS = {}; let SOC = null;
+const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
+const short = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
+const ago = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (isNaN(s)) return "—"; if (s < 60) return "just now"; if (s < 3600) return Math.round(s/60)+" min ago"; if (s < 86400) return Math.round(s/3600)+" h ago"; return Math.round(s/86400)+" d ago"; };
+const esc = s => String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m]));
+const myt = iso => new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"});
+function set(id, v){ const el = document.getElementById(id); const t = fmt(v); if (el.textContent !== t) { el.textContent = t; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }
+
+function sched(){ for (const c of CH) {
+  const now = new Date(), html = [], day = new Date(now.getTime() + 8*3600*1000).toISOString().slice(0, 10), YT = YTS[c.key], SL = day < c.two ? SLOTS4 : SLOTS2;
+  let nextAt = null;
+  for (const [lab, h] of SL) {
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h));
+    if (now.getUTCHours() >= 16) t.setUTCDate(t.getUTCDate() + 1);   // after midnight Malaysia, show the new day
+    const done = t <= now; if (!done && !nextAt) nextAt = t;
+    const v = (YT && YT.latest || []).find(x => Math.abs(Date.parse(x.scheduled || x.published) - t) < 30*60*1000);
+    html.push(`<div class="slot${!done && nextAt === t ? " next" : ""}"><b>${lab}</b><small>${v ? (done ? "✅ live" : "⏰ scheduled") : (done ? "—" : "being made")}</small></div>`);
+  }
+  const el = document.getElementById("sched-" + c.key); el.innerHTML = html.join(""); el.style.gridTemplateColumns = SL.length === 2 ? "1fr 1fr" : "";
+  const m = nextAt ? Math.round((nextAt - now) / 60000) : 0; document.getElementById("next-" + c.key).textContent = nextAt ? "next in " + (m >= 60 ? Math.floor(m/60) + " h " + (m%60) + " min" : m + " min") : "";
+} }
+
+function card(c, name, user, url, stats, list, emptyText){
+  return `<article class="card" style="--c:${c.col}"><div class="ch"><div class="ic">${c.ic}</div><div><div class="n"><a href="${url}" target="_blank" style="color:inherit;text-decoration:none">${name}</a></div><div class="u">${esc(user)}</div></div></div>
+    <div class="st">${stats.map(([v,k]) => `<div><div class="v">${short(v)}</div><div class="k">${k}</div></div>`).join("")}</div>
+    ${list.length ? list.join("") : `<div class="empty">${emptyText}</div>`}</article>`;
+}
+
+document.getElementById("chans").innerHTML = CH.map(c => `<section class="chan" id="${c.key}" style="--acc:${c.acc};--lg:${c.lg}">
+  <div class="chead"><div class="logo">${c.s}</div><div><h3>${c.h}</h3><div class="sub">${c.sub}</div></div></div>
+  <div class="tiles">${[["All","Views"],["Fol","Followers"],["Vid","Videos live"],["Lk","Likes"]].map(([i,k]) => `<div class="tile"><div class="k">${k}</div><div class="v" id="t${i}-${c.key}">—</div></div>`).join("")}</div>
+  <h2><span>Today's uploads (Malaysia time)</span><span id="next-${c.key}"></span></h2><div class="sched" id="sched-${c.key}"></div>
+  <h2><span>Platforms</span></h2><div class="grid" id="grid-${c.key}"></div></section>`).join("");
+
+function render(){
+ const sum = { All:0, Fol:0, Vid:0, Lk:0 }; let upd = null;
+ const put = (id, key, v) => { set("t" + id + "-" + key, v); sum[id] += v; };
+ for (const c of CH) {
+  const YT = YTS[c.key], yt = YT || {}, o = (SOC && SOC.others && SOC.others[c.key]) || {}, fb = o.facebook || {}, ig = o.instagram || {}, tt = (SOC && SOC.tiktok && SOC.tiktok[c.key]) || {};
+  { const d = yt; if (d) { const now = Date.now(); let k = 0; (d.latest || []).forEach(v => { if (v.scheduled && Date.parse(v.scheduled) <= now) { v.published = v.scheduled; delete v.scheduled; k++; } }); if (k) d.videos = (d.videos || 0) + k; } }  // 23 Dec: a scheduled video counts as live the moment its time passes
+  const ytViews = Math.max(yt.views || 0, (yt.latest || []).reduce((a,v) => a + (v.views||0), 0));
+  put("All", c.key, ytViews + (fb.views||0) + (ig.views||0) + (tt.connected ? (tt.views||0) : 0));
+  put("Fol", c.key, (yt.subscribers||0) + (fb.followers||0) + (ig.followers||0) + (tt.connected ? (tt.followers||0) : 0));
+  put("Vid", c.key, (yt.videos||0) + (ig.posts||0) + (fb.videos||0) + (tt.videos||0));   // 23 Dec owner: all platforms
+  put("Lk", c.key, (yt.likes||0) + (fb.reel_likes||0) + (ig.likes_total||0) + (tt.connected ? (tt.likes_total||0) : 0));
+  const ordL = a => [...(a||[])].sort((x,y) => ((!!x.scheduled) - (!!y.scheduled)) || (x.scheduled ? Date.parse(x.scheduled) - Date.parse(y.scheduled) : Date.parse(y.published) - Date.parse(x.published)));  // 23 Dec: live videos first, then the next scheduled ones
+  const ytList = ordL(yt.latest).slice(0, 6).map(v => `<a class="row" href="https://youtube.com/shorts/${v.id}" target="_blank"><img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.outerHTML='<div class=&quot;th&quot;>▶</div>'"><div><div class="t">${esc(v.title)}</div><div class="m">${v.scheduled ? `<span class="pill">⏰ LIVE AT ${myt(v.scheduled)}</span>` : ago(v.published)}</div></div><div class="vw">${v.scheduled ? "—" : short(v.views)}</div></a>`);
+  const rows = L => (L || []).slice(0, 6).map(v => `<a class="row" href="${v.url || "#"}" target="_blank"><div><div class="t">${esc(v.title || "Reel")}</div><div class="m">${v.published ? ago(v.published) : ""}</div></div><div class="vw">${short(v.views)}</div></a>`);
+  document.getElementById("grid-" + c.key).innerHTML = [
+    card({col:"var(--yt)", ic:"▶"}, "YouTube", c.name, yt.channelId ? "https://www.youtube.com/channel/" + yt.channelId : "#",
+         [[yt.subscribers, "Subscribers"], [ytViews, "Views"], [yt.videos, "Videos"]], ytList, YT ? "First video goes live soon." : "Loading YouTube…"),
+    card({col:"var(--ig)", ic:"IG"}, "Instagram", "@" + (ig.username || c.ig), ig.url || "https://www.instagram.com/" + c.ig,
+         [[ig.followers, "Followers"], [ig.views, "Views"], [ig.posts, "Posts"]], rows(ig.latest), "First reel goes up soon."),
+    card({col:"var(--fb)", ic:"f"}, "Facebook", c.name, fb.url || "#",
+         [[fb.followers, "Followers"], [fb.views, "Views"], [fb.videos, "Reels"]], rows(fb.latest), fb.name ? "First reel goes up soon." : "Facebook Page not linked yet."),
+    card({col:"#111", ic:"♪"}, "TikTok", "@" + (tt.username || c.tt), tt.url || "https://www.tiktok.com",
+         [[tt.connected ? tt.followers : null, "Followers"], [tt.connected ? tt.views : null, "Views"], [tt.videos, "Videos"]], rows(tt.latest),
+         tt.videos ? fmt(tt.videos) + " videos sent through Buffer" : "First video goes up soon."),
+  ].join("");
+  if (yt.updated && (!upd || yt.updated < upd)) upd = yt.updated;
+ }
+  for (const i in sum) set("t" + i, sum[i]);
+  if (upd) { document.getElementById("ago").textContent = ago(upd); document.getElementById("dot").classList.toggle("stale", Date.now() - Date.parse(upd) > 30*60*1000); }
+  sched();
+}
+async function get(u){ try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return await r.json(); } catch (e) {} return null; }
+async function load(){
+  const [b, ...a] = await Promise.all([get(URL_SOC), ...CH.map(c => get(c.yt))]);
+  CH.forEach((c, i) => { if (a[i] && (!YTS[c.key] || Date.parse(a[i].updated) >= Date.parse(YTS[c.key].updated))) YTS[c.key] = a[i]; });
+  if (b && (!SOC || Date.parse(b.updated) >= Date.parse(SOC.updated))) SOC = b;
+  render();
+}
+load(); setInterval(load, 60000); setInterval(sched, 30000);
+</script>
+</body>
+</html>
