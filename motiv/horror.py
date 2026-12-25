@@ -339,8 +339,8 @@ def mix(path, total, segs, starts, durs, voices):
         if ev in ("handle", "closet"): A.add(fx, A.creak(1.4), t0 + d * 0.25)
         if ev == "flicker": A.add(fx, A.buzz(d), t0)
     A.add(fx, A.riser(1.2), total - 2.4 - 1.2); A.add(fx, A.hit(), total - 2.4)
-    duck = np.convolve((np.abs(vo) > 0.02).astype(float), np.ones(SR // 5) / (SR // 5), "same")
-    m = bed * (1 - 0.45 * np.clip(duck * 3, 0, 1)) * 0.8 + fx + vo
+    import voicefirst as VF   # 26 Dec (owner): the voice clearly over music and effects
+    m = VF.under(vo, bed * 0.8, SR, *VF.MUSIC) + VF.under(vo, fx, SR, *VF.FX, win=.15) + vo
     m = m[:int(total * SR)]; m = m / max(1e-6, np.abs(m).max()) * 0.89
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype(np.int16).tobytes())
@@ -381,7 +381,7 @@ def main():
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
     mix(out + ".wav", total, segs, starts, durs, voices)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", out + ".wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", out + ".wav", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
     os.remove(tmp); os.remove(out + ".wav"); print("done", out, round(total, 1))
 
 if __name__ == "__main__":
