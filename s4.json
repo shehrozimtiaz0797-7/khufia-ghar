@@ -1,0 +1,65 @@
+{
+ "title": "The Stranger Knocking In The Blizzard 😨 #shorts",
+ "summary": "During a deadly snowstorm, knocking begins on your isolated cabin door.",
+ "description": "During a deadly snowstorm, knocking begins on your isolated cabin door.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-EricNeural",
+ "theme": "a winter storm night and slow knocking from outside in the snow",
+ "segments": [
+  {
+   "text": "You have two hours before the blizzard freezes you inside.",
+   "scene": "house",
+   "event": "none",
+   "label": "3:30 AM · BLIZZARD CABIN"
+  },
+  {
+   "text": "Three slow, freezing knocks rattle against the front cabin door.",
+   "scene": "door",
+   "event": "knock"
+  },
+  {
+   "text": "Looking outside, a tall figure stands motionless in the storm.",
+   "scene": "house",
+   "event": "figure"
+  },
+  {
+   "text": "Your friend texts that no human can survive that cold.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Best Friend",
+    "msgs": [
+     [
+      "in",
+      "Roads are totally closed"
+     ],
+     [
+      "in",
+      "Nobody can reach your cabin tonight"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Glowing eyes stare back through the frosted glass door pane.",
+   "scene": "door",
+   "event": "eyes"
+  },
+  {
+   "text": "The knocks were coming from inside your bedroom all along.",
+   "scene": "bedroom",
+   "event": "figure"
+  }
+ ]
+}

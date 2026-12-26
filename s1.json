@@ -1,0 +1,65 @@
+{
+ "title": "If You Find Him In Old Photos… DELETE THEM 😨 #shorts",
+ "summary": "Looking through childhood pictures reveals a shadowy stranger lurking closer in every single memory.",
+ "description": "Looking through childhood pictures reveals a shadowy stranger lurking closer in every single memory.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-AndrewNeural",
+ "theme": "the same stranger is in the background of every photo of your life",
+ "segments": [
+  {
+   "text": "You have until midnight before the album deletes itself forever.",
+   "scene": "room",
+   "event": "none",
+   "label": "11:42 PM · OLD ALBUMS"
+  },
+  {
+   "text": "You notice the same tall stranger behind you in every picture.",
+   "scene": "room",
+   "event": "flicker"
+  },
+  {
+   "text": "Your sister texts asking why he is standing behind you now.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Sister",
+    "msgs": [
+     [
+      "in",
+      "Look behind you in that photo"
+     ],
+     [
+      "in",
+      "Wait who is that behind you right now"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "You run to the bathroom mirror to check behind your back.",
+   "scene": "mirror",
+   "event": "flicker"
+  },
+  {
+   "text": "Your reflection smiles, pointing directly toward your empty bedroom.",
+   "scene": "mirror",
+   "event": "smile"
+  },
+  {
+   "text": "He was never in the photos, he was waiting here.",
+   "scene": "bedroom",
+   "event": "figure"
+  }
+ ]
+}

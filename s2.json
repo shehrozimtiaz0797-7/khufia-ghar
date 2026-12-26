@@ -1,0 +1,70 @@
+{
+ "title": "POV: Never ignore Dad's bedtime rule 😨 #shorts",
+ "summary": "You break the one rule your father gave you about locking your bedroom door.",
+ "description": "You break the one rule your father gave you about locking your bedroom door.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-GuyNeural",
+ "theme": "a rule you must not break",
+ "segments": [
+  {
+   "text": "You must never open your bedroom door before morning arrives.",
+   "scene": "bedroom",
+   "event": "none",
+   "label": "9:00 PM · DAD'S RULE"
+  },
+  {
+   "text": "Two glowing eyes appear under your bed, staring up at you.",
+   "scene": "bedroom",
+   "event": "eyes"
+  },
+  {
+   "text": "Dad knocks gently on your bedroom door, whispering to run.",
+   "scene": "door",
+   "event": "knock"
+  },
+  {
+   "text": "A text arrives from Dad saying he is still at work.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Dad",
+    "msgs": [
+     [
+      "in",
+      "I am stuck at work late tonight"
+     ],
+     [
+      "in",
+      "Do not open for anyone"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "The bedroom door handle begins to turn from the outside.",
+   "scene": "door",
+   "event": "handle"
+  },
+  {
+   "text": "The closet creaks open, revealing a dark empty hiding spot.",
+   "scene": "bedroom",
+   "event": "closet"
+  },
+  {
+   "text": "Hide in the closet or hold the door? Comment A or B.",
+   "scene": "bedroom",
+   "event": "none"
+  }
+ ]
+}

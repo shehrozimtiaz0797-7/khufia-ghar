@@ -1,0 +1,52 @@
+{
+ "title": "Grandpa Told You To Never Open It 😨 #shorts",
+ "summary": "Curiosity gets the best of you when knocking starts beneath Grandpa's locked basement door.",
+ "description": "Curiosity gets the best of you when knocking starts beneath Grandpa's locked basement door.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-ChristopherNeural",
+ "theme": "the basement you are told not to open",
+ "segments": [
+  {
+   "text": "You promised Grandpa never to open the heavy cellar padlock.",
+   "scene": "door",
+   "event": "none",
+   "label": "2:10 AM · BASEMENT HATCH"
+  },
+  {
+   "text": "A frantic rhythmic knocking echoes from deep beneath the floorboards.",
+   "scene": "door",
+   "event": "knock"
+  },
+  {
+   "text": "The rusted brass handle begins rattling violently all by itself.",
+   "scene": "door",
+   "event": "handle"
+  },
+  {
+   "text": "The single overhead bulb flickers over empty, descending wooden steps.",
+   "scene": "stairs",
+   "event": "flicker"
+  },
+  {
+   "text": "Two gleaming eyes open in the shadows at the bottom.",
+   "scene": "stairs",
+   "event": "eyes"
+  },
+  {
+   "text": "The light dies, and Grandpa's voice whispers behind you.",
+   "scene": "room",
+   "event": "dark"
+  }
+ ]
+}
