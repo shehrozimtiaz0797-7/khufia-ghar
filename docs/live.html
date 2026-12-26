@@ -367,12 +367,11 @@ function updAgo(iso){ if (iso) lastUpd = iso; if (!lastUpd) return; document.get
 function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"}); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
 // 27 Dec (owner: "mere dashboard ma watchtime b show hona chaye"): social.json "watch", from YouTube Analytics (2-3 days behind, like Studio)
-function renderWatch(w){
-  if (!w) return; let t = 0, n = 0;
-  for (const c of CH) { const x = w[c.key], el = document.getElementById(c.key + "-wt"); if (!el) continue;
-    if (!x) { el.textContent = "⏱ Watch time: not connected yet"; continue; }
-    t += x.minutes; n++; el.innerHTML = `⏱ <b>${fmt(Math.round(x.minutes / 60))} h</b> watch time · ${fmt(Math.round(x.outside_feed / 60))} h outside the Shorts feed`; }
-  if (n) { document.getElementById("tWatch").textContent = fmt(Math.round(t / 60)); document.getElementById("tWatchD").textContent = `YouTube · ${n} of ${CH.length} channels`; }
+function renderWatch(w){   // 27 Dec, later: "mujh bs empire map ka chaye" = Empire Maps only
+  const x = w && w.empire; if (!x) return;
+  const t = fmt(Math.round(x.minutes / 60)), o = fmt(Math.round(x.outside_feed / 60));
+  document.getElementById("empire-wt").innerHTML = `⏱ <b>${t} h</b> watch time · ${o} h outside the Shorts feed`;
+  document.getElementById("tWatch").textContent = t; document.getElementById("tWatchD").textContent = "Empire Maps · YouTube";
 }
 function renderSocial(so){
   renderWatch(so.watch);
