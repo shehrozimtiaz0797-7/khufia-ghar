@@ -369,8 +369,8 @@ function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<"
 // 27 Dec (owner: "mere dashboard ma watchtime b show hona chaye"): social.json "watch", from YouTube Analytics (2-3 days behind, like Studio)
 function renderWatch(w){   // 27 Dec, later: "mujh bs empire map ka chaye" = Empire Maps only
   const x = w && w.empire; if (!x) return;
-  const t = fmt(Math.round(x.minutes / 60)), o = fmt(Math.round(x.outside_feed / 60));
-  document.getElementById("empire-wt").innerHTML = `⏱ <b>${t} h</b> watch time · ${o} h outside the Shorts feed`;
+  const t = fmt(Math.round(x.minutes / 60)), o = x.long == null ? "" : ` · ${fmt(Math.round(x.long / 60))} h from long videos (counts for monetization)`;
+  document.getElementById("empire-wt").innerHTML = `⏱ <b>${t} h</b> watch time${o}`;
   document.getElementById("tWatch").textContent = t; document.getElementById("tWatchD").textContent = "Empire Maps · YouTube";
 }
 function renderSocial(so){
