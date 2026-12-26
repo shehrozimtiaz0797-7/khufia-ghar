@@ -25,7 +25,11 @@ when = dt.datetime.fromisoformat(publish_at.replace("Z", "+00:00"))
 status = {"privacyStatus": "private", "publishAt": publish_at, "selfDeclaredMadeForKids": False}
 if when < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=20):
     status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
-meta = {"snippet": {"title": title, "description": st.get("description", ""), "tags": st.get("tags", [])[:15],
+tags_ = st.get("tags", [])[:15]
+try:   # 26 Dec: also what people search worldwide now
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import searched; tags_ = searched.plus(tags_, ['animated horror stories', 'pov horror stories', 'horror shorts', 'scary stories animated'])
+except Exception as e: print('own tags only:', e)
+meta = {"snippet": {"title": title, "description": st.get("description", ""), "tags": tags_,
                     "categoryId": "24", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": status}
 size = os.path.getsize(video)
 req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
