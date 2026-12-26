@@ -128,7 +128,8 @@
   h1 small{-webkit-text-fill-color:var(--muted);color:var(--muted);font-size:12.5px}
   .live,.clock{backdrop-filter:blur(10px);background:var(--panel);border-color:var(--line2)}
   .tot,.split,.card{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-  .totals{grid-template-columns:1.35fr 1.2fr 1fr 1fr;gap:14px}
+  .totals{grid-template-columns:1.35fr 1.2fr 1fr 1fr 1fr;gap:14px}
+  .wt{padding:0 20px 4px;font-size:12.5px;color:var(--muted)}.wt b{color:#fff}.wt:empty{display:none}
   .tot{padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(32,37,56,.85),rgba(16,19,29,.85));transition:transform .2s,border-color .2s}
   .tot:hover{transform:translateY(-2px);border-color:var(--line2)}
   .tot:first-child{background:linear-gradient(150deg,rgba(84,102,214,.35),rgba(16,19,29,.9) 70%);border-color:rgba(108,140,255,.35)}
@@ -213,6 +214,7 @@
     <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
     <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
     <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
+    <div class="tot"><span class="ic">⏱</span><div class="k">Watch time (hours)</div><div class="v" id="tWatch">—</div><div class="d" id="tWatchD">YouTube</div></div>
   </section>
 
   <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
@@ -287,6 +289,7 @@ function buildCards(){
       <div><div class="name"><a href="${c.url}" target="_blank" style="color:inherit;text-decoration:none">${c.name}</a><span class="ytb">▶ YT</span></div><div class="sub" id="${c.key}-subline">loading…</div></div>
       <div class="tag">${c.tag}</div></div>
     <div class="big"><span class="v" id="${c.key}-views">—</span><span class="delta" id="${c.key}-dv"></span><div class="l">total views</div></div>
+    <div class="wt" id="${c.key}-wt"></div>
     <div class="stats">
       <div class="s"><div class="v" id="${c.key}-subs">—</div><div class="k">Subscribers</div></div>
       <div class="s"><div class="v" id="${c.key}-vids">—</div><div class="k">Videos</div></div>
@@ -363,7 +366,16 @@ let lastUpd = null;
 function updAgo(iso){ if (iso) lastUpd = iso; if (!lastUpd) return; document.getElementById("ago").textContent = ago(lastUpd); document.getElementById("dot").classList.toggle("stale", (Date.now()-Date.parse(lastUpd)) > 20*60*1000); }
 function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Kuala_Lumpur"}); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
+// 27 Dec (owner: "mere dashboard ma watchtime b show hona chaye"): social.json "watch", from YouTube Analytics (2-3 days behind, like Studio)
+function renderWatch(w){
+  if (!w) return; let t = 0, n = 0;
+  for (const c of CH) { const x = w[c.key], el = document.getElementById(c.key + "-wt"); if (!el) continue;
+    if (!x) { el.textContent = "⏱ Watch time: not connected yet"; continue; }
+    t += x.minutes; n++; el.innerHTML = `⏱ <b>${fmt(Math.round(x.minutes / 60))} h</b> watch time · ${fmt(Math.round(x.outside_feed / 60))} h outside the Shorts feed`; }
+  if (n) { document.getElementById("tWatch").textContent = fmt(Math.round(t / 60)); document.getElementById("tWatchD").textContent = `YouTube · ${n} of ${CH.length} channels`; }
+}
 function renderSocial(so){
+  renderWatch(so.watch);
   const P = {
     facebook: { name: "Facebook", logo: ICON.thumb, c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
     instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
