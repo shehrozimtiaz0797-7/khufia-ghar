@@ -57,6 +57,14 @@ XMAS = ["a sound downstairs on Christmas Eve that is not your family", "a presen
         "every night the snowman in the yard stands a little closer to your window",
         "the last present under the tree is breathing, and it has no name on it",
         "the Christmas tree is in a different corner every morning, and the lights spell your name"]
+# 26 Dec trend research (YouTube Shorts since 19 Dec, by views): "December 32 secret" (Telugu Roblox horror) 1.06M, "Dad Told Us
+# Never to Let Him In After Ten Nights" 1.6M, "Never Take This Slide" (French) 1.38M, "Never Open the Door on Christmas Night"
+# (Indonesian) 966K. New Year week (27 Dec - 1 Jan): one story a day (two on 31 Dec) from these original New Year themes.
+NEWYEAR = ["the calendar on your wall shows December 32nd, and nobody else remembers that day",
+           "home alone on New Year's Eve, the countdown in the empty apartment next door does not stop at zero",
+           "at 11:59 PM a message arrives dated tomorrow: do not go outside to watch the fireworks",
+           "every New Year's Eve one more person comes back from the fireworks than went out",
+           "the fireworks outside stopped an hour ago, but you can still hear them inside the house"]
 # 24-25 Dec (Christmas Eve / Day, when Christmas horror searches peak): 1 HOT + 2 Christmas + 1 other story.
 # 21 Dec: our own numbers favor home / family-double / phone-and-door themes (Part 4 message 934, Part 9 front door 855,
 # Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment
@@ -99,6 +107,9 @@ hot = random.sample(HOT, min(len(HOT), (N + 1) // 2))
 if "12-23" <= time.strftime("%m-%d", time.gmtime()) <= "12-26" and N > 1:
     nx = 2 if "12-24" <= time.strftime("%m-%d", time.gmtime()) <= "12-25" and N > 3 else 1
     hot = hot[:-1] + random.sample(XMAS, nx)
+_md = time.strftime("%m-%d", time.gmtime())
+if (_md >= "12-27" or _md <= "01-01") and _md[:2] in ("12", "01") and N > 1:
+    hot = hot[:-1] + random.sample(NEWYEAR, 2 if _md == "12-31" and N > 3 else 1)
 # 24 Dec: owner "koi channel kamzor na nazar aye" -> the Mom-double series is retired (views fell to 80-240);
 # fresh worldwide horror ideas instead. (MOM list kept only for reference.)
 pool = [t for t in THEMES if t not in hot and "mom" not in t.lower()]

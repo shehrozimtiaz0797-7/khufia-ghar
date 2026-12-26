@@ -1,5 +1,16 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-26 (19:50 MY) Growth task
+- Numbers (stats 11:11 UTC): 11,072 channel views (24 Dec 9,786), 15 subs (24 Dec 11). Part 31 POV peephole 344 / 22 h; the
+  rule-warning titles of the A/B test: Part 32 "Never Turn On The Basement Light" 11 / 12 h, Part 33 "When The Midnight Song
+  Ends... RUN" 61 / 10 h, Part 34 "If Carolers Sing... NEVER LOOK" 36 / 8 h (POV titles on 24 Dec at the same ages: 33 / 64 / 89).
+  Not better so far; judge again on 27 Dec at 24-36 h.
+- No nlh-daily run today by 11:20 UTC: dispatched by hand at 11:20 UTC (count 4).
+- hwriter.py: NEWYEAR themes (original: December 32nd, a countdown that does not stop at zero, a message dated tomorrow, one more
+  person comes back from the fireworks, fireworks heard inside the house). 27 Dec - 1 Jan one story a day, two on 31 Dec.
+  Trend research: "December 32 secret" (Telugu Roblox horror) 1.06M, "Dad Told Us Never to Let Him In After Ten Nights" 1.6M,
+  "Never Take This Slide" 1.38M, "Never Open the Door on Christmas Night" 966K.
+
 ## 2026-12-24 (19:45 MY) Growth task
 - Numbers (stats 11:10 UTC): 9,786 channel views (yesterday 8,778, +1,008; was +2,029), 11 subs (+1). Part 23 car on the
   forest road 197 / 22 h, Part 24 Mom in the empty kitchen 33 / 12 h, Part 25 Christmas Eve 64 / 10 h, Part 26 basement
