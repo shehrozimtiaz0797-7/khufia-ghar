@@ -326,7 +326,8 @@ function dur(m){ return m >= 60 ? (m / 60).toFixed(m >= 600 ? 0 : 1) + " h" : Ma
 function renderLive(l){
   const $ = id => document.getElementById(id), S = (l && l.streams) || [], on = S.find(x => !x.end), sum = k => S.reduce((a, x) => a + (x[k] || 0), 0);
   const len = x => Math.max(0, ((x.end ? Date.parse(x.end) : Date.now()) - Date.parse(x.start)) / 60000);
-  $("lvSt").textContent = on ? "LIVE NOW · " + dur(len(on)) : S.length ? "Off now · last live " + ago(S[0].end) : "No live yet"; $("lvSt").classList.toggle("on", !!on);
+  const HL = { good: "signal excellent", ok: "signal good", bad: "signal WEAK", noData: "NO SIGNAL" }[l && l.health && l.health.status];
+  $("lvSt").textContent = on ? "LIVE NOW · " + dur(len(on)) + (HL ? " · " + HL : "") : S.length ? "Off now · last live " + ago(S[0].end) : "No live yet"; $("lvSt").classList.toggle("on", !!on);
   $("lvNow").textContent = on ? fmt(on.now) : "0"; $("lvViews").textContent = fmt(sum("views")); $("lvLikes").textContent = fmt(sum("likes"));
   $("lvMin").textContent = dur(sum("minutes")); $("lvPeak").textContent = fmt(Math.max(0, ...S.map(x => x.peak || 0))); $("lvHrs").textContent = (S.reduce((a, x) => a + len(x), 0) / 60).toFixed(1);
   $("lvList").innerHTML = S.slice(0, 7).map(x => `<a class="row2" href="https://youtu.be/${x.id}" target="_blank"><div>${new Date(x.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" })}, ${liveAt(x.start)} <small>· ${dur(len(x))}${x.end ? "" : " so far"}${x.end && !x.public ? " · replay not public!" : ""}</small></div><div>${fmt(x.views)} views · ${dur(x.minutes)} · max ${fmt(x.peak)} · ${fmt(x.likes)} likes</div></a>`).join("");
