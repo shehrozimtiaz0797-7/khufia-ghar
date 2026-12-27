@@ -481,8 +481,12 @@ function applyNow(st){
 const render0 = render;
 render = function(st){ applyNow(st); render0(st); showAt(); };
 function showAt(){ const a = nowAge(); document.getElementById("lvAt").textContent = a > 900 ? "" : " · " + (a < 75 ? "just now" : Math.round(a / 60) + " min ago"); }
+let apiAt = 0;
 async function loadNow(){
-  try { const r = await fetch(URL_STATS.replace("/stats/stats.json", "/now/now.json") + "?t=" + Date.now(), { cache: "no-store" });
+  // raw.githubusercontent.com can show a copy up to 5 minutes old; GitHub's API is always fresh but allows 60 calls an hour, so: API every 62 s while the page is open, raw in between
+  const api = !document.hidden && Date.now() - apiAt > 62000; if (api) apiAt = Date.now();
+  try { const r = api ? await fetch("https://api.github.com/repos/shehrozimtiaz0797-7/empire-maps-pipeline/contents/now.json?ref=now", { cache: "no-store", headers: { Accept: "application/vnd.github.raw+json" } })
+      : await fetch(URL_STATS.replace("/stats/stats.json", "/now/now.json") + "?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) { const d = await r.json(); if (!NOWD || Date.parse(d.at) > Date.parse(NOWD.at)) { NOWD = d; if (LAST_ST) render(LAST_ST); } } } catch (e) {}
 }
 loadNow(); setInterval(loadNow, 20 * 1000); setInterval(showAt, 10 * 1000);
