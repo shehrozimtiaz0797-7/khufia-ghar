@@ -1,5 +1,15 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-27 (19:40 MY) Growth task
+- Numbers (stats 11:13 UTC): 11,540 channel views (26 Dec 11,072, +468), 15 subs (+0). Part 31 POV peephole 406 / 46 h, Part 36
+  "POV: Never ignore Dad's bedtime rule" 150 / 12 h; rule-warning titles Parts 32-35 42-78 at 22-36 h; plain titles Part 37 "Grandpa
+  Told You To Never Open It" 1 / 10 h, Part 38 "The Stranger Knocking In The Blizzard" 12 / 8 h.
+- No nlh-daily run by 11:14 UTC (seventh day): dispatched by hand (count 4); Parts 39-42 scheduled 13:00 / 23:00 / 01:00 / 03:00 UTC.
+- 1) hwriter.py: title A/B ended, every title is "POV: ..." again (from the 28 Dec batch). 2) 4 original town-rule / fake-rule HOT
+  themes (trends: "TOWN RULES: Dont get in the CAR... Part 1" 915K, "In this town, every child is taught one rule" 118K, "Rule #21 ...
+  Count Hers" 100K). 3) Long titles are cut at a word: Part 41 was uploaded as "...hotel room at the end of th"; retitled on YouTube
+  (still private, publishAt unchanged) to "POV: You booked the cheapest hotel room in town".
+
 ## 2026-12-26 (19:50 MY) Growth task
 - Numbers (stats 11:11 UTC): 11,072 channel views (24 Dec 9,786), 15 subs (24 Dec 11). Part 31 POV peephole 344 / 22 h; the
   rule-warning titles of the A/B test: Part 32 "Never Turn On The Basement Light" 11 / 12 h, Part 33 "When The Midnight Song
