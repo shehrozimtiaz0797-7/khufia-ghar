@@ -199,6 +199,17 @@
   .tot.rev .v{color:#7ff0bf;font-size:34px}
   .tot .k small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
   @media (max-width:980px){.tot.rev{grid-column:1/-1}}
+  /* ---- 27 Dec: Empire Maps LIVE ---- */
+  .lv{border:1px solid rgba(255,80,80,.32);border-radius:18px;background:linear-gradient(160deg,rgba(120,24,34,.28),rgba(16,19,29,.9) 60%);padding:16px 18px;margin-bottom:22px}
+  .lv h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px;margin:0 0 12px}
+  .lv .st{font-size:11px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+  .lv .st.on{background:#e5383b;color:#fff}
+  .lv .g{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .lv .b{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .lv .b b{display:block;font-family:"JetBrains Mono",monospace;font-size:21px}.lv .b span{font-size:11.5px;color:var(--muted)}
+  .lv .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 2px;border-top:1px solid var(--line);font-size:12.5px;color:inherit;text-decoration:none}
+  .lv .row2:first-child{border-top:0}.lv .row2 small{color:var(--muted)}.lv .hist{margin-top:10px}.lv .note{font-size:11.5px;color:var(--dim);margin-top:8px}
+  @media (max-width:980px){.lv .g{grid-template-columns:repeat(3,1fr)}}@media (max-width:420px){.lv .g{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -225,6 +236,16 @@
       <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 5 accounts</div></div><span class="p" id="pIG"></span></div>
       <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 5 accounts</div></div><span class="p" id="pTT"></span></div>
     </div></section>
+
+  <section class="lv"><h3>🔴 Empire Maps LIVE <span class="st" id="lvSt">loading…</span></h3>
+    <div class="g">
+      <div class="b"><b id="lvNow">—</b><span>Watching now</span></div>
+      <div class="b"><b id="lvViews">—</b><span>Total live views</span></div>
+      <div class="b"><b id="lvMin">—</b><span>Watch time (estimate)</span></div>
+      <div class="b"><b id="lvPeak">—</b><span>Most watching at once</span></div>
+      <div class="b"><b id="lvLikes">—</b><span>Likes</span></div>
+      <div class="b"><b id="lvHrs">—</b><span>Hours live</span></div>
+    </div><div class="hist" id="lvList"></div><div class="note" id="lvNote"></div></section>
 
   <h2 class="sech">Channels · YouTube · Instagram · Facebook · TikTok <small id="soc-ago"></small></h2>
   <section id="cards"></section>
@@ -300,6 +321,17 @@ function buildCards(){
   </article><div class="soc" id="soc-${c.key}"><div class="empty">loading…</div></div></div></div>`).join("");
 }
 
+// 27 Dec (owner: "dashboard empire map ka live ka b add karo ... sepaete section banao"): stats.json "live" (every 5 min) + social.json watch.empire.live (YouTube's own, 2-3 days later)
+function dur(m){ return m >= 60 ? (m / 60).toFixed(m >= 600 ? 0 : 1) + " h" : Math.round(m) + " min"; }
+function renderLive(l){
+  const $ = id => document.getElementById(id), S = (l && l.streams) || [], on = S.find(x => !x.end), sum = k => S.reduce((a, x) => a + (x[k] || 0), 0);
+  const len = x => Math.max(0, ((x.end ? Date.parse(x.end) : Date.now()) - Date.parse(x.start)) / 60000);
+  $("lvSt").textContent = on ? "LIVE NOW · " + dur(len(on)) : S.length ? "Off now · last live " + ago(S[0].end) : "No live yet"; $("lvSt").classList.toggle("on", !!on);
+  $("lvNow").textContent = on ? fmt(on.now) : "0"; $("lvViews").textContent = fmt(sum("views")); $("lvLikes").textContent = fmt(sum("likes"));
+  $("lvMin").textContent = dur(sum("minutes")); $("lvPeak").textContent = fmt(Math.max(0, ...S.map(x => x.peak || 0))); $("lvHrs").textContent = (S.reduce((a, x) => a + len(x), 0) / 60).toFixed(1);
+  $("lvList").innerHTML = S.slice(0, 7).map(x => `<a class="row2" href="https://youtu.be/${x.id}" target="_blank"><div>${new Date(x.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" })}, ${liveAt(x.start)} <small>· ${dur(len(x))}${x.end ? "" : " so far"}${x.end && !x.public ? " · replay not public!" : ""}</small></div><div>${fmt(x.views)} views · ${dur(x.minutes)} · max ${fmt(x.peak)} · ${fmt(x.likes)} likes</div></a>`).join("");
+  const w = SOC && SOC.watch && SOC.watch.empire; $("lvNote").textContent = w && w.live ? `YouTube's own live watch time so far: ${dur(w.live)} (2-3 days behind).` : S.length ? "Watch time is our estimate from the number of people watching; YouTube's own number comes 2-3 days later." : "The numbers start here about 5 minutes after the first live begins.";
+}
 let SOC = null, LAST_ST = null;
 // every Facebook Page / Instagram account in social.json: Empire at the top level, Nobody + Stick under "others"
 function socList(so){
@@ -360,6 +392,7 @@ function render(st){
   document.getElementById("tCom").textContent = fmt(tc) + " comments";
   const dtot = Object.keys(cur).reduce((a,k)=> a + (base[k] != null ? (cur[k]||0) - base[k] : 0), 0);
   const el = document.getElementById("tViewsD"); el.textContent = dtot > 0 ? `+${fmt(dtot)} since this morning` : "YouTube + Facebook + Instagram + TikTok"; el.classList.toggle("up", dtot>0);
+  renderLive(st.live);
   updAgo(st.updated);
 }
 let lastUpd = null;
