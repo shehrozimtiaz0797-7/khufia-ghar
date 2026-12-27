@@ -239,7 +239,7 @@
 
   <section class="lv"><h3>🔴 Empire Maps LIVE <span class="st" id="lvSt">loading…</span></h3>
     <div class="g">
-      <div class="b"><b id="lvNow">—</b><span>Watching now</span></div>
+      <div class="b"><b id="lvNow">—</b><span>Watching now<span id="lvAt"></span></span></div>
       <div class="b"><b id="lvViews">—</b><span>Total live views</span></div>
       <div class="b"><b id="lvMin">—</b><span>Watch time (estimate)</span></div>
       <div class="b"><b id="lvPeak">—</b><span>Most watching at once</span></div>
@@ -466,7 +466,27 @@ async function load(){
 }
 buildCards(); load();
 for (const ev of ["visibilitychange","pageshow","online"]) (ev === "visibilitychange" ? document : window).addEventListener(ev, () => { if (!document.hidden) load(); });  // phones pause hidden pages: reload the numbers on return
-setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes every 5 min, Facebook/Instagram every 15 min)
+// 28 Dec (owner: "real time sab show hona chaye"): fast numbers from YouTube about once a minute (now.js in empire-maps-pipeline, branch "now")
+let NOWD = null;
+const nowAge = () => NOWD ? (Date.now() - Date.parse(NOWD.at)) / 1000 : 1e9;
+function applyNow(st){
+  if (!NOWD || nowAge() > 900) return;
+  const up = (d, k) => { if (!d) return; const c = (NOWD.ch || {})[k];
+    if (c) { d.views = Math.max(d.views || 0, c.views || 0); if (c.subscribers) d.subscribers = c.subscribers; d.videos = Math.max(d.videos || 0, c.videos || 0); }
+    (d.latest || []).forEach(v => { const q = (NOWD.vid || {})[v.id]; if (q) { v.views = Math.max(v.views || 0, q[0]); v.likes = Math.max(v.likes || 0, q[1]); } }); };
+  up(st, "empire"); up(st.nobody, "nobody"); up(st.stick, "stick"); up(BLOCKY, "blocky"); up(WYS, "wys");
+  ((st.live && st.live.streams) || []).forEach(x => { const q = (NOWD.streams || {})[x.id]; if (!q || x.end) return; x.now = q.now; x.peak = Math.max(x.peak || 0, q.peak || 0); x.views = Math.max(x.views || 0, q.views || 0); x.likes = Math.max(x.likes || 0, q.likes || 0); });
+  if (Date.parse(NOWD.at) > Date.parse(st.updated)) st.updated = NOWD.at;
+}
+const render0 = render;
+render = function(st){ applyNow(st); render0(st); showAt(); };
+function showAt(){ const a = nowAge(); document.getElementById("lvAt").textContent = a > 900 ? "" : " · " + (a < 75 ? "just now" : Math.round(a / 60) + " min ago"); }
+async function loadNow(){
+  try { const r = await fetch(URL_STATS.replace("/stats/stats.json", "/now/now.json") + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { const d = await r.json(); if (!NOWD || Date.parse(d.at) > Date.parse(NOWD.at)) { NOWD = d; if (LAST_ST) render(LAST_ST); } } } catch (e) {}
+}
+loadNow(); setInterval(loadNow, 20 * 1000); setInterval(showAt, 10 * 1000);
+setInterval(load, 30 * 1000);  // 28 Dec: likes, new videos and the live signal every 10 min, Facebook/Instagram slower
 setInterval(() => updAgo(), 15 * 1000);
 function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
 tick(); setInterval(tick, 20 * 1000);
