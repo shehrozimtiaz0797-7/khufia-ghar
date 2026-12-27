@@ -172,7 +172,12 @@ for i, st in enumerate(stories):
             if not msgs: g["scene"], g["event"] = "room", "none"
             else: g["phone"] = {"from": str(ph.get("from", "Unknown"))[:18], "msgs": msgs[-5:]}
         segs.append(g)
-    title = re.sub(r"\s+", " ", st["title"]).strip()[:58]
+    title = re.sub(r"\s+", " ", st["title"]).strip()
+    if len(title) > 58:   # 27 Dec: a cut at 58 letters published "...room at the end of th"; cut at a word and drop a dangling small word
+        title = title[:59].rsplit(" ", 1)[0]
+        while title.split()[-1].lower().strip(",.:;") in ("the", "a", "an", "of", "at", "in", "on", "to", "and", "or", "your", "with", "for", "from"):
+            title = title.rsplit(" ", 1)[0]
+        title = title.rstrip(",.:;-")
     story = {"title": f"{title} 😨 #shorts", "summary": st.get("summary", ""),
              "description": f"{st.get('summary', '')}\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\n"
                             "This story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
