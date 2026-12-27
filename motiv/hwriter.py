@@ -79,7 +79,14 @@ HOT = ["a text from someone who is dead", "a voice that copies someone you love"
        # GO BACK TO SLEEP"). Original rule themes in that spirit:
        "the note taped inside your new closet says never open it after the hallway light turns off",
        "the babysitting rules say never answer if the kids call you from the attic",
-       "if the TV ever turns on by itself at 3 AM, do not look at what it shows"]
+       "if the TV ever turns on by itself at 3 AM, do not look at what it shows",
+       # 27 Dec trend research (YouTube Shorts since 20 Dec, by views): "TOWN RULES: Dont get in the CAR... Part 1" 915K,
+       # "In this town, every child is taught one rule" 118K, "Rule #21: ... Count Hers" 100K, "Break a Rule, You Die" 233K.
+       # A town with one strange rule, and a list of rules where ONE line is fake, work best. Original themes:
+       "in your small town every child learns one rule: never get into a car that stops without its headlights on",
+       "the night guard's checklist has nine rules, but he only wrote eight, and you do not know which one is fake",
+       "in your town, when the church bell rings thirteen times, everyone must be inside and silent until morning",
+       "the new neighbor's welcome note lists house rules for your own house"]
 # 23 Dec: views of the Mom-double stories fell (Part 20 327, 21 239, 22 only 80 in 10 h) after 8 Mom stories in a row.
 # Keep at most ONE Mom story per day and only every other day; give the other family members / places a turn.
 MOM = ["Mom calls your name from the kitchen, but she just texted she is still at work",
@@ -128,10 +135,9 @@ Each story is ONE Short of 24-32 seconds, second person ("you"), simple English,
 - No gore, no weapons, no violence against people, no self-harm, nothing sexual. Supernatural suspense for 13+.
 - Each segment picks ONE scene and ONE event from this list (use 3 to 5 different scenes per story, events must match the scene):
 {json.dumps(SCENES, indent=1)}
-- Titles (24 Dec A/B test: our "POV:" titles fell from 700-940 to 30-200 views while the top horror Shorts this week use
-  rule-warning titles): stories 1 and 3 get a rule-warning title that starts with "Never" or "If Your ... Ever ...", ending
-  with a short command in CAPITALS, e.g. "If The Hallway Light Ever Blinks… DON'T LOOK UP". Stories 2 and 4 keep a "POV:" title.
-  The title must match what really happens in that story.
+- Titles: every story gets a "POV:" title in the second person, e.g. "POV: The peephole in your new apartment" (27 Dec: the
+  25-26 Dec A/B test ended; POV titles had 150-406 views, rule-warning and plain titles 1-78 at the same age). A rule may be
+  inside the POV title ("POV: Never ignore Dad's bedtime rule"). The title must match what really happens in that story.
 - No Mom stories (that series is finished); use other people (Dad, grandma, a sister, a best friend, a teacher, a neighbor, a stranger).
 - Do not reuse these recent titles or their ideas: {json.dumps(recent)}
 Return JSON: {{"stories": [{{"title": "curiosity title under 55 chars in the style asked above, no emojis", "summary": "one sentence",
