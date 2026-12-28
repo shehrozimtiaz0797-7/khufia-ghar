@@ -86,7 +86,14 @@ HOT = ["a text from someone who is dead", "a voice that copies someone you love"
        "in your small town every child learns one rule: never get into a car that stops without its headlights on",
        "the night guard's checklist has nine rules, but he only wrote eight, and you do not know which one is fake",
        "in your town, when the church bell rings thirteen times, everyone must be inside and silent until morning",
-       "the new neighbor's welcome note lists house rules for your own house"]
+       "the new neighbor's welcome note lists house rules for your own house",
+       # 28 Dec trend research (YouTube Shorts since 21 Dec, by views): "Never Answer an Unknown Caller at Night" 9.9K, Filipino folk
+       # warning "Tabi-Tabi Po" 10.5K, a woman crying by the river 1.3K, our competitor note: a phone notice that cannot be true
+       # (Fake Text Horror ~5x its usual). Original themes in that spirit (no named legends, no copied scripts):
+       "an unknown number calls every night at 2:13 AM, and tonight the voicemail is in your own voice",
+       "your grandmother told you to always say excuse me when you walk past the old tree at night; tonight you forgot",
+       "you were sick in bed all day, but your phone says 9,412 steps today and the route goes round and round your bed",
+       "on the walk home you hear someone crying by the river, and the crying only moves when you stop walking"]
 # 23 Dec: views of the Mom-double stories fell (Part 20 327, 21 239, 22 only 80 in 10 h) after 8 Mom stories in a row.
 # Keep at most ONE Mom story per day and only every other day; give the other family members / places a turn.
 MOM = ["Mom calls your name from the kitchen, but she just texted she is still at work",
