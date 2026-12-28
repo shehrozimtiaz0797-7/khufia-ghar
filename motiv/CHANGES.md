@@ -1,5 +1,14 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-28 (19:30 MY) Growth task
+- Numbers (stats 11:07 UTC): 11,872 channel views (27 Dec 11,540, +332), 15 subs (+0). POV titles still lead: Part 31 peephole 406 / 70 h,
+  Part 29 mirror 266, Part 36 POV Dad 202 / 36 h; Part 39 New Year 30 / 22 h, Part 40 POV woods 30 / 12 h, Part 41 hotel 3 / 10 h,
+  Part 42 Christmas Eve footsteps 16 / 8 h. Plain titles Parts 37-38: 3 and 11 at 34-36 h.
+- No nlh-daily run by 11:14 UTC (eighth day): dispatched by hand (count 4) at 11:15 UTC.
+- hwriter.py HOT: 4 original themes from today's trends (unknown caller at night 9.9K, Filipino folk warning 10.5K, river crying,
+  competitor note on impossible phone notices): 2:13 AM voicemail in your own voice, say excuse me at the old tree, 9,412 steps
+  round your bed, the crying that moves only when you stop.
+
 ## 2026-12-27 (19:40 MY) Growth task
 - Numbers (stats 11:13 UTC): 11,540 channel views (26 Dec 11,072, +468), 15 subs (+0). Part 31 POV peephole 406 / 46 h, Part 36
   "POV: Never ignore Dad's bedtime rule" 150 / 12 h; rule-warning titles Parts 32-35 42-78 at 22-36 h; plain titles Part 37 "Grandpa
