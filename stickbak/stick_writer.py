@@ -60,10 +60,10 @@ def call(prompt):
             try:
                 body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"}}
                 req = urllib.request.Request(f"{API}/models/{m}:generateContent?key={KEY}", json.dumps(body).encode(), {"Content-Type": "application/json"})
-                return json.load(urllib.request.urlopen(req, timeout=240))["candidates"][0]["content"]["parts"][0]["text"]
+                return json.load(urllib.request.urlopen(req, timeout=150))["candidates"][0]["content"]["parts"][0]["text"]
             except urllib.error.HTTPError as e:
                 print(m, e.code, e.read().decode()[:200])
-                if e.code == 404: break
+                if e.code in (404, 429): break  # not there, or no quota: next model
                 time.sleep(15 * (t + 1))
             except Exception as e:
                 print(m, e); time.sleep(10)
@@ -147,9 +147,24 @@ Do not reuse these recent titles: {json.dumps(recent)}
 Title: catchy, true to the skit, under 60 chars, 1-2 emojis at the end, no hashtags.
 Format example (shortened): {json.dumps(example, ensure_ascii=False)}
 Return JSON: {{"skits": [{{"title": "...", "slug": "short-kebab-id", "topic": "...", "tags": ["5-10 tags"], "lines": [...]}}]}}"""
-data = json.loads(re.sub(r"^```(json)?|```$", "", call(prompt).strip()))
+def skits_of(text):
+    """The skits, however Gemini wraps them: {"skits": [...]}, [{"skits": [...]}] or a bare [...]."""
+    d = json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+    if isinstance(d, list) and d and isinstance(d[0], dict) and "skits" in d[0]: d = d[0]
+    if isinstance(d, dict): d = d.get("skits", [])
+    return [s for s in d if isinstance(s, dict) and s.get("lines")] if isinstance(d, list) else []
+
+
+skits = []
+for k in range(3):
+    try:
+        skits = skits_of(call(prompt))
+    except ValueError as e:
+        print("bad answer:", e)
+    if skits: break
+if not skits: raise SystemExit("no usable skits from Gemini")
 n = 0
-for slot, scene, sk in zip(missing, scenes, data.get("skits", [])):
+for slot, scene, sk in zip(missing, scenes, skits):
     try:
         spec = fix(sk, slot, scene, ids)
     except Exception as e:
