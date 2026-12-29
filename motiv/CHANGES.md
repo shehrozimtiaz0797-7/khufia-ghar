@@ -1,5 +1,16 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-29 (19:30 MY) Growth task
+- Numbers (stats 11:11 UTC): 12,028 channel views (28 Dec 11,872, +156), 15 subs (+0). Weak day: Part 43 basement 16 / 22 h,
+  Part 44 Floor 13 8 / 12 h, Part 45 man in the hat 7 / 10 h, Part 46 voice under the bed 4 / 8 h. Best of the week still
+  Part 36 "POV: Never ignore Dad's bedtime rule" 219 / 60 h and Part 42 Christmas Eve footsteps 62 / 32 h.
+- No nlh-daily run by 11:14 UTC (ninth day): dispatched by hand (count 4). It failed in "Voices" (Edge voice service closed the
+  connection, close code 1006, temporary); dispatched again after this commit.
+- hwriter.py HOT: 5 original themes from today's trends ("POV: You're the Only One Who Left No Footprints" 697K, Malayalam
+  "never shine a torch into this well at night" 2.1M, "POV: You Have 3 Seconds To Answer Her" 151K, snow trending, competitor
+  note on a desk / device that puts a second person in your room): footprints that stop under your window, the old well,
+  the hotel complaint from room 12, three seconds to answer on the porch, the smart speaker says goodnight to two people.
+
 ## 2026-12-28 (19:30 MY) Growth task
 - Numbers (stats 11:07 UTC): 11,872 channel views (27 Dec 11,540, +332), 15 subs (+0). POV titles still lead: Part 31 peephole 406 / 70 h,
   Part 29 mirror 266, Part 36 POV Dad 202 / 36 h; Part 39 New Year 30 / 22 h, Part 40 POV woods 30 / 12 h, Part 41 hotel 3 / 10 h,

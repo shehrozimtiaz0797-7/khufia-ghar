@@ -93,7 +93,16 @@ HOT = ["a text from someone who is dead", "a voice that copies someone you love"
        "an unknown number calls every night at 2:13 AM, and tonight the voicemail is in your own voice",
        "your grandmother told you to always say excuse me when you walk past the old tree at night; tonight you forgot",
        "you were sick in bed all day, but your phone says 9,412 steps today and the route goes round and round your bed",
-       "on the walk home you hear someone crying by the river, and the crying only moves when you stop walking"]
+       "on the walk home you hear someone crying by the river, and the crying only moves when you stop walking",
+       # 29 Dec trend research (YouTube Shorts since 22 Dec, by views): "POV: You're the Only One Who Left No Footprints" 697K,
+       # Malayalam "never shine a torch into this well at night" 2.1M, Arabic "don't sleep on my pillow" 2.9M, "POV: You Have
+       # 3 Seconds To Answer Her" 151K; snow is trending (Japan snow, winter storms); competitor note 29 Dec: a neutral desk or
+       # device states a fact that puts a second person in YOUR room. Original themes in that spirit (no copied scripts):
+       "fresh snow fell all night, and one line of footprints comes out of the woods and stops under your window, none go back",
+       "your grandfather said never shine a light down the old well after dark; tonight your torch slips from your hand",
+       "night clerk of an empty hotel: the phone rings with a noise complaint about room 12, from room 12, and its only key hangs behind you",
+       "a stranger on your porch asks you one question, and you have three seconds to answer before the porch light goes out",
+       "the smart speaker in your bedroom says goodnight to two people, and you live alone"]
 # 23 Dec: views of the Mom-double stories fell (Part 20 327, 21 239, 22 only 80 in 10 h) after 8 Mom stories in a row.
 # Keep at most ONE Mom story per day and only every other day; give the other family members / places a turn.
 MOM = ["Mom calls your name from the kitchen, but she just texted she is still at work",
