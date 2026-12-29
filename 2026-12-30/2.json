@@ -1,0 +1,168 @@
+{
+ "id": "2026-12-30-coffee-shop-closed-early",
+ "slot": 1,
+ "topic": "When your favorite coffee shop closes early",
+ "title": "The Coffee Shop Closed Way Too Early ☕😴 #shorts",
+ "description": "The Coffee Shop Closed Way Too Early ☕😴 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #coffeeaddiction #officelife",
+ "tags": [
+  "coffee addiction",
+  "office life",
+  "tired",
+  "relatable",
+  "work humor",
+  "stickman",
+  "stickman comedy",
+  "funny",
+  "shorts",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "office",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#5c7cfa",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-EricNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#ff4d5e",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "Code red! Our *coffee* place closed!",
+    "face": "shock",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "boom",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "At noon? My *brain* just crashed!",
+    "face": "scared",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sweat"
+   },
+   {
+    "who": "a",
+    "say": "A note is on their *door*!",
+    "face": "sad",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "Does it say when they *reopen*?",
+    "face": "think",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?"
+   },
+   {
+    "who": "a",
+    "say": "It says they went to *sleep*.",
+    "face": "normal",
+    "pose": "shrug",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "I need caffeine to *work* today!",
+    "face": "angry",
+    "pose": "up",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "anger"
+   },
+   {
+    "who": "a",
+    "say": "We still have the *breakroom* pot.",
+    "face": "think",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "That machine pours *brown* chalk water!",
+    "face": "angry",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "Wait, the barista just *walked* in!",
+    "face": "shock",
+    "pose": "point",
+    "shot": "wide",
+    "pause": 0.2,
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "happy"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Did she bring our *orders*?!",
+    "face": "happy",
+    "pose": "wave",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "sparkle"
+   },
+   {
+    "who": "a",
+    "say": "No, she wants our office *couch*!",
+    "face": "think",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "She closed early to *nap* here?!",
+    "face": "shock",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "boing",
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

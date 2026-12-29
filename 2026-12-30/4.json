@@ -1,0 +1,163 @@
+{
+ "id": "2026-12-30-fold-fitted-sheet",
+ "slot": 3,
+ "topic": "Trying to fold a fitted bed sheet",
+ "title": "We Tried To Fold A Fitted Sheet 🛏️🌀 #shorts",
+ "description": "We Tried To Fold A Fitted Sheet 🛏️🌀 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #fittedsheet #impossiblechore",
+ "tags": [
+  "fitted sheet",
+  "impossible chore",
+  "laundry",
+  "store chaos",
+  "funny",
+  "stickman",
+  "stickman comedy",
+  "shorts",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "store",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#f08c00",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#ae3ec9",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-EricNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "You *unfolded* the store display sheet?!",
+    "face": "shock",
+    "pose": "point",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "boom",
+    "react": {
+     "b": {
+      "face": "scared"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "I just wanted to *test* it!",
+    "face": "scared",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "sweat"
+   },
+   {
+    "who": "a",
+    "say": "We must *fold* it before leaving!",
+    "face": "angry",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "Just match all *four* elastic corners.",
+    "face": "think",
+    "pose": "think",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "This sheet has zero *straight* edges!",
+    "face": "sad",
+    "pose": "facepalm",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "Tuck this corner into that *pocket*!",
+    "face": "happy",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "whoosh"
+   },
+   {
+    "who": "a",
+    "say": "Now it looks like a giant *cabbage*!",
+    "face": "angry",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "anger"
+   },
+   {
+    "who": "b",
+    "say": "Roll it into a smooth *ball*!",
+    "face": "smug",
+    "pose": "wave",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "Help, my head is *stuck* inside!",
+    "face": "scared",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "sweat",
+    "sfx": "boing"
+   },
+   {
+    "who": "b",
+    "say": "Shh! The store *manager* walked over!",
+    "face": "shock",
+    "pose": "idle",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "Is he *mad* about the sheet?",
+    "face": "sad",
+    "pose": "think",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?"
+   },
+   {
+    "who": "b",
+    "say": "No, he wants folding *lessons* immediately!",
+    "face": "happy",
+    "pose": "shrug",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "ding",
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

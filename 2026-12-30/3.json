@@ -1,0 +1,169 @@
+{
+ "id": "2026-12-30-flying-homework-wind",
+ "slot": 2,
+ "topic": "Chasing after flying papers in strong wind",
+ "title": "Wind Blew My Homework Out The Window 💨📄 #shorts",
+ "description": "Wind Blew My Homework Out The Window 💨📄 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #schoollife #homework",
+ "tags": [
+  "school life",
+  "homework",
+  "classroom chaos",
+  "wind storm",
+  "funny",
+  "stickman",
+  "stickman comedy",
+  "shorts",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "classroom",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#0ca678",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-US-ChristopherNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#5c7cfa",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-IN-PrabhatNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "Why did you *open* that window?!",
+    "face": "shock",
+    "pose": "up",
+    "shot": "wide",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "whoosh",
+    "react": {
+     "b": {
+      "face": "scared"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "I just needed some fresh *air*!",
+    "face": "scared",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "sweat"
+   },
+   {
+    "who": "a",
+    "say": "My entire *history* report is flying!",
+    "face": "scared",
+    "pose": "wave",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "whoosh"
+   },
+   {
+    "who": "b",
+    "say": "Duck! That *essay* has sharp corners!",
+    "face": "shock",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "Quick, *trap* page five right now!",
+    "face": "angry",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "b": {
+      "face": "think"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "I *caught* a sheet with teeth!",
+    "face": "happy",
+    "pose": "idle",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sparkle",
+    "sfx": "ding"
+   },
+   {
+    "who": "a",
+    "say": "Gross, that was my *lunch* napkin!",
+    "face": "angry",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "There goes the *last* floating page!",
+    "face": "shock",
+    "pose": "point",
+    "shot": "wide",
+    "pause": 0.2,
+    "sfx": "whoosh"
+   },
+   {
+    "who": "a",
+    "say": "Dive across the *desk* for it!",
+    "face": "scared",
+    "pose": "up",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "b",
+    "say": "I got it! Read the *writing*!",
+    "face": "happy",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "pop"
+   },
+   {
+    "who": "a",
+    "say": "It already has a red *check*!",
+    "face": "think",
+    "pose": "think",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "?"
+   },
+   {
+    "who": "b",
+    "say": "The wind gave you an *A*?!",
+    "face": "shock",
+    "pose": "shrug",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "boing",
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}

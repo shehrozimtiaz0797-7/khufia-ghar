@@ -1,0 +1,178 @@
+{
+ "id": "2026-12-30-fake-laugh-joke",
+ "slot": 0,
+ "topic": "Pretending to laugh at a bad joke",
+ "title": "Laughing At My Friend's Terrible Joke 😬😂 #shorts",
+ "description": "Laughing At My Friend's Terrible Joke 😬😂 #shorts\n\nOriginal stickman comedy. New skits every day on Stick Happens. Subscribe so you don't miss tomorrow's one!\n\n#shorts #stickman #comedy #badjokes #awkwardhumor",
+ "tags": [
+  "bad jokes",
+  "awkward humor",
+  "friends",
+  "relatable comedy",
+  "stickman",
+  "stickman comedy",
+  "funny",
+  "shorts",
+  "comedy"
+ ],
+ "skit": {
+  "scene": "plain",
+  "end_shot": "wide",
+  "tail": 1.4,
+  "lead": 0.3,
+  "cast": {
+   "a": {
+    "outfit": "casual",
+    "shirt": "#ff4d5e",
+    "pants": "#2b2b3a",
+    "x": 330,
+    "voice": {
+     "free": "en-GB-OliverNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   },
+   "b": {
+    "outfit": "casual",
+    "shirt": "#0ca678",
+    "pants": "#3b3b4f",
+    "x": 750,
+    "voice": {
+     "free": "en-US-AriaNeural",
+     "rate": "-2%",
+     "pitch": "+0Hz"
+    }
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "say": "Hear my *funniest* joke right now!",
+    "face": "smug",
+    "pose": "point",
+    "shot": "wide",
+    "pause": 0.2,
+    "sfx": "pop",
+    "react": {
+     "b": {
+      "face": "normal"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Fine, make me *laugh* quickly.",
+    "face": "normal",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "What has *wheels* and flies? Trash!",
+    "face": "happy",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "sfx": "drum",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Haha! That is *so* clever!",
+    "face": "happy",
+    "pose": "wave",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "sweat"
+   },
+   {
+    "who": "a",
+    "say": "Wait, why are you *sweating*?",
+    "face": "think",
+    "pose": "think",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "?"
+   },
+   {
+    "who": "b",
+    "say": "Pure joy, I *promise*! Ha ha!",
+    "face": "happy",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "ding"
+   },
+   {
+    "who": "a",
+    "say": "Your *teeth* are grinding loudly.",
+    "face": "normal",
+    "pose": "point",
+    "shot": "medium",
+    "pause": 0.2,
+    "react": {
+     "b": {
+      "face": "scared"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "I am totally *loving* this comedy!",
+    "face": "scared",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "sweat"
+   },
+   {
+    "who": "a",
+    "say": "Are you *pretending* right now?",
+    "face": "angry",
+    "pose": "hips",
+    "shot": "medium",
+    "pause": 0.2,
+    "mark": "anger"
+   },
+   {
+    "who": "b",
+    "say": "I *laughed* for five whole minutes!",
+    "face": "sad",
+    "pose": "facepalm",
+    "shot": "close",
+    "pause": 0.2
+   },
+   {
+    "who": "a",
+    "say": "That was only the *first* sentence.",
+    "face": "normal",
+    "pose": "shrug",
+    "shot": "medium",
+    "pause": 0.2,
+    "sfx": "tick",
+    "react": {
+     "b": {
+      "face": "shock"
+     }
+    }
+   },
+   {
+    "who": "b",
+    "say": "Oh no, there is *more*?!",
+    "face": "shock",
+    "pose": "up",
+    "shot": "close",
+    "pause": 0.2,
+    "mark": "!",
+    "sfx": "boom",
+    "shake": true,
+    "after_sfx": "drum"
+   }
+  ]
+ }
+}
