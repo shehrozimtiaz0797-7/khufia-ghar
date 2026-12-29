@@ -6,6 +6,8 @@
   Part 36 "POV: Never ignore Dad's bedtime rule" 219 / 60 h and Part 42 Christmas Eve footsteps 62 / 32 h.
 - No nlh-daily run by 11:14 UTC (ninth day): dispatched by hand (count 4). It failed in "Voices" (Edge voice service closed the
   connection, close code 1006, temporary); dispatched again after this commit.
+  Second dispatch failed the same way. A fix of 11:31 UTC (343f7d0, voice step survives a voice that is off) and its run made
+  Parts 47-50: Part 47 public 13:00 UTC on time, 48-50 at 23:00 / 01:00 / 03:00 UTC.
 - hwriter.py HOT: 5 original themes from today's trends ("POV: You're the Only One Who Left No Footprints" 697K, Malayalam
   "never shine a torch into this well at night" 2.1M, "POV: You Have 3 Seconds To Answer Her" 151K, snow trending, competitor
   note on a desk / device that puts a second person in your room): footprints that stop under your window, the old well,
