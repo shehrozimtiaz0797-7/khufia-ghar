@@ -28,7 +28,17 @@ TOPICS = ["morning alarm battles", "group chat chaos", "online class mute fails"
 
 
 def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "stick-backup"}), timeout=60).read().decode()
+    # 29 Dec 2026: without a login GitHub allows only 60 calls an hour per machine address, shared with strangers ("403 rate limit exceeded")
+    h = {"User-Agent": "stick-backup"}
+    if url.startswith("https://api.github.com/") and os.environ.get("GH_TOKEN"): h["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+    for k in range(4):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60).read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code == 404 or k == 3: raise
+        except OSError:
+            if k == 3: raise
+        time.sleep(15 * (k + 1))
 
 
 def have_slots():
