@@ -23,6 +23,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DAY_IN: ${{ inputs.day }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           D=${DAY_IN:-$(date -u -d tomorrow +%F)}
           python3 stickbak/stick_writer.py "$D" "/tmp/bk/$D"
