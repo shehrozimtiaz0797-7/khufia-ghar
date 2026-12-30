@@ -1,0 +1,64 @@
+name: Nobody Leaves - night cameras
+# Owner 31 Dec 2026: "hn thek hai chala do asy he style" + "no body and blocky par b aj sari new style ki lagy videos". The only style of this channel now.
+# Needs nobody: takes the next checked items (nightcam/items, "ok": true), fills the free slots (7 AM, 9 AM, 11 AM, 9 PM Malaysia) of the next 38 hours, renders, uploads (scheduled).
+# dry = only render to branch nc-<id> (to look at a new item).
+on:
+  schedule: [{cron: "7 5 * * *"}, {cron: "53 15 * * *"}]
+  workflow_dispatch:
+    inputs:
+      most: {description: "how many at most", default: "4"}
+      item: {description: "only these ids (comma list); needed with dry", default: ""}
+      dry: {description: "true = render only, upload nothing", default: "true"}
+permissions: {contents: write}
+concurrency: {group: "nightcam-${{ inputs.dry == 'true' && github.run_id || 'live' }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {todo: "${{ steps.p.outputs.todo }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - id: p
+        env: {MOST: "${{ inputs.most }}", ITEM: "${{ inputs.item }}", DRY: "${{ inputs.dry }}"}
+        run: |
+          git fetch -q --depth 1 origin nlh-out; git show FETCH_HEAD:history.json > history.json
+          X=$(python3 nightcam/tools.py plan "${MOST:-4}" "$ITEM" "$DRY"); echo "$X"; echo "todo=$X" >> $GITHUB_OUTPUT
+  make:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {x: "${{ fromJSON(needs.plan.outputs.todo) }}"}}
+    env: {ID: "${{ matrix.x.item }}", AT: "${{ matrix.x.at }}", KK: "${{ matrix.x.k }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Tools
+        run: |
+          for i in 1 2 3; do timeout 120 sudo apt-get update -qq || true; timeout 300 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 > /dev/null && break; sleep 8; done
+          pip install -q edge-tts numpy opencv-python-headless pillow; pip install -q bpy==5.3.1 || pip install -q --extra-index-url https://download.blender.org/pypi/ bpy
+          mkdir -p ~/.fonts; curl -fsSL --retry 6 --retry-all-errors -o ~/.fonts/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf
+      - name: Make the film
+        run: |
+          I=nightcam/items/$ID.json; python nightcam/tools.py voice $I vo; mkdir -p pl out
+          python nightcam/tools.py plates $I | while read r s; do python nightcam/cam.py $r base 12 720 pl/$r$s.png $s < /dev/null > log.txt 2>&1 || tail -3 log.txt; done; python nightcam/cam.py desk mask 8 720 pl/deskmask.png 0 > /dev/null 2>&1; ls pl
+          F="python nightcam/film.py $I pl vo out"; N=$($F info | cut -d' ' -f1); $F sound; $F st; seq 0 60 $((N-1)) | xargs -P4 -I{} sh -c "$F part {} \$(({}+60)) > /dev/null"
+          cd out; ls p*.mp4 | sort | sed "s/^/file /" > l.txt; L=$(ffmpeg -hide_banner -i mix.wav -af ebur128 -f null - 2>&1 | grep "I:" | tail -1 | grep -oE "\-?[0-9.]+" | head -1); G=$(python3 -c "print(round(max(-6,min(12,-13.7-($L))),2))"); echo "loudness $L gain $G"
+          ffmpeg -v error -y -f concat -i l.txt -i mix.wav -af "aresample=192000,volume=${G}dB,alimiter=limit=0.82:level=false:attack=2:release=60,aresample=48000" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4; ffprobe -v error -show_entries format=duration,size -of csv=p=0 final.mp4
+      - name: Keep on branch nc/<id>
+        run: |
+          python nightcam/tools.py story nightcam/items/$ID.json st.json; mkdir pub && cp out/final.mp4 out/sheet.jpg pub/ && cp st.json pub/story.json && cd pub && git init -q -b "nc/$ID" && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$ID"
+          for i in 1 2 3 4; do git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "nc/$ID" && break; sleep 10; done
+      - name: Upload (scheduled) and history
+        if: matrix.x.at != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          NL_YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+        run: |
+          python nobody/upload.py out/final.mp4 st.json "$AT"; V=$(cat out/final.mp4.id); python nightcam/tools.py done "$ID" "$V" "$AT" > one.json; cat one.json
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6; do rm -rf /tmp/h; git clone -q --depth 1 -b nlh-out "$U" /tmp/h; python3 -c "import json;p='/tmp/h/history.json';h=json.load(open(p));o=json.load(open('one.json'));h=[x for x in h if x.get('id')!=o['id']]+[o];json.dump(h,open(p,'w'),indent=1)"; (cd /tmp/h && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "$ID" && git push -q origin nlh-out) && break; sleep $((RANDOM % 9 + 3)); done

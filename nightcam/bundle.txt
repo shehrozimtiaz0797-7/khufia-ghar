@@ -1,0 +1,660 @@
+Nobody Leaves items, to be split in single files (nightcam/items/<id>.json)
+=== nc-doll-shop.json
+{
+ "id": "nc-doll-shop",
+ "n": 4,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The Dolls In This Shop Must Face The Wall 😨 #shorts",
+ "hook": "Every night the dolls must face the wall. Tonight one of them left her place.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "mannequin horror",
+  "creepy dolls"
+ ],
+ "place": "SHOP WATCH",
+ "clock": "01:58",
+ "cams": [
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "BACK HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "WATCH ME",
+  "PILLAR",
+  "WALL",
+  "LEFT",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "I watch a clothes shop at night. The dolls watch me."
+  },
+  {
+   "text": "Camera one. The garage. Look behind the pillar."
+  },
+  {
+   "text": "Camera two. The hallway. All doors were closed."
+  },
+  {
+   "text": "Camera three. The shop. The dolls must face the wall."
+  },
+  {
+   "text": "One of them left her place."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. And it is empty."
+  }
+ ]
+}
+=== nc-empty-school.json
+{
+ "id": "nc-empty-school",
+ "n": 2,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The School Is Empty Tonight. So Who Moved The Chairs? 😨 #shorts",
+ "hook": "The school is empty. The chairs in room twelve do not know that.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "school horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "02:14",
+ "cams": [
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS A",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "EMPTY",
+  "NO WIND",
+  "CLOSER",
+  "NOT ME",
+  "LOCKED"
+ ],
+ "shots": [
+  {
+   "text": "The school is empty tonight. My cameras do not agree."
+  },
+  {
+   "text": "Camera one. The playground. There is no wind."
+  },
+  {
+   "text": "Camera two. Room twelve. The chairs were facing the board."
+  },
+  {
+   "text": "Camera three. The stairs. The doors are locked."
+  },
+  {
+   "text": "Every time the picture breaks, he is closer."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. That is not me."
+  }
+ ]
+}
+=== nc-four-cameras.json
+{
+ "id": "nc-four-cameras",
+ "n": 1,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Building Has 3 Cameras. My Screen Shows 4 😨 #shorts",
+ "hook": "A night guard, three cameras, and a fourth picture that should not be there.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv"
+ ],
+ "cams": [
+  {
+   "room": "hallway",
+   "name": "HALLWAY 2F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "NURSERY",
+   "seq": [
+    0,
+    1
+   ],
+   "at": 6
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS B",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ]
+ },
+ "hot": [
+  "FOUR",
+  "BEHIND",
+  "BREAKS",
+  "WALL",
+  "NOBODY"
+ ],
+ "shots": [
+  {
+   "text": "This building has three cameras. Tonight, my screen shows four."
+  },
+  {
+   "text": "Camera one. The hallway. Watch the doors."
+  },
+  {
+   "text": "Camera two. The old nursery. That chair was facing the wall."
+  },
+  {
+   "text": "Camera three. The stairs. Nobody is allowed on the stairs."
+  },
+  {
+   "text": "He only moves when the picture breaks."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four... is behind me."
+  }
+ ]
+}
+=== nc-home-cameras.json
+{
+ "id": "nc-home-cameras",
+ "n": 5,
+ "ok": false,
+ "style": "nightcam",
+ "title": "I Put 3 Cameras In My House. The App Shows 4 😨 #shorts",
+ "hook": "Three cameras in the house, four pictures in the app, and something under the bed.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "home alone horror",
+  "under the bed"
+ ],
+ "place": "HOME APP",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "hallway",
+   "name": "UPSTAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "BABY ROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "bedroom2",
+   "name": "KIDS ROOM",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "UNKNOWN"
+ },
+ "hot": [
+  "FOUR",
+  "ALONE",
+  "UNDER",
+  "DO NOT",
+  "MOVING"
+ ],
+ "shots": [
+  {
+   "text": "I put three cameras in my house. The app shows four."
+  },
+  {
+   "text": "Camera one. The hallway. We live alone."
+  },
+  {
+   "text": "Camera two. The baby room. We do not have a baby."
+  },
+  {
+   "text": "Camera three. My son is sleeping. Look under the bed."
+  },
+  {
+   "text": "Do not blink now."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is in my room. It is moving."
+  }
+ ]
+}
+=== nc-hospital-night.json
+{
+ "id": "nc-hospital-night",
+ "n": 3,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Hospital Closed 10 Years Ago. The Cameras Are Still On 😨 #shorts",
+ "hook": "The hospital has been closed for ten years, but the cameras still work, and somebody is there.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "abandoned hospital"
+ ],
+ "place": "OLD HOSPITAL",
+ "clock": "03:33",
+ "cams": [
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 6",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "CLOSED",
+  "SITTING",
+  "NOBODY",
+  "CLOSER",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "This hospital closed ten years ago. The cameras are still on."
+  },
+  {
+   "text": "Camera one. The laundry. Look at the open machine."
+  },
+  {
+   "text": "Camera two. Ward six. Count the people who are sitting up."
+  },
+  {
+   "text": "Camera three. The garage. Nobody parks here any more."
+  },
+  {
+   "text": "The lights go out. And he comes closer."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is new. And it is behind me."
+  }
+ ]
+}
+=== nc-parking-level.json
+{
+ "id": "nc-parking-level",
+ "n": 8,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Parking Level 4 Does Not Exist. The Camera Shows It 😨 #shorts",
+ "hook": "There is no parking level four in this building. The camera shows it every night.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "parking garage horror",
+  "liminal space"
+ ],
+ "place": "NIGHT DESK",
+ "clock": "04:04",
+ "cams": [
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "LEVEL 4",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NOT EXIST",
+  "WALL",
+  "RUNNING",
+  "LIGHT",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "Parking level four does not exist. The camera shows it anyway."
+  },
+  {
+   "text": "Camera one. The shop. The dolls were facing the wall."
+  },
+  {
+   "text": "Camera two. The laundry. One machine is running."
+  },
+  {
+   "text": "Camera three. Level four. No cars came in today."
+  },
+  {
+   "text": "He walks only when the light goes out."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. And it is empty."
+  }
+ ]
+}
+=== nc-playground-3am.json
+{
+ "id": "nc-playground-3am",
+ "n": 7,
+ "ok": false,
+ "style": "nightcam",
+ "title": "At 3 AM One Swing Starts To Move By Itself 😨 #shorts",
+ "hook": "Every night at three, one swing on the playground starts to move.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "3 am horror",
+  "playground horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "HALLWAY 2F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "MOVE",
+  "READ",
+  "RIGHT",
+  "OFF",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "At three in the morning, one swing starts to move."
+  },
+  {
+   "text": "Camera one. Room twelve. Read the board."
+  },
+  {
+   "text": "Camera two. The hallway. The school closed hours ago."
+  },
+  {
+   "text": "Camera three. The playground. Watch the right swing."
+  },
+  {
+   "text": "Now the lamp is off. And he is off the swing."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four... is behind me."
+  }
+ ]
+}
+=== nc-washing-room.json
+{
+ "id": "nc-washing-room",
+ "n": 6,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Rule 1 Of This Night Job: Never Look At Machine 4 😨 #shorts",
+ "hook": "The first rule of the night shift is simple: never look at machine four.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "rules horror",
+  "night shift rules"
+ ],
+ "place": "NIGHT SHIFT",
+ "clock": "02:40",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "STAIRS B",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 6",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NEVER",
+  "LYING",
+  "MACHINE FOUR",
+  "NOT ME",
+  "OPEN"
+ ],
+ "shots": [
+  {
+   "text": "Rule one of this job: never look at machine four."
+  },
+  {
+   "text": "Camera one. The stairs. Somebody left the light on."
+  },
+  {
+   "text": "Camera two. Ward six. They were lying down a minute ago."
+  },
+  {
+   "text": "Camera three. The laundry. Machine four is open."
+  },
+  {
+   "text": "He is not in the machine any more."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. That is not me."
+  }
+ ]
+}
