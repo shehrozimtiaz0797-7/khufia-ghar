@@ -1,3 +1,8 @@
+# 31 Dec 2026 (read this first)
+- Owner chose NEW STYLES. **Nobody Leaves**: only night cameras (nightcam/ in khufia-ghar, workflow nightcam.yml, item stock in nightcam/items). The old stickman stories (hwriter.py, nlh-daily.yml, "(Part N)" titles) are over: do not start nlh-daily.yml, do not add THEMES. Trend ideas for Nobody go into new items (README in nightcam/).
+- **Would You Survive?**: only first-person choice Shorts (choice/ in blocky-nightmares). **Blocky Nightmares**: only "which one is not human" (fake/ in blocky-nightmares).
+- Compare new and old style at the same age (24 h, 48 h) from 2 January on.
+
 # Nobody Leaves changes (motiv/)
 
 ## 2026-12-30 (19:30 MY) Growth task
