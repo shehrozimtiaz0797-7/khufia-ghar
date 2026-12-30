@@ -1,0 +1,83 @@
+{
+ "id": "nc-home-cameras",
+ "n": 5,
+ "ok": false,
+ "style": "nightcam",
+ "title": "I Put 3 Cameras In My House. The App Shows 4 😨 #shorts",
+ "hook": "Three cameras in the house, four pictures in the app, and something under the bed.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "home alone horror",
+  "under the bed"
+ ],
+ "place": "HOME APP",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "hallway",
+   "name": "UPSTAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "BABY ROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "bedroom2",
+   "name": "KIDS ROOM",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "UNKNOWN"
+ },
+ "hot": [
+  "FOUR",
+  "ALONE",
+  "UNDER",
+  "DO NOT",
+  "MOVING"
+ ],
+ "shots": [
+  {
+   "text": "I put three cameras in my house. The app shows four."
+  },
+  {
+   "text": "Camera one. The hallway. We live alone."
+  },
+  {
+   "text": "Camera two. The baby room. We do not have a baby."
+  },
+  {
+   "text": "Camera three. My son is sleeping. Look under the bed."
+  },
+  {
+   "text": "Do not blink now."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is in my room. It is moving."
+  }
+ ]
+}
