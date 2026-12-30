@@ -64,7 +64,12 @@ NEWYEAR = ["the calendar on your wall shows December 32nd, and nobody else remem
            "home alone on New Year's Eve, the countdown in the empty apartment next door does not stop at zero",
            "at 11:59 PM a message arrives dated tomorrow: do not go outside to watch the fireworks",
            "every New Year's Eve one more person comes back from the fireworks than went out",
-           "the fireworks outside stopped an hour ago, but you can still hear them inside the house"]
+           "the fireworks outside stopped an hour ago, but you can still hear them inside the house",
+           # 30 Dec trend research (YouTube Shorts since 23 Dec, by views): "Never Share Your 12 Grapes on New Year's Eve" 67K,
+           # "It Got Inside on New Year's Eve (Part 2)" 59K, "POV: You're Lost in the Snow and See THIS" 91K. Original themes:
+           "you eat one grape for each midnight bell for luck, but when the twelfth bell ends there is still a grape in your hand that you never took",
+           "the countdown on TV reaches zero, the room cheers, and every clock in the house quietly goes back to 11:59",
+           "walking home through the snow after the New Year party, you pass the same lit window three times, and someone inside waves each time"]
 # 24-25 Dec (Christmas Eve / Day, when Christmas horror searches peak): 1 HOT + 2 Christmas + 1 other story.
 # 21 Dec: our own numbers favor home / family-double / phone-and-door themes (Part 4 message 934, Part 9 front door 855,
 # Part 6 bell 818, Part 14 Mom cooking 709 in 8 h, Part 8 3 AM call 634) over places away from home (ward B 182, apartment

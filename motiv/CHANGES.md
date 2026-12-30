@@ -1,5 +1,15 @@
 # Nobody Leaves changes (motiv/)
 
+## 2026-12-30 (19:30 MY) Growth task
+- Numbers (stats 11:13 UTC): 12,091 channel views (29 Dec 12,028, +63), 15 subs (+0). Weakest day so far: Part 47 graveyard shift
+  4 / 22 h, Part 48 storm 20 / 12 h, Part 49 engine stalls 3 / 10 h, Part 50 static screen 14 / 8 h. POV titles are no longer
+  ahead (they were 150-406 on 26-27 Dec); the Christmas Eve rule title Part 42 still has the most of the week (69).
+- nlh-daily ran today (dispatch 06:20 UTC, success): Parts 51-54 scheduled 13:00 / 23:00 / 01:00 / 03:00 UTC (54 = New Year's Eve).
+- hwriter.py NEWYEAR: 3 original themes from today's trends ("Never Share Your 12 Grapes on New Year's Eve" 67K, "It Got Inside on
+  New Year's Eve (Part 2)" 59K, "POV: You're Lost in the Snow and See THIS" 91K): the thirteenth grape, every clock goes back to
+  11:59 after the countdown, the same lit window three times in the snow. Used 31 Dec - 1 Jan.
+- Still open for the owner: drop "(Part N)" from standalone titles (his rule of 18 Dec, not changed without him).
+
 ## 2026-12-29 (19:30 MY) Growth task
 - Numbers (stats 11:11 UTC): 12,028 channel views (28 Dec 11,872, +156), 15 subs (+0). Weak day: Part 43 basement 16 / 22 h,
   Part 44 Floor 13 8 / 12 h, Part 45 man in the hat 7 / 10 h, Part 46 voice under the bed 4 / 8 h. Best of the week still
