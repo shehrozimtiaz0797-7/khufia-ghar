@@ -1,0 +1,82 @@
+{
+ "id": "nc-doll-shop",
+ "n": 4,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The Dolls In This Shop Must Face The Wall 😨 #shorts",
+ "hook": "Every night the dolls must face the wall. Tonight one of them left her place.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "mannequin horror",
+  "creepy dolls"
+ ],
+ "place": "SHOP WATCH",
+ "clock": "01:58",
+ "cams": [
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "BACK HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "WATCH ME",
+  "PILLAR",
+  "WALL",
+  "LEFT",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "I watch a clothes shop at night. The dolls watch me."
+  },
+  {
+   "text": "Camera one. The garage. Look behind the pillar."
+  },
+  {
+   "text": "Camera two. The hallway. All doors were closed."
+  },
+  {
+   "text": "Camera three. The shop. The dolls must face the wall."
+  },
+  {
+   "text": "One of them left her place."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. And it is empty."
+  }
+ ]
+}
