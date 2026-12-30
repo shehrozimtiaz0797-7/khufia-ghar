@@ -19,7 +19,7 @@ if CMD == 'voice':
                     elif c['type'] == 'WordBoundary': w.append([c['text'], c['offset'] / 1e7, c['duration'] / 1e7])
             assert w, 'no words'; out.append({'text': t, 'words': w})
         json.dump(out, open(O + 'words.json', 'w'))
-    for v in ['en-US-AndrewNeural'] * 3 + ['en-US-ChristopherNeural', 'en-GB-RyanNeural'] * 2:
+    for v in ['en-US-ChristopherNeural'] * 3 + ['en-US-AndrewNeural', 'en-GB-RyanNeural'] * 2:
         try: asyncio.run(go(v)); print('voice', v); break
         except Exception as e: print(v, type(e).__name__, str(e)[:100]); time.sleep(8)
     else: raise SystemExit('no voice')
