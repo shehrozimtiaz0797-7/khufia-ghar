@@ -18,14 +18,15 @@ jobs:
           IDS: ${{ inputs.ids }}
         run: |
           python3 - <<'EOF'
-          import json, os, urllib.parse, urllib.request
+          import json, os, urllib.error, urllib.parse, urllib.request
           def call(url, data=None, method="GET", tok=None, form=False):
               h = {}
               if tok: h["Authorization"] = "Bearer " + tok
               if data is not None:
                   if form: data = urllib.parse.urlencode(data).encode()
                   else: data = json.dumps(data).encode(); h["Content-Type"] = "application/json"
-              return json.load(urllib.request.urlopen(urllib.request.Request(url, data, h, method=method)))
+              try: return json.load(urllib.request.urlopen(urllib.request.Request(url, data, h, method=method)))
+              except urllib.error.HTTPError as e: print("HTTP", e.code, e.read().decode()[:500]); raise
           tok = call("https://oauth2.googleapis.com/token", {"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["NL_YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, "POST", form=True)["access_token"]
           ids = os.environ["IDS"].split()
           items = call("https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=" + ",".join(ids), tok=tok)["items"]
