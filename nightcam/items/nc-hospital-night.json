@@ -1,0 +1,81 @@
+{
+ "id": "nc-hospital-night",
+ "n": 3,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Hospital Closed 10 Years Ago. The Cameras Are Still On 😨 #shorts",
+ "hook": "The hospital has been closed for ten years, but the cameras still work, and somebody is there.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "abandoned hospital"
+ ],
+ "place": "OLD HOSPITAL",
+ "clock": "03:33",
+ "cams": [
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 6",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "CLOSED",
+  "SITTING",
+  "NOBODY",
+  "CLOSER",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "This hospital closed ten years ago. The cameras are still on."
+  },
+  {
+   "text": "Camera one. The laundry. Look at the open machine."
+  },
+  {
+   "text": "Camera two. Ward six. Count the people who are sitting up."
+  },
+  {
+   "text": "Camera three. The garage. Nobody parks here any more."
+  },
+  {
+   "text": "The lights go out. And he comes closer."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is new. And it is behind me."
+  }
+ ]
+}
