@@ -1,0 +1,81 @@
+{
+ "id": "nc-washing-room",
+ "n": 6,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Rule 1 Of This Night Job: Never Look At Machine 4 😨 #shorts",
+ "hook": "The first rule of the night shift is simple: never look at machine four.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "rules horror",
+  "night shift rules"
+ ],
+ "place": "NIGHT SHIFT",
+ "clock": "02:40",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "STAIRS B",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 6",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NEVER",
+  "LYING",
+  "MACHINE FOUR",
+  "NOT ME",
+  "OPEN"
+ ],
+ "shots": [
+  {
+   "text": "Rule one of this job: never look at machine four."
+  },
+  {
+   "text": "Camera one. The stairs. Somebody left the light on."
+  },
+  {
+   "text": "Camera two. Ward six. They were lying down a minute ago."
+  },
+  {
+   "text": "Camera three. The laundry. Machine four is open."
+  },
+  {
+   "text": "He is not in the machine any more."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. That is not me."
+  }
+ ]
+}
