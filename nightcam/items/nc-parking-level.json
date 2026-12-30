@@ -1,0 +1,82 @@
+{
+ "id": "nc-parking-level",
+ "n": 8,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Parking Level 4 Does Not Exist. The Camera Shows It 😨 #shorts",
+ "hook": "There is no parking level four in this building. The camera shows it every night.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "parking garage horror",
+  "liminal space"
+ ],
+ "place": "NIGHT DESK",
+ "clock": "04:04",
+ "cams": [
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "LEVEL 4",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NOT EXIST",
+  "WALL",
+  "RUNNING",
+  "LIGHT",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "Parking level four does not exist. The camera shows it anyway."
+  },
+  {
+   "text": "Camera one. The shop. The dolls were facing the wall."
+  },
+  {
+   "text": "Camera two. The laundry. One machine is running."
+  },
+  {
+   "text": "Camera three. Level four. No cars came in today."
+  },
+  {
+   "text": "He walks only when the light goes out."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. And it is empty."
+  }
+ ]
+}
