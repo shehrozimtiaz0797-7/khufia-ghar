@@ -1,0 +1,79 @@
+{
+ "title": "POV: Replying to a text message from a dead friend 😨 #shorts",
+ "summary": "You receive a late-night text message from someone who passed away last year.",
+ "description": "You receive a late-night text message from someone who passed away last year.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-ChristopherNeural",
+ "theme": "the neighbor who never sleeps",
+ "segments": [
+  {
+   "text": "You have 1 unread notification from a contact who is dead.",
+   "scene": "room",
+   "event": "none",
+   "label": "3:33 AM · YOUR BED"
+  },
+  {
+   "text": "You stare at the glowing screen as a new bubble appears.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Alex",
+    "msgs": [
+     [
+      "in",
+      "Look behind your bedroom door."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Your phone buzzes again with a chilling message from the past.",
+   "scene": "phone",
+   "event": "none",
+   "phone": {
+    "from": "Alex",
+    "msgs": [
+     [
+      "in",
+      "Look behind your bedroom door."
+     ],
+     [
+      "in",
+      "I am standing right there."
+     ]
+    ]
+   }
+  },
+  {
+   "text": "You slowly turn your head toward the closed wooden bedroom door.",
+   "scene": "door",
+   "event": "none"
+  },
+  {
+   "text": "Bright glowing eyes appear inside the small glass window pane.",
+   "scene": "door",
+   "event": "eyes"
+  },
+  {
+   "text": "The brass doorknob slowly turns as something tries to enter.",
+   "scene": "door",
+   "event": "handle"
+  },
+  {
+   "text": "Open the door or hold it shut? Comment A or B.",
+   "scene": "door",
+   "event": "none"
+  }
+ ]
+}

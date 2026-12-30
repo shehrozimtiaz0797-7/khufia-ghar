@@ -1,0 +1,57 @@
+{
+ "title": "POV: Staying late in your empty school classroom 😨 #shorts",
+ "summary": "You stay too late at school and the hallway lights go out one by one.",
+ "description": "You stay too late at school and the hallway lights go out one by one.\n\nWould you survive? Tell us in the comments.\nFollow for a new scary story every day.\n\nThis story is fiction, made with AI-assisted animation and voices.\n\n#horrorstory #scarystories #pov #animation #storytime #shorts",
+ "tags": [
+  "horror story",
+  "scary stories",
+  "pov",
+  "animated horror",
+  "stickman",
+  "nobody leaves",
+  "creepy",
+  "storytime",
+  "horror shorts",
+  "scary"
+ ],
+ "voice": "en-US-GuyNeural",
+ "theme": "staying late at school",
+ "segments": [
+  {
+   "text": "You must finish your history project by 8 PM or face detention.",
+   "scene": "room",
+   "event": "none",
+   "label": "7:55 PM · CLASSROOM 4B"
+  },
+  {
+   "text": "The study lamp on your wooden desk begins to softly flicker.",
+   "scene": "room",
+   "event": "flicker"
+  },
+  {
+   "text": "You hear heavy footsteps echoing outside in the empty hallway.",
+   "scene": "hallway",
+   "event": "none"
+  },
+  {
+   "text": "You open the classroom door to check the dark corridor outside.",
+   "scene": "hallway",
+   "event": "lights_out"
+  },
+  {
+   "text": "Ceiling lights pop and die out as a tall figure approaches.",
+   "scene": "hallway",
+   "event": "figure"
+  },
+  {
+   "text": "The tall dark figure stands right outside your open door now.",
+   "scene": "hallway",
+   "event": "figure"
+  },
+  {
+   "text": "Run down the fire escape or hide under the desk?",
+   "scene": "room",
+   "event": "none"
+  }
+ ]
+}
