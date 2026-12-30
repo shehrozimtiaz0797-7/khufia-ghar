@@ -1,0 +1,81 @@
+{
+ "id": "nc-empty-school",
+ "n": 2,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The School Is Empty Tonight. So Who Moved The Chairs? 😨 #shorts",
+ "hook": "The school is empty. The chairs in room twelve do not know that.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "school horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "02:14",
+ "cams": [
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS A",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "EMPTY",
+  "NO WIND",
+  "CLOSER",
+  "NOT ME",
+  "LOCKED"
+ ],
+ "shots": [
+  {
+   "text": "The school is empty tonight. My cameras do not agree."
+  },
+  {
+   "text": "Camera one. The playground. There is no wind."
+  },
+  {
+   "text": "Camera two. Room twelve. The chairs were facing the board."
+  },
+  {
+   "text": "Camera three. The stairs. The doors are locked."
+  },
+  {
+   "text": "Every time the picture breaks, he is closer."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. That is not me."
+  }
+ ]
+}
