@@ -365,7 +365,8 @@
   "theme": "staying late at school",
   "voice": "en-US-GuyNeural",
   "video": "zJheb3f_Zv4",
-  "publishAt": "2026-12-30T23:00:00Z"
+  "publishAt": null,
+  "stopped": true
  },
  {
   "part": 53,
@@ -373,7 +374,8 @@
   "theme": "the neighbor who never sleeps",
   "voice": "en-US-ChristopherNeural",
   "video": "Azhb-kQxZWw",
-  "publishAt": "2026-12-31T01:00:00Z"
+  "publishAt": null,
+  "stopped": true
  },
  {
   "part": 54,
@@ -381,7 +383,8 @@
   "theme": "every New Year's Eve one more person comes back from the fireworks than went out",
   "voice": "en-US-EricNeural",
   "video": "__CS15uJb2c",
-  "publishAt": "2026-12-31T03:00:00Z"
+  "publishAt": null,
+  "stopped": true
  },
  {
   "id": "nc-doll-shop",
