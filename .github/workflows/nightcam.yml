@@ -44,7 +44,7 @@ jobs:
       - name: Make the film
         run: |
           I=nightcam/items/$ID.json; python nightcam/tools.py voice $I vo; mkdir -p pl out
-          python nightcam/tools.py plates $I | while read r s; do python nightcam/cam.py $r base 12 720 pl/$r$s.png $s < /dev/null > log.txt 2>&1 || tail -3 log.txt; done; python nightcam/cam.py desk mask 8 720 pl/deskmask.png 0 > /dev/null 2>&1; ls pl
+          python nightcam/tools.py plates $I | while read r s; do python nightcam/cam.py $r base 12 720 pl/$r$s.png $s < /dev/null > log.txt 2>&1 || tail -3 log.txt; done; python nightcam/tools.py plates $I | grep '^desk' | while read r s; do python nightcam/cam.py desk mask 8 720 pl/deskmask$s.png $s < /dev/null > /dev/null 2>&1; done; ls pl
           F="python nightcam/film.py $I pl vo out"; N=$($F info | cut -d' ' -f1); $F sound; $F st; seq 0 60 $((N-1)) | xargs -P4 -I{} sh -c "$F part {} \$(({}+60)) > /dev/null"
           cd out; ls p*.mp4 | sort | sed "s/^/file /" > l.txt; L=$(ffmpeg -hide_banner -i mix.wav -af ebur128 -f null - 2>&1 | grep "I:" | tail -1 | grep -oE "\-?[0-9.]+" | head -1); G=$(python3 -c "print(round(max(-6,min(12,-13.7-($L))),2))"); echo "loudness $L gain $G"
           ffmpeg -v error -y -f concat -i l.txt -i mix.wav -af "aresample=192000,volume=${G}dB,alimiter=limit=0.82:level=false:attack=2:release=60,aresample=48000" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4; ffprobe -v error -show_entries format=duration,size -of csv=p=0 final.mp4

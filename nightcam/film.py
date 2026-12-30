@@ -13,7 +13,7 @@ for i in range(7):S.append(t);t+=end[i]+gap[i]
 TEND=round(S[6]+end[6]+2.1,2);C=IT['cams'];C4=IT['cam4']
 L=lambda n:cv2.resize(cv2.imread(f'{PD}{n}.png')[...,:3][...,::-1].astype(np.float32)/255,(W,H),interpolation=cv2.INTER_CUBIC)
 nm=lambda k,i:f"{C[k]['room']}{C[k]['seq'][i]}"
-I={n:L(n) for n in {f"{c['room']}{q}" for c in C for q in c['seq']}|{f"desk{q}" for q in C4['seq']}};mk=cv2.resize(cv2.imread(PD+'deskmask.png')[...,:3][...,::-1].astype(np.float32)/255,(W,H),interpolation=cv2.INTER_NEAREST)
+I={n:L(n) for n in {f"{c['room']}{q}" for c in C for q in c['seq']}|{f"desk{q}" for q in C4['seq']}};MK={f'desk{q}':cv2.resize(cv2.imread(PD+(f'deskmask{q}.png' if os.path.exists(PD+f'deskmask{q}.png') else 'deskmask.png'))[...,:3][...,::-1].astype(np.float32)/255,(W,H),interpolation=cv2.INTER_NEAREST) for q in C4['seq']}
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);rg=np.random.default_rng(2)
 # what each second shows
 c1,c2,c3,c4=S[1]-.25,S[2]-.25,S[3]-.25,S[6]-.15
@@ -65,7 +65,7 @@ def frame(t):
         if cam==4:
             sc=[I[nm(0,1)],I[nm(1,1)],I[nm(2,n3)],I[n]];im=im*.92;im=im.copy()
             for i,c in enumerate(((1,0,0),(0,1,0),(0,0,1),(1,1,0))):
-                m=np.all(np.abs(mk-np.array(c))<.3,2);ys,xs=np.where(m)
+                m=np.all(np.abs(MK[n]-np.array(c))<.3,2);ys,xs=np.where(m)
                 if len(xs)>50:
                     x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;h=y1-y0;ww=x1-x0;s=sc[i];ch=int(W*h/ww);cy=[930,1000,900,760][i];s=cv2.resize(s[max(0,cy-ch//2):cy+ch//2],(ww,h),interpolation=cv2.INTER_AREA);mm=m[y0:y1,x0:x1,None];im[y0:y1,x0:x1]=im[y0:y1,x0:x1]*(1-mm)+(s*1.1+.02)*mm
             z=1.02+.10*min(1,u/3) if t<SCARE[1] else 1.12+.05*u
