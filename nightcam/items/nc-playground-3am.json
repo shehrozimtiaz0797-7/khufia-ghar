@@ -1,0 +1,82 @@
+{
+ "id": "nc-playground-3am",
+ "n": 7,
+ "ok": false,
+ "style": "nightcam",
+ "title": "At 3 AM One Swing Starts To Move By Itself 😨 #shorts",
+ "hook": "Every night at three, one swing on the playground starts to move.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "3 am horror",
+  "playground horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "HALLWAY 2F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "MOVE",
+  "READ",
+  "RIGHT",
+  "OFF",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "At three in the morning, one swing starts to move."
+  },
+  {
+   "text": "Camera one. Room twelve. Read the board."
+  },
+  {
+   "text": "Camera two. The hallway. The school closed hours ago."
+  },
+  {
+   "text": "Camera three. The playground. Watch the right swing."
+  },
+  {
+   "text": "Now the lamp is off. And he is off the swing."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four... is behind me."
+  }
+ ]
+}
