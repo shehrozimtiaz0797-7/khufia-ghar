@@ -1,0 +1,79 @@
+{
+ "id": "nc-four-cameras",
+ "n": 1,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Building Has 3 Cameras. My Screen Shows 4 😨 #shorts",
+ "hook": "A night guard, three cameras, and a fourth picture that should not be there.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv"
+ ],
+ "cams": [
+  {
+   "room": "hallway",
+   "name": "HALLWAY 2F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "NURSERY",
+   "seq": [
+    0,
+    1
+   ],
+   "at": 6
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS B",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ]
+ },
+ "hot": [
+  "FOUR",
+  "BEHIND",
+  "BREAKS",
+  "WALL",
+  "NOBODY"
+ ],
+ "shots": [
+  {
+   "text": "This building has three cameras. Tonight, my screen shows four."
+  },
+  {
+   "text": "Camera one. The hallway. Watch the doors."
+  },
+  {
+   "text": "Camera two. The old nursery. That chair was facing the wall."
+  },
+  {
+   "text": "Camera three. The stairs. Nobody is allowed on the stairs."
+  },
+  {
+   "text": "He only moves when the picture breaks."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four... is behind me."
+  }
+ ]
+}
