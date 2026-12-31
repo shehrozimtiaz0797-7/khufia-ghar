@@ -54,8 +54,8 @@
  "hot": [
   "ONE MAN",
   "LEAVES",
-  "IN A BOX",
-  "NOBODY",
+  "CHAIR",
+  "TURNED",
   "PAINTING",
   "EMPTY",
   "SIT"
@@ -65,13 +65,13 @@
    "text": "One man lives in this painting. At three, he leaves."
   },
   {
-   "text": "Camera one. The toy room. That doll belongs in a box."
+   "text": "Camera one. The toy room. Look at the chair."
   },
   {
-   "text": "Camera two. The museum shop. Nobody turned these dolls around."
+   "text": "Camera two. The museum shop. The dolls turned around."
   },
   {
-   "text": "Camera three. The gallery. Keep your eyes on the painting."
+   "text": "Camera three. The gallery. Watch the painting."
   },
   {
    "text": "The frame is empty. The room is not."
