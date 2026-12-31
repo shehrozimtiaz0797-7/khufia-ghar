@@ -25,7 +25,9 @@ jobs:
           DAY_IN: ${{ inputs.day }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          D=${DAY_IN:-$(date -u -d tomorrow +%F)}
+          T=$(date -u -d tomorrow +%F)
+          if [ "${{ github.event_name }}" = "schedule" ]; then T=$(date -u -d '+10 hours' +%F); fi   # a late start after midnight UTC must not skip a day
+          D=${DAY_IN:-$T}
           python3 stickbak/stick_writer.py "$D" "/tmp/bk/$D"
           ls /tmp/bk/$D/*.json >/dev/null 2>&1 || { echo "nothing to add"; exit 0; }
           U="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
