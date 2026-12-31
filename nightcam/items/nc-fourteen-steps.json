@@ -1,0 +1,85 @@
+{
+ "id": "nc-fourteen-steps",
+ "n": 20,
+ "ok": false,
+ "style": "nightcam",
+ "title": "These Stairs Have 13 Steps. At Night I Hear 14 😨 #shorts",
+ "hook": "The old stairs have thirteen steps. At night the guard hears fourteen.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "haunted stairs",
+  "old house horror",
+  "number horror"
+ ],
+ "place": "OLD HOUSE",
+ "clock": "03:14",
+ "cams": [
+  {
+   "room": "nursery",
+   "name": "PLAYROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "museum",
+   "name": "GALLERY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "THIRTEEN",
+  "FOURTEEN",
+  "YEARS",
+  "WAS NOT EMPTY",
+  "COUNT",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "These stairs have thirteen steps. At night, I hear fourteen."
+  },
+  {
+   "text": "Camera one. The playroom. Nobody has played here for years."
+  },
+  {
+   "text": "Camera two. The gallery. That painting was not empty."
+  },
+  {
+   "text": "Camera three. The stairs. Count the steps with me."
+  },
+  {
+   "text": "Eleven. Twelve. Thirteen."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Fourteen. That one was behind me."
+  }
+ ]
+}

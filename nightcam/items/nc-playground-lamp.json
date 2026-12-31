@@ -1,0 +1,91 @@
+{
+ "id": "nc-playground-lamp",
+ "n": 17,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Only One Rule Here: The Playground Lamp Stays On 😨 #shorts",
+ "hook": "There is only one rule in our street. The playground lamp stays on all night.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "rules horror",
+  "playground horror",
+  "creepy neighborhood"
+ ],
+ "place": "HOME WATCH",
+ "clock": "01:44",
+ "cams": [
+  {
+   "room": "bedroom2",
+   "name": "KIDS ROOM",
+   "seq": [
+    0,
+    1
+   ],
+   "ring": [
+    702,
+    1212,
+    170,
+    125
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "UPSTAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   3
+  ],
+  "name": "MY DESK"
+ },
+ "hot": [
+  "ONE RULE",
+  "STAYS ON",
+  "NOT ALONE",
+  "IN BED",
+  "IS ON",
+  "GOES OUT",
+  "LOOK AGAIN"
+ ],
+ "shots": [
+  {
+   "text": "Only one rule here. The playground lamp stays on."
+  },
+  {
+   "text": "Camera one. My son's room. He is not alone in there."
+  },
+  {
+   "text": "Camera two. The hallway. Everybody is in bed."
+  },
+  {
+   "text": "Camera three. The playground. Good. The lamp is on."
+  },
+  {
+   "text": "He waits until the lamp goes out."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows me. Look again."
+  }
+ ]
+}

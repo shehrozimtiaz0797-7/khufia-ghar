@@ -1,0 +1,83 @@
+{
+ "id": "nc-do-not-blink",
+ "n": 18,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The Middle Doll Only Moves When I Blink 😨 #shorts",
+ "hook": "The doll in the middle only moves when the night guard blinks.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "creepy dolls",
+  "mannequin horror",
+  "do not blink"
+ ],
+ "place": "SHOP WATCH",
+ "clock": "02:36",
+ "cams": [
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "BLINK",
+  "BLINKED",
+  "NOBODY",
+  "PILLAR",
+  "MIDDLE"
+ ],
+ "shots": [
+  {
+   "text": "The middle doll only moves when I blink."
+  },
+  {
+   "text": "Camera one. The elevator. Nobody is in the building."
+  },
+  {
+   "text": "Camera two. The garage. I blinked. Look at the pillar."
+  },
+  {
+   "text": "Camera three. The shop. Watch the doll in the middle."
+  },
+  {
+   "text": "Do not blink. I just did."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows me. I have to blink."
+  }
+ ]
+}

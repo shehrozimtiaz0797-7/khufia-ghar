@@ -1,0 +1,85 @@
+{
+ "id": "nc-last-guest",
+ "n": 16,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The Last Hotel Guest Arrives At 3 AM. Never By The Door 😨 #shorts",
+ "hook": "The last guest arrives at three every night, and he never uses the door.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "hotel horror",
+  "elevator horror",
+  "3 am horror"
+ ],
+ "place": "HOTEL DESK",
+ "clock": "02:58",
+ "cams": [
+  {
+   "room": "shop",
+   "name": "HOTEL SHOP",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS A",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "NIGHT DESK"
+ },
+ "hot": [
+  "NEVER",
+  "WALL",
+  "ASLEEP",
+  "COMING",
+  "NOT WANT",
+  "MY CHAIR",
+  "HAS IT"
+ ],
+ "shots": [
+  {
+   "text": "Our last guest arrives at three. He never uses the door."
+  },
+  {
+   "text": "Camera one. The hotel shop. The dolls were facing the wall."
+  },
+  {
+   "text": "Camera two. The stairs. All the guests are asleep."
+  },
+  {
+   "text": "Camera three. The elevator. It is coming up now."
+  },
+  {
+   "text": "He does not want a room."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "He wants my chair. He already has it."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "nc-painting-man",
+ "n": 15,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Painting Has 1 Man. At 3 AM It Has None 😨 #shorts",
+ "hook": "One man lives in the big painting. At three in the morning the frame is empty.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "museum horror",
+  "haunted painting",
+  "3 am horror"
+ ],
+ "place": "MUSEUM WATCH",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "STAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "STAFF HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "museum",
+   "name": "GALLERY",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   2,
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "ONE MAN",
+  "LEAVES",
+  "CLOSED",
+  "DOORS",
+  "PAINTING",
+  "EMPTY",
+  "SIT"
+ ],
+ "shots": [
+  {
+   "text": "One man lives in this painting. At three, he leaves."
+  },
+  {
+   "text": "Camera one. The stairs. The museum closed at six."
+  },
+  {
+   "text": "Camera two. The staff hall. Watch the doors."
+  },
+  {
+   "text": "Camera three. The gallery. Keep your eyes on the painting."
+  },
+  {
+   "text": "The frame is empty. The room is not."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my empty chair. He wants to sit."
+  }
+ ]
+}

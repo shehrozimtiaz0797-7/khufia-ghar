@@ -21,6 +21,7 @@ Owner: "hn thek hai chala do asy he style mujh grow chaye channels" and "no body
 | ward | 1 one patient sits up under the sheet, 2 all sit up, 3 the shape in the aisle |
 | bedroom2 | 1 eyes and fingers under the child's bed, 2 the shape bends over the bed, 3 close, the child is gone |
 | lift | 1 doors half open, eyes and fingers, floor -4, 2 the shape stands in the lit cabin, 3 lamps off, close |
+| museum | 0 a tall man in the big painting, 1 the frame is empty, 2 the shape stands in the gallery, 3 lamps off, close |
 | desk (camera four) | 0 the watchman from behind, 1 long fingers come from both sides, 2 empty chair, 3 the shape sits in the chair |
 
 ## An item: `nightcam/items/nc-NAME.json` (copy the nearest one)

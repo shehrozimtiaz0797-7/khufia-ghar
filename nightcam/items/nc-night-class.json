@@ -1,0 +1,85 @@
+{
+ "id": "nc-night-class",
+ "n": 19,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This School Has A Night Class. Nobody Signed Up 😨 #shorts",
+ "hook": "Every midnight a class starts in room twelve. Nobody ever signed up for it.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "school horror",
+  "haunted school",
+  "midnight horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "23:58",
+ "cams": [
+  {
+   "room": "museum",
+   "name": "ART HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NEW STUDENT"
+ },
+ "hot": [
+  "NIGHT CLASS",
+  "NOBODY",
+  "A MAN",
+  "EARLY",
+  "MIDNIGHT",
+  "TEACHER",
+  "ME"
+ ],
+ "shots": [
+  {
+   "text": "Our school has a night class. Nobody signed up for it."
+  },
+  {
+   "text": "Camera one. The art hall. That painting had a man in it."
+  },
+  {
+   "text": "Camera two. The playground. Somebody is early for class."
+  },
+  {
+   "text": "Camera three. Room twelve. Class starts at midnight."
+  },
+  {
+   "text": "The teacher is here now."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows the only student. Me."
+  }
+ ]
+}
