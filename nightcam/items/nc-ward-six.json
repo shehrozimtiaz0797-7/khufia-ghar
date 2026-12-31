@@ -1,0 +1,84 @@
+{
+ "id": "nc-ward-six",
+ "n": 10,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Ward 6 Has 4 Patients. At 3 AM I Count 6 😨 #shorts",
+ "hook": "Four patients sleep in ward six. At three in the morning the camera shows six.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "hospital horror",
+  "3 am horror"
+ ],
+ "place": "NIGHT NURSE",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "STAIRS C",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 6",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   2,
+   3
+  ],
+  "name": "NURSE DESK"
+ },
+ "hot": [
+  "SIX",
+  "EIGHT",
+  "NOBODY",
+  "ASLEEP",
+  "EMPTY",
+  "NOT IN IT"
+ ],
+ "shots": [
+  {
+   "text": "Ward six has four patients. At three, I count six."
+  },
+  {
+   "text": "Camera one. The garage. Visiting time ended at eight."
+  },
+  {
+   "text": "Camera two. The stairs. Nobody else works tonight."
+  },
+  {
+   "text": "Camera three. Ward six. Four patients, all asleep."
+  },
+  {
+   "text": "Two of these beds were empty."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. I am not in it."
+  }
+ ]
+}

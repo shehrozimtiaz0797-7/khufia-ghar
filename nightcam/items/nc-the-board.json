@@ -1,0 +1,84 @@
+{
+ "id": "nc-the-board",
+ "n": 11,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Never Read The Board In Room 12 After Midnight 😨 #shorts",
+ "hook": "One school rule for the night guard: never read the board in room twelve after midnight.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "school horror",
+  "rules horror",
+  "midnight horror"
+ ],
+ "place": "SCHOOL WATCH",
+ "clock": "00:12",
+ "cams": [
+  {
+   "room": "hallway",
+   "name": "HALLWAY 1F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NOT IN LIST"
+ },
+ "hot": [
+  "NEVER",
+  "LOCKED",
+  "NOBODY",
+  "SILENCE",
+  "READ IT",
+  "RIGHT"
+ ],
+ "shots": [
+  {
+   "text": "Never read the board in room twelve after midnight."
+  },
+  {
+   "text": "Camera one. The hallway. I locked every door at six."
+  },
+  {
+   "text": "Camera two. The playground. Nobody plays at this hour."
+  },
+  {
+   "text": "Camera three. Room twelve. The board says silence."
+  },
+  {
+   "text": "I read it. That was the mistake."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows me. The board was right."
+  }
+ ]
+}

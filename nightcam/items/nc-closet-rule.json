@@ -1,0 +1,84 @@
+{
+ "id": "nc-closet-rule",
+ "n": 12,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Babysitter Rule 1: The Closet Stays Closed 😨 #shorts",
+ "hook": "The parents left only one rule for the babysitter: the closet stays closed.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "babysitter horror",
+  "rules horror",
+  "home alone horror"
+ ],
+ "place": "BABYSITTER",
+ "clock": "01:15",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "STAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "PLAYROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "bedroom2",
+   "name": "BEDROOM",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "BABYSITTER"
+ },
+ "hot": [
+  "CLOSED",
+  "TOMORROW",
+  "DOLL",
+  "CLOSET",
+  "OPEN",
+  "NOT ME"
+ ],
+ "shots": [
+  {
+   "text": "The parents left one rule. The closet stays closed."
+  },
+  {
+   "text": "Camera one. The stairs. The parents come home tomorrow."
+  },
+  {
+   "text": "Camera two. The playroom. I put that doll away."
+  },
+  {
+   "text": "Camera three. The bedroom. Watch the closet door."
+  },
+  {
+   "text": "It is open now. And it is empty."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows the babysitter. That is not me."
+  }
+ ]
+}

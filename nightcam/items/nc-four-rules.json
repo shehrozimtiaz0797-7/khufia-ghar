@@ -1,0 +1,85 @@
+{
+ "id": "nc-four-rules",
+ "n": 9,
+ "ok": false,
+ "style": "nightcam",
+ "title": "My Night Job Has 4 Rules. Rule 4 Is Crossed Out 😨 #shorts",
+ "hook": "Four rules for the night porter. Somebody crossed out the last one.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "night shift rules",
+  "rules horror",
+  "hotel horror",
+  "elevator horror"
+ ],
+ "place": "HOTEL DESK",
+ "clock": "02:22",
+ "cams": [
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "FLOOR 2",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "RULE 4"
+ },
+ "hot": [
+  "CROSSED",
+  "CLOSED",
+  "OPEN",
+  "ELEVATOR",
+  "TURN"
+ ],
+ "shots": [
+  {
+   "text": "My night job has four rules. Somebody crossed out rule four."
+  },
+  {
+   "text": "Camera one. The laundry. Rule one: keep all machines closed."
+  },
+  {
+   "text": "Camera two. The hallway. Rule two: count the open doors."
+  },
+  {
+   "text": "Camera three. The elevator. Rule three: never let it open."
+  },
+  {
+   "text": "This hotel has no floor below us."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Now I can read rule four. Never turn around."
+  }
+ ]
+}

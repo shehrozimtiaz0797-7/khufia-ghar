@@ -1,0 +1,83 @@
+{
+ "id": "nc-one-chair",
+ "n": 14,
+ "ok": false,
+ "style": "nightcam",
+ "title": "They Pay Me To Watch One Empty Chair All Night 😨 #shorts",
+ "hook": "A night guard is paid to watch one empty chair. It must face the wall.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "creepy doll",
+  "rules horror",
+  "abandoned place horror"
+ ],
+ "place": "OLD SCHOOL HOME",
+ "clock": "03:40",
+ "cams": [
+  {
+   "room": "classroom",
+   "name": "CLASSROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "SLEEPING HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "THE CHAIR",
+   "seq": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "ONE EMPTY",
+  "CHAIRS",
+  "ASLEEP",
+  "WALL",
+  "TURNS",
+  "MINE"
+ ],
+ "shots": [
+  {
+   "text": "They pay me to watch one empty chair all night."
+  },
+  {
+   "text": "Camera one. The classroom. All chairs look at the board."
+  },
+  {
+   "text": "Camera two. The sleeping hall. Everybody is asleep."
+  },
+  {
+   "text": "Camera three. The chair. It must face the wall."
+  },
+  {
+   "text": "If it turns around, I have to leave."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows one more empty chair. Mine."
+  }
+ ]
+}

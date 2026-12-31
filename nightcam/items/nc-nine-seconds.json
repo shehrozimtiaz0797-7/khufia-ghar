@@ -1,0 +1,84 @@
+{
+ "id": "nc-nine-seconds",
+ "n": 13,
+ "ok": false,
+ "style": "nightcam",
+ "title": "At 2:17 The Lights Go Out For 9 Seconds 😨 #shorts",
+ "hook": "Every night at two seventeen the lights go out for nine seconds.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "parking garage horror",
+  "elevator horror",
+  "power outage horror"
+ ],
+ "place": "NIGHT GUARD",
+ "clock": "02:17",
+ "cams": [
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "GARAGE",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NINE SECONDS",
+  "NEVER",
+  "NOBODY",
+  "LAMPS",
+  "THREE",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "Every night, the lights go out for nine seconds."
+  },
+  {
+   "text": "Camera one. The shop. The dolls never move."
+  },
+  {
+   "text": "Camera two. The elevator. Nobody pressed the button."
+  },
+  {
+   "text": "Camera three. The garage. Now the lamps go out."
+  },
+  {
+   "text": "Nine seconds. He only needs three."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "The light is back. And my chair is empty."
+  }
+ ]
+}
