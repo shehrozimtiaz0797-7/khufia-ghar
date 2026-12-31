@@ -55,8 +55,8 @@
  "hot": [
   "CROSSED",
   "CLOSED",
-  "OPEN",
-  "ELEVATOR",
+  "NEVER OPEN",
+  "MINUS FOUR",
   "TURN"
  ],
  "shots": [
@@ -64,22 +64,22 @@
    "text": "My night job has four rules. Somebody crossed out rule four."
   },
   {
-   "text": "Camera one. The laundry. Rule one: keep all machines closed."
+   "text": "Camera one. The laundry. Rule one: machines stay closed."
   },
   {
-   "text": "Camera two. The hallway. Rule two: count the open doors."
+   "text": "Camera two. The hallway. Rule two: count the doors."
   },
   {
-   "text": "Camera three. The elevator. Rule three: never let it open."
+   "text": "Camera three. The elevator. Rule three: never open it."
   },
   {
-   "text": "This hotel has no floor below us."
+   "text": "We have no floor minus four."
   },
   {
    "text": "And camera four?"
   },
   {
-   "text": "Now I can read rule four. Never turn around."
+   "text": "Rule four was: never turn around."
   }
  ]
 }
