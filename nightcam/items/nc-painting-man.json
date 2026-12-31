@@ -18,16 +18,16 @@
  "clock": "03:00",
  "cams": [
   {
-   "room": "stairs",
-   "name": "STAIRS",
+   "room": "nursery",
+   "name": "TOY ROOM",
    "seq": [
     0,
     1
    ]
   },
   {
-   "room": "hallway",
-   "name": "STAFF HALL",
+   "room": "shop",
+   "name": "MUSEUM SHOP",
    "seq": [
     0,
     1
@@ -54,8 +54,8 @@
  "hot": [
   "ONE MAN",
   "LEAVES",
-  "CLOSED",
-  "DOORS",
+  "IN A BOX",
+  "NOBODY",
   "PAINTING",
   "EMPTY",
   "SIT"
@@ -65,10 +65,10 @@
    "text": "One man lives in this painting. At three, he leaves."
   },
   {
-   "text": "Camera one. The stairs. The museum closed at six."
+   "text": "Camera one. The toy room. That doll belongs in a box."
   },
   {
-   "text": "Camera two. The staff hall. Watch the doors."
+   "text": "Camera two. The museum shop. Nobody turned these dolls around."
   },
   {
    "text": "Camera three. The gallery. Keep your eyes on the painting."

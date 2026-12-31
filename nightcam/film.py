@@ -79,9 +79,9 @@ def frame(t):
         d.text((W/2,120),IT.get('place','NIGHT DESK')+'  '+IT.get('clock','03:07')+':%02d'%sec,font=f(MO,64),fill=c,anchor='mm')
         if t>S[0]+2.2:x0,y0,x1,y1=QB[3];d.rectangle((x0+10,y0+12,W-8,H-14),outline=(255,60,50,255 if int(t*4)%2 else 90),width=9)
     else:
-        bad=cam==4;d.text((54,92),'CAM %d'%cam,font=f(MO,92),fill=(255,80,66,255) if bad else c);d.text((54,182),{1:C[0]['name'],2:C[1]['name'],3:C[2]['name'],4:C4.get('name','NOT IN LIST')}[cam],font=f(MO,54),fill=c);d.text((W-54,100),IT.get('clock','03:07')+':%02d'%sec,font=f(MO,64),fill=c,anchor='ra')
+        bad=cam==4;d.text((54,92),'CAM %d'%cam,font=f(MO,92),fill=(255,80,66,255) if bad else c);d.text((54,182),{1:C[0]['name'],2:C[1]['name'],3:C[2]['name'],4:C4.get('name','NOT IN LIST')}[cam],font=f(MO,54),fill=c);d.text((W-54,100),IT.get('clock','03:07')+':%02d'%sec,font=f(MO,64),fill=c,anchor='ra',stroke_width=5,stroke_fill=(0,0,0,200))
         if int(t*1.6)%2==0:d.ellipse((W-196,190,W-166,220),fill=(255,50,44,255))
-        d.text((W-54,176),'REC',font=f(MO,54),fill=c,anchor='ra')
+        d.text((W-54,176),'REC',font=f(MO,54),fill=c,anchor='ra',stroke_width=5,stroke_fill=(0,0,0,200))
         for x,y,a,b in((40,280,1,1),(W-40,280,-1,1),(40,H-300,1,-1),(W-40,H-300,-1,-1)):d.line((x,y,x+70*a,y),fill=c,width=5);d.line((x,y,x,y+70*b),fill=c,width=5)
     # words, three at a time
     for i,x in enumerate(w):
