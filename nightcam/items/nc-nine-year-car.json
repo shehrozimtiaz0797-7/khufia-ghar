@@ -1,0 +1,90 @@
+{
+ "id": "nc-nine-year-car",
+ "n": 26,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Car Was Parked 9 Years Ago. The Driver Is Back 😨 #shorts",
+ "hook": "One car has been parked in the old garage for nine years. Tonight its driver came back.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "parking garage horror",
+  "train station horror",
+  "abandoned place horror"
+ ],
+ "place": "GARAGE WATCH",
+ "clock": "04:09",
+ "cams": [
+  {
+   "room": "station",
+   "name": "OLD STATION",
+   "seq": [
+    0,
+    1
+   ],
+   "ring": [
+    612,
+    950,
+    120,
+    260
+   ]
+  },
+  {
+   "room": "classroom",
+   "name": "ROOM 12",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "LEVEL 2",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NINE YEARS",
+  "NO TRAIN",
+  "READ",
+  "PILLAR",
+  "HIS KEYS",
+  "MY CHAIR"
+ ],
+ "shots": [
+  {
+   "text": "One car has been parked here for nine years."
+  },
+  {
+   "text": "Camera one. The old station. No train stops here any more."
+  },
+  {
+   "text": "Camera two. The old school next door. Read the board."
+  },
+  {
+   "text": "Camera three. The garage. Look behind the pillar."
+  },
+  {
+   "text": "The driver is back. He wants his keys."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "I had his keys. Now he has my chair."
+  }
+ ]
+}

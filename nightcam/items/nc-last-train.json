@@ -1,0 +1,85 @@
+{
+ "id": "nc-last-train",
+ "n": 21,
+ "ok": false,
+ "style": "nightcam",
+ "title": "The Last Train Left At 1 AM. At 3:33 One More Comes 😨 #shorts",
+ "hook": "The last train leaves at one. At three thirty three, one more train comes, and it is on no timetable.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "subway horror",
+  "train station horror",
+  "3 am horror"
+ ],
+ "place": "STATION WATCH",
+ "clock": "03:33",
+ "cams": [
+  {
+   "room": "garage",
+   "name": "PARKING",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "stairs",
+   "name": "EXIT STAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "station",
+   "name": "PLATFORM 3",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "ONE MORE",
+  "EMPTY",
+  "LOCKED",
+  "ONE DOOR",
+  "GOT OFF",
+  "GOT ON"
+ ],
+ "shots": [
+  {
+   "text": "The last train left at one. Tonight, one more comes."
+  },
+  {
+   "text": "Camera one. The parking. It should be empty by now."
+  },
+  {
+   "text": "Camera two. The exit stairs. I locked the gate myself."
+  },
+  {
+   "text": "Camera three. Platform three. Only one door is open."
+  },
+  {
+   "text": "Somebody got off. Nobody got on."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "My chair is empty. Now somebody got on."
+  }
+ ]
+}

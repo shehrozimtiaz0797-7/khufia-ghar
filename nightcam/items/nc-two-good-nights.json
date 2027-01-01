@@ -1,0 +1,84 @@
+{
+ "id": "nc-two-good-nights",
+ "n": 25,
+ "ok": false,
+ "style": "nightcam",
+ "title": "My Son Says Good Night Twice. Once To Me 😨 #shorts",
+ "hook": "Every evening a boy says good night two times. Once to his father, and once to somebody under the bed.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "under the bed",
+  "home alone horror",
+  "bedtime horror"
+ ],
+ "place": "HOME APP",
+ "clock": "00:33",
+ "cams": [
+  {
+   "room": "playground",
+   "name": "BACK GARDEN",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "OLD NURSERY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "bedroom2",
+   "name": "KIDS ROOM",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "MY ROOM"
+ },
+ "hot": [
+  "TWICE",
+  "SWING",
+  "TURNED",
+  "UNDER",
+  "STANDS UP",
+  "MY TURN"
+ ],
+ "shots": [
+  {
+   "text": "My son says good night twice. Once to me."
+  },
+  {
+   "text": "Camera one. The garden. We do not own a swing."
+  },
+  {
+   "text": "Camera two. The old nursery. The chair turned around."
+  },
+  {
+   "text": "Camera three. My son is asleep. Look under the bed."
+  },
+  {
+   "text": "Now it stands up."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is my room. Now it is my turn."
+  }
+ ]
+}

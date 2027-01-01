@@ -1,0 +1,85 @@
+{
+ "id": "nc-minute-ahead",
+ "n": 22,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Camera 3 Is 1 Minute Ahead. I Just Saw What Comes 😨 #shorts",
+ "hook": "Camera three shows everything one minute before it happens.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "time horror",
+  "elevator horror",
+  "rules horror"
+ ],
+ "place": "NIGHT GUARD",
+ "clock": "02:49",
+ "cams": [
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "playground",
+   "name": "PLAYGROUND",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   2
+  ],
+  "name": "2 MINUTES AHEAD"
+ },
+ "hot": [
+  "ONE MINUTE",
+  "OPEN",
+  "NOBODY",
+  "COMES UP",
+  "TWO MINUTES",
+  "EMPTY"
+ ],
+ "shots": [
+  {
+   "text": "Camera three is one minute ahead of the others."
+  },
+  {
+   "text": "Camera one. The laundry. Machine four should not be open."
+  },
+  {
+   "text": "Camera two. The playground. Nobody is out there at night."
+  },
+  {
+   "text": "Camera three. The elevator. In one minute, it comes up."
+  },
+  {
+   "text": "So I have one minute to leave."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Two minutes ahead. My chair is already empty."
+  }
+ ]
+}

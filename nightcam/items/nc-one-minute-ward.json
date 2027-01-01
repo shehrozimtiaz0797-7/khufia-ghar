@@ -1,0 +1,85 @@
+{
+ "id": "nc-one-minute-ward",
+ "n": 24,
+ "ok": false,
+ "style": "nightcam",
+ "title": "At 3 AM Every Patient Sits Up For 1 Minute 😨 #shorts",
+ "hook": "Every night at three, all the patients sit up for exactly one minute and look at the same place.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "hospital horror",
+  "3 am horror",
+  "haunted hospital"
+ ],
+ "place": "NIGHT NURSE",
+ "clock": "03:00",
+ "cams": [
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "HALLWAY 2F",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 9",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "WHAT THEY SEE"
+ },
+ "hot": [
+  "ONE MINUTE",
+  "NO FLOOR",
+  "CLOSED",
+  "THREE",
+  "LOOK AT",
+  "BEHIND"
+ ],
+ "shots": [
+  {
+   "text": "At three, every patient sits up for one minute."
+  },
+  {
+   "text": "Camera one. The elevator. We have no floor minus four."
+  },
+  {
+   "text": "Camera two. The hallway. All doors were closed."
+  },
+  {
+   "text": "Camera three. Ward nine. It is almost three."
+  },
+  {
+   "text": "They all look at the same place."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "They look at the thing behind me."
+  }
+ ]
+}

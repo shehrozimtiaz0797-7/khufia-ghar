@@ -1,0 +1,84 @@
+{
+ "id": "nc-good-night-dolls",
+ "n": 23,
+ "ok": false,
+ "style": "nightcam",
+ "title": "I Say Good Night To The Dolls. Last Night I Forgot 😨 #shorts",
+ "hook": "Every night the guard says good night to the dolls in the shop. Last night he forgot.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "creepy dolls",
+  "mannequin horror",
+  "rules horror"
+ ],
+ "place": "SHOP WATCH",
+ "clock": "01:27",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "BACK STAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "museum",
+   "name": "ART ROOM",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "shop",
+   "name": "SHOP",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "FORGOT",
+  "CLOSED",
+  "FRAME",
+  "MIDDLE",
+  "DID NOT",
+  "GOOD NIGHT"
+ ],
+ "shots": [
+  {
+   "text": "I say good night to the dolls. Last night, I forgot."
+  },
+  {
+   "text": "Camera one. The back stairs. The shop is closed."
+  },
+  {
+   "text": "Camera two. The art room. Somebody left his frame."
+  },
+  {
+   "text": "Camera three. The shop. Watch the doll in the middle."
+  },
+  {
+   "text": "She did not forget me."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "She came to say good night."
+  }
+ ]
+}
