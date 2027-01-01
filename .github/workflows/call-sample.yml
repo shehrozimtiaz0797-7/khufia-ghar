@@ -1,0 +1,27 @@
+name: Call sample (style test, no upload)
+on:
+  push:
+    branches: [call-sample]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        p: ['town 0-19','town 20-39','booth 40-63','booth 64-86','clock 87-112','bed 113-146','sis 147-169','sis 170-190','dad 191-214','road 215-248','ring 249-281','pick 282-296','listen 297-317','listen 318-338','red 339-359','red 360-379','ecu 380-396','ecu 397-412','door 413-428','door 429-442','mom 443-458','mom 459-473']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          pip install -q bpy==5.3.1 || pip install -q --extra-index-url https://download.blender.org/pypi/ bpy
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          set -- ${{ matrix.p }}; mkdir -p o; cd call; python film.py $1 $2 36 720 ../o 2>&1 | tail -3; cd ..
+          F=${2%-*}; ls o | wc -l
+          ffmpeg -v error -framerate 24 -start_number $F -i o/f%04d.png -c:v libx264 -crf 8 -pix_fmt yuv420p p$(printf %04d $F).mp4
+          git config user.name github-actions; git config user.email actions@github.com
+          B=call-out-$F; git checkout -q --orphan $B; git rm -rfq --cached .; git add -f p*.mp4; git commit -qm out; git push -qf origin $B
