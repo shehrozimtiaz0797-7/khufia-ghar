@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="image" href="faizan-bg2.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@1,600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a0b10; --panel:#12141c; --panel2:#171a24; --line:#232736; --text:#eef0f6; --muted:#8a90a6; --dim:#5d6378;
@@ -240,21 +240,33 @@
     .card,.split{border-radius:22px}.tot{border-radius:20px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  /* words in the free sky of the picture */
+  /* words over the picture */
   .wrap{position:relative}
-  .say{position:absolute;right:20px;top:150px;width:min(46vw,620px);text-align:right;pointer-events:none}
-  .say .hi{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffcf8f;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-  .say p{margin:10px 0 12px;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:clamp(30px,3.5vw,52px);line-height:1.1;letter-spacing:-.025em;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.65)}
-  .say .sm{font-size:14px;color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.85)}
+  header{min-height:min(74vh,640px)}
+  .say{position:absolute;left:0;right:0;top:0;height:min(74vh,640px);padding:96px 24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+  .say>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.say p{animation-delay:.12s}.say .chips{animation-delay:.28s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .say .hi{font-size:14px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#ffd9a3;text-shadow:0 1px 12px rgba(0,0,0,.9);display:flex;align-items:center;gap:14px}
+  .say .hi::before,.say .hi::after{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,#ffd9a3)}.say .hi::after{transform:scaleX(-1)}
+  .say p{margin:16px 0 20px;font-family:Sora,Inter,sans-serif;font-weight:700;font-size:clamp(42px,6.6vw,96px);line-height:1.02;letter-spacing:-.04em;color:#fff;filter:drop-shadow(0 6px 26px rgba(0,0,0,.6))}
+  .say p em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.02em;padding:0 .08em .08em 0;background:linear-gradient(100deg,#ffe3b0 0,#ffb454 38%,#ff8fc7 72%,#9fb4ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffcf8f}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chips span{font-size:13px;font-weight:600;color:#fff;padding:8px 15px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+  .chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 10px var(--c)}
+  body::after{background:radial-gradient(70vw 46vh at 50% 42vh,rgba(8,7,12,.42),rgba(8,7,12,0) 75%),linear-gradient(180deg,rgba(8,7,12,.42) 0,rgba(8,7,12,.10) 30%,rgba(8,7,12,.30) 62%,rgba(8,7,12,.66) 100%)}
   @media (max-width:980px){.totals .tot:last-child{grid-column:1/-1}}
-  @media (max-width:700px){.say{position:static;width:auto;text-align:left;margin:auto 0 14px}.say p{font-size:29px;margin:6px 0 8px}.say .hi{font-size:11.5px}.say .sm{font-size:12.5px}.hright{margin-top:0}}
+  @media (max-width:700px){
+    body::after{background:linear-gradient(180deg,rgba(8,7,12,.46) 0,rgba(8,7,12,.06) 40vw,rgba(11,10,13,.26) 78vw,rgba(11,10,13,.52) 112vw,#0b0a0d 150vw)}
+    header{min-height:150vw;max-height:640px}h1{font-size:19px}h1 small{display:none}.mark{width:44px;height:44px;border-radius:14px}
+    .say{position:static;height:auto;padding:0;margin:auto 0 20px}.say p{font-size:clamp(34px,11.2vw,56px);margin:12px 0 18px}.say .hi{font-size:11.5px;letter-spacing:.2em}.say .hi::before,.say .hi::after{width:24px}
+    .chips span{font-size:12px;padding:7px 12px}.hright{margin-top:0;justify-content:center;width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand"><img class="mark" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E"><h1>Syed Faizan Haider Channels <small>Blocky Nightmares + Would You Survive? + Welcome to Duskville · YouTube · Facebook · Instagram · TikTok</small></h1></div>
-    <div class="say"><div class="hi" id="hi">Welcome, Faizan</div><p>The city sleeps.<br>Our stories don’t.</p><div class="sm">3 channels · 4 platforms · new videos every day</div></div>
+    <div class="say"><div class="hi" id="hi">Welcome, Faizan</div><p>The city sleeps.<br><em>Our stories</em> don’t.</p><div class="chips"><span style="--c:#a78bfa"><i></i>Blocky Nightmares</span><span style="--c:#ef4444"><i></i>Would You Survive?</span><span style="--c:#f59e0b"><i></i>Duskville</span></div></div>
     <div class="hright"><div class="clock">Malaysia <b id="clock">—</b></div><div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div></div>
   </header>
   <div class="err" id="err"></div>
