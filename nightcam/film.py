@@ -92,7 +92,7 @@ def frame(t):
         G_=[g_ for g_ in G_ if g_]
         for n_,g_ in enumerate(G_):
             j=g_[0];a=S[i]+ws[j][1];b=S[i]+(ws[G_[n_+1][0]][1] if n_+1<len(G_) else ws[-1][1]+ws[-1][2]+.35)
-            if a-.02<=t<b:
+            if a-.02<=t<b-.02:
                 tx=' '.join(s[k_] for k_ in g_).upper().strip('.,');z=92
                 while d.textlength(tx,font=f(PB,z))>940:z-=2
                 hot=any(k_ in tx for k_ in IT['hot']);d.text((W/2,1500 if n!='quad' else 175+0),tx,font=f(PB,z if n!='quad' else min(z,78)),fill=(255,82,66,255) if hot else (255,255,255,255),anchor='mm',stroke_width=8,stroke_fill=(0,0,0,255)) if n!='quad' else d.text((W/2,1000),tx,font=f(PB,z),fill=(255,82,66,255) if hot else (255,255,255,255),anchor='mm',stroke_width=9,stroke_fill=(0,0,0,255))
