@@ -116,7 +116,7 @@
   @media (max-width:980px){.slegend{grid-template-columns:1fr}}
   /* ---- v3 look (22 Dec): channel colours, thumbnails, glass panels ---- */
   :root{ --bg:#06070c; --panel:rgba(18,21,32,.72); --panel2:rgba(26,30,45,.8); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
-         --empire:#f5b942; --nobody:#ff4d6d; --stick:#38d996; --blocky:#a78bfa; --wys:#ef4444; --zikr:#22b8a6; }
+         --empire:#f5b942; --nobody:#ff4d6d; --stick:#38d996; --blocky:#a78bfa; --wys:#ef4444; --zikr:#22b8a6; --dusk:#f59e0b; }
   body{background:
       radial-gradient(900px 480px at 8% -8%,rgba(108,140,255,.22) 0,transparent 62%),
       radial-gradient(800px 460px at 96% -6%,rgba(167,139,250,.18) 0,transparent 58%),
@@ -231,10 +231,10 @@
   <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
     <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i><i id="bTT" style="background:var(--tt);width:0%"></i></div>
     <div class="slegend">
-      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 6 channels</div></div><span class="p" id="pYT"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 6 pages</div></div><span class="p" id="pFB"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 6 accounts</div></div><span class="p" id="pIG"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 6 accounts</div></div><span class="p" id="pTT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 7 channels</div></div><span class="p" id="pYT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 7 pages</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 7 accounts</div></div><span class="p" id="pIG"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 7 accounts</div></div><span class="p" id="pTT"></span></div>
     </div></section>
 
   <!-- 31 Dec: hidden on the owner's wish; remove the style to show it again --><section class="lv" style="display:none"><h3>🔴 Empire Maps LIVE <span class="st" id="lvSt">loading…</span></h3>
@@ -274,6 +274,8 @@ const CH = [
     sched: ["8 AM","11 AM","8 PM","10 PM"], url: "https://www.youtube.com/channel/UCgXyut6f66tIalVXFvF7Tqg" },
   { key: "zikr", name: "Zikr Minute", short: "ZM", color: "var(--zikr)", tag: "4 zikr Shorts / day",   // 30 Dec: 6th channel
     sched: ["10 AM","4 PM","9 PM","1 AM"], url: "https://www.youtube.com/channel/UC-IBtw-YbeG_u8P9tfw_Uhg" },
+  { key: "dusk", name: "Welcome to Duskville", short: "DV", color: "var(--dusk)", tag: "4 mystery stories / day",   // 2 Jan: 7th channel
+    sched: ["7 AM","9 AM","11 AM","9 PM"], url: "https://www.youtube.com/channel/UCFkdD-_fozLVEzZ8ik7bzKw" },
 ];
 const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
 const short = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
@@ -416,8 +418,8 @@ function renderSocial(so){
     instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
     tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
   };
-  const CHC = { empire: "var(--empire)", nobody: "var(--nobody)", stick: "var(--stick)", blocky: "var(--blocky)", wys: "var(--wys)", zikr: "var(--zikr)" };
-  const ORD = ["empire", "nobody", "stick", "blocky", "wys", "zikr"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
+  const CHC = { empire: "var(--empire)", nobody: "var(--nobody)", stick: "var(--stick)", blocky: "var(--blocky)", wys: "var(--wys)", zikr: "var(--zikr)", dusk: "var(--dusk)" };
+  const ORD = ["empire", "nobody", "stick", "blocky", "wys", "zikr", "dusk"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
   const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
   let lastCh = null;
   const HT = {};
@@ -476,7 +478,7 @@ function applyNow(st){
   const up = (d, k) => { if (!d) return; const c = (NOWD.ch || {})[k];
     if (c) { d.views = Math.max(d.views || 0, c.views || 0); if (c.subscribers) d.subscribers = c.subscribers; d.videos = Math.max(d.videos || 0, c.videos || 0); }
     (d.latest || []).forEach(v => { const q = (NOWD.vid || {})[v.id]; if (q) { v.views = Math.max(v.views || 0, q[0]); v.likes = Math.max(v.likes || 0, q[1]); } }); };
-  up(st, "empire"); up(st.nobody, "nobody"); up(st.stick, "stick"); up(BLOCKY, "blocky"); up(WYS, "wys"); up(st.zikr, "zikr");
+  up(st, "empire"); up(st.nobody, "nobody"); up(st.stick, "stick"); up(BLOCKY, "blocky"); up(WYS, "wys"); up(st.zikr, "zikr"); up(st.dusk, "dusk");
   ((st.live && st.live.streams) || []).forEach(x => { const q = (NOWD.streams || {})[x.id]; if (!q || x.end) return; x.now = q.now; x.peak = Math.max(x.peak || 0, q.peak || 0); x.views = Math.max(x.views || 0, q.views || 0); x.likes = Math.max(x.likes || 0, q.likes || 0); });
   if (Date.parse(NOWD.at) > Date.parse(st.updated)) st.updated = NOWD.at;
 }
