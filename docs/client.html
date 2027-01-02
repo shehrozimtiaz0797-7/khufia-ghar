@@ -116,7 +116,7 @@
   @media (max-width:980px){.slegend{grid-template-columns:1fr}}
   /* ---- v3 look (22 Dec): channel colours, thumbnails, glass panels ---- */
   :root{ --bg:#06070c; --panel:rgba(18,21,32,.72); --panel2:rgba(26,30,45,.8); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
-          --blocky:#a78bfa; --wys:#ef4444; }
+          --blocky:#a78bfa; --wys:#ef4444; --dusk:#f59e0b; }
   body{background:
       radial-gradient(900px 480px at 8% -8%,rgba(108,140,255,.22) 0,transparent 62%),
       radial-gradient(800px 460px at 96% -6%,rgba(167,139,250,.18) 0,transparent 58%),
@@ -205,13 +205,13 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img class="mark" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E"><h1>Syed Faizan Haider Channels <small>Blocky Nightmares + Would You Survive? · YouTube · Facebook · Instagram · TikTok</small></h1></div>
+    <div class="brand"><img class="mark" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E"><h1>Syed Faizan Haider Channels <small>Blocky Nightmares + Would You Survive? + Welcome to Duskville · YouTube · Facebook · Instagram · TikTok</small></h1></div>
     <div class="hright"><div class="clock">Malaysia <b id="clock">—</b></div><div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div></div>
   </header>
   <div class="err" id="err"></div>
 
   <section class="totals">
-    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">both channels</div></div>
+    <div class="tot"><span class="ic">👁</span><div class="k">Total views</div><div class="v" id="tViews">—</div><div class="d" id="tViewsD">all channels</div></div>
     <div class="tot"><span class="ic">👥</span><div class="k">Subscribers &amp; followers</div><div class="v" id="tSubs">—</div><div class="d" id="tSubsD">all platforms</div></div>
     <div class="tot"><span class="ic">🎬</span><div class="k">Videos &amp; reels</div><div class="v" id="tVids">—</div><div class="d">all platforms</div></div>
     <div class="tot"><span class="ic">❤</span><div class="k">Likes</div><div class="v" id="tLikes">—</div><div class="d" id="tCom">—</div></div>
@@ -220,15 +220,15 @@
   <section class="split"><h3><span>Views by platform</span><span id="splitT"></span></h3>
     <div class="sbar"><i id="bYT" style="background:var(--yt);width:33%"></i><i id="bFB" style="background:var(--fb);width:33%"></i><i id="bIG" style="background:var(--ig);width:34%"></i><i id="bTT" style="background:var(--tt);width:0%"></i></div>
     <div class="slegend">
-      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 2 channels</div></div><span class="p" id="pYT"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 2 pages</div></div><span class="p" id="pFB"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 2 accounts</div></div><span class="p" id="pIG"></span></div>
-      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 2 accounts</div></div><span class="p" id="pTT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--yt)"></span><div><div class="n" id="nYT">—</div><div class="k">YouTube · 3 channels</div></div><span class="p" id="pYT"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--fb)"></span><div><div class="n" id="nFB">—</div><div class="k">Facebook · 3 pages</div></div><span class="p" id="pFB"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--ig)"></span><div><div class="n" id="nIG">—</div><div class="k">Instagram · 3 accounts</div></div><span class="p" id="pIG"></span></div>
+      <div class="sl"><span class="sw" style="background:var(--tt)"></span><div><div class="n" id="nTT">—</div><div class="k">TikTok · 3 accounts</div></div><span class="p" id="pTT"></span></div>
     </div></section>
 
   <h2 class="sech">Channels · YouTube · Instagram · Facebook · TikTok <small id="soc-ago"></small></h2>
   <section id="cards"></section>
-  <footer>Blocky Nightmares + Would You Survive? · YouTube numbers refresh about every 5 min, Facebook, Instagram &amp; TikTok about every hour · “+” = growth since this morning</footer>
+  <footer>Blocky Nightmares + Would You Survive? + Welcome to Duskville · YouTube numbers refresh about every 5 min, Facebook, Instagram &amp; TikTok about every hour · “+” = growth since this morning</footer>
 </div>
 
 <script>
@@ -239,11 +239,15 @@ const URL_BLOCKY = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky
 let BLOCKY = null;
 const URL_WYS = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/blocky-nightmares/stats/stats-wys.json";
 let WYS = null;
+const URL_DUSK = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/stats/dusk.json";   // only this channel is in that file
+let DUSK = null;
 const CH = [
   { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--blocky)", tag: "4 horror Shorts / day",
     sched: ["7 AM","10 AM","5 PM","7 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
   { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "4 choose-your-fate horror Shorts / day",
     sched: ["8 AM","11 AM","8 PM","10 PM"], url: "https://www.youtube.com/channel/UCgXyut6f66tIalVXFvF7Tqg" },
+  { key: "dusk", name: "Welcome to Duskville", short: "DV", color: "var(--dusk)", tag: "4 mystery stories / day",
+    sched: ["7 AM","9 AM","11 AM","9 PM"], url: "https://www.youtube.com/channel/UCFkdD-_fozLVEzZ8ik7bzKw" },
 ];
 const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
 const short = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1)+"M" : n >= 1e4 ? (n/1e3).toFixed(n>=1e5?0:1)+"K" : fmt(n);
@@ -293,7 +297,7 @@ function buildCards(){
 }
 
 let SOC = null, LAST_ST = null;
-// the Facebook Page, Instagram and TikTok accounts of these two channels only
+// the Facebook Page, Instagram and TikTok accounts of these three channels only
 function socList(so){
   if (!so) return [];
   const L = [];
@@ -307,6 +311,7 @@ function render(st){
   LAST_ST = st;
   if (BLOCKY) st.blocky = BLOCKY;
   if (WYS) st.wys = WYS;
+  if (DUSK) st.dusk = DUSK;
   const cur = {};
   let tv=0, ts=0, tvid=0, tl=0, tc=0;
   for (const c of CH){
@@ -363,7 +368,7 @@ function renderSocial(so){
     instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
     tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
   };
-  const ORD = ["blocky", "wys"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
+  const ORD = ["blocky", "wys", "dusk"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
   const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
   let lastCh = null;
   const HT = {};
@@ -398,8 +403,8 @@ async function getStats(url, old){
 }
 async function load(){
   loadSocial();
-  [BLOCKY, WYS] = await Promise.all([getStats(URL_BLOCKY, BLOCKY), getStats(URL_WYS, WYS)]);
-  const box = document.getElementById("err"), ok = [BLOCKY, WYS].filter(Boolean);
+  [BLOCKY, WYS, DUSK] = await Promise.all([getStats(URL_BLOCKY, BLOCKY), getStats(URL_WYS, WYS), getStats(URL_DUSK, DUSK)]);
+  const box = document.getElementById("err"), ok = [BLOCKY, WYS, DUSK].filter(Boolean);
   box.style.display = ok.length ? "none" : "block";
   if (ok.length) render({ updated: ok.map(d => d.updated).sort()[0] }); else box.textContent = "Could not load live numbers. Retrying in 30 seconds…";
 }
