@@ -1,0 +1,83 @@
+{
+ "id": "nc-no-key",
+ "n": 31,
+ "ok": false,
+ "style": "nightcam",
+ "title": "This Hotel Has One Door With No Key. It Just Opened 😨 #shorts",
+ "hook": "One door in the old hotel has no key. Tonight it is open.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "hotel horror",
+  "haunted hotel",
+  "locked door horror"
+ ],
+ "place": "HOTEL WATCH",
+ "clock": "03:26",
+ "cams": [
+  {
+   "room": "playground",
+   "name": "HOTEL GARDEN",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "nursery",
+   "name": "KIDS CLUB",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "FLOOR 2",
+   "seq": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "NO NAME"
+ },
+ "hot": [
+  "NO KEY",
+  "NO CHILDREN",
+  "TURNED",
+  "ALL CLOSED",
+  "INSIDE",
+  "SO AM I"
+ ],
+ "shots": [
+  {
+   "text": "One door in this hotel has no key."
+  },
+  {
+   "text": "Camera one. The garden. We have no children here tonight."
+  },
+  {
+   "text": "Camera two. The kids club. The chair turned around."
+  },
+  {
+   "text": "Camera three. Floor two. Good. The doors are all closed."
+  },
+  {
+   "text": "It was opened from the inside."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four is inside that room. So am I."
+  }
+ ]
+}

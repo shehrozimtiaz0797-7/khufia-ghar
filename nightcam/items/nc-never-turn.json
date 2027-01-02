@@ -1,0 +1,85 @@
+{
+ "id": "nc-never-turn",
+ "n": 28,
+ "ok": false,
+ "style": "nightcam",
+ "title": "If The Painting Is Empty, Never Turn Around 😨 #shorts",
+ "hook": "The museum guard has one rule. If the painting is empty, never turn around.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "museum horror",
+  "haunted painting",
+  "rules horror"
+ ],
+ "place": "MUSEUM WATCH",
+ "clock": "02:22",
+ "cams": [
+  {
+   "room": "classroom",
+   "name": "ART CLASS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "garage",
+   "name": "STAFF PARKING",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "museum",
+   "name": "GALLERY",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   1
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "NEVER TURN",
+  "THE BOARD",
+  "MY CAR",
+  "STILL THERE",
+  "EMPTY",
+  "TURN AROUND"
+ ],
+ "shots": [
+  {
+   "text": "If the painting is empty, never turn around."
+  },
+  {
+   "text": "Camera one. The art class. Somebody wrote on the board."
+  },
+  {
+   "text": "Camera two. The parking. Only my car should be here."
+  },
+  {
+   "text": "Camera three. The gallery. Is the man still there?"
+  },
+  {
+   "text": "The painting is empty. Do not turn."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "I did not turn around. He did not mind."
+  }
+ ]
+}

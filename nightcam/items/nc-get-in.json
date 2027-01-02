@@ -1,0 +1,84 @@
+{
+ "id": "nc-get-in",
+ "n": 29,
+ "ok": false,
+ "style": "nightcam",
+ "title": "If The Board Says GET IN, Do Not Get In 😨 #shorts",
+ "hook": "The board in the old station has only one dangerous message. Get in.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "subway horror",
+  "train station horror",
+  "rules horror"
+ ],
+ "place": "STATION WATCH",
+ "clock": "03:12",
+ "cams": [
+  {
+   "room": "shop",
+   "name": "STATION SHOP",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "station",
+   "name": "PLATFORM 1",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "DO NOT",
+  "CLOSED",
+  "NO FLOOR",
+  "THE BOARD",
+  "GOT OUT",
+  "NOT ME"
+ ],
+ "shots": [
+  {
+   "text": "If the board says get in, do not get in."
+  },
+  {
+   "text": "Camera one. The station shop. It closed at nine."
+  },
+  {
+   "text": "Camera two. The elevator. We have no floor minus four."
+  },
+  {
+   "text": "Camera three. The platform. Read the board."
+  },
+  {
+   "text": "Nobody got in. So somebody got out."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "Camera four shows my chair. That is not me."
+  }
+ ]
+}

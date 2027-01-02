@@ -25,7 +25,7 @@ def where(a,b):
     'the place where two pictures of one room differ'
     d=np.abs(cv2.GaussianBlur(cv2.resize(I[a],(135,240)),(0,0),2)-cv2.GaussianBlur(cv2.resize(I[b],(135,240)),(0,0),2)).sum(2);g=cv2.GaussianBlur(cv2.resize(I[a],(135,240)),(0,0),2).sum(2)+cv2.GaussianBlur(cv2.resize(I[b],(135,240)),(0,0),2).sum(2)+.15;d=cv2.GaussianBlur(d/g,(0,0),3);m=(d>d.max()*.55).astype(np.uint8);n,l,q,c=cv2.connectedComponentsWithStats(m);k=1+int(np.argmax(q[1:,4]));x,y,a_,b_=q[k,:4]
     return (x+a_/2)*8,(y+b_/2)*8,min(330,max(105,a_*4*1.25+20)),min(400,max(110,b_*4*1.2+20))
-KN={'museum':(500,835,175,250),'lift':(505,885,170,235),'hallway':(735,900,120,215),'nursery':(600,930,150,190),'playground':(645,960,110,170),'classroom':(400,700,270,110),'garage':(790,930,90,170),'stairs':(560,830,110,210),'shop':(560,880,430,210)}
+KN={'cinema':(690,865,120,170),'museum':(500,835,175,250),'lift':(505,885,170,235),'hallway':(735,900,120,215),'nursery':(600,930,150,190),'playground':(645,960,110,170),'classroom':(400,700,270,110),'garage':(790,930,90,170),'stairs':(560,830,110,210),'shop':(560,880,430,210)}
 rg_=lambda k:C[k].get('ring') or (KN.get(C[k]['room']) if C[k]['seq'][:2]==[0,1] else None) or where(nm(k,0),nm(k,1))
 RI=[(E1+.55,c2-.1,rg_(0)),(E2+.7,c3-.1,rg_(1))]
 def at(t):

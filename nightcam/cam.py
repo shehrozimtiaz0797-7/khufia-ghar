@@ -421,6 +421,36 @@ def station():
     light('POINT',(3.6,8,2.9),16,(.9,1,.95),.1)
     if ST==3:light('AREA',(-1.2,-.5,2.9),13,(.7,.85,1),1.0,(.1,3,1))
     cam((-1.25,-.95,2.52),(.72,4.6,.98),20)
+def cinema():
+    'an old cinema seen from the screen: 0 all seats empty, 1 somebody sits in the third row, 2 in the first row, 3 he stands in front of the seats, lamps off, close'
+    world((.024,.027,.034),.3);WL=mat('wl',(.24,.17,.15),.9,c2=(.18,.125,.11),cs=2);FL=mat('fl',(.13,.12,.12),.8,c2=(.09,.085,.085),cs=4);RD=mat('rd',(.42,.07,.07),.85,bump=.3,sc_=160);CU=mat('cu',(.30,.06,.06),.95);IR=mat('ir',(.10,.10,.11),.4,.6);WD=mat('wd',(.17,.10,.055),.45);CE=mat('ce',(.24,.23,.22),.9);GO=mat('go',(.50,.38,.16),.35,.8);yw=8.6;rz=lambda i:.17*i;ry=lambda i:2.5+1.12*i
+    box((0,3.5,-.03),(6.2,11,.06),FL,None,0);box((0,3.5,3.63),(6.2,11,.06),CE,None,0);box((0,yw,1.8),(6.2,.08,3.7),WL,None,0);[box((s*2.95,3.5,1.8),(.06,11,3.7),WL,None,0) for s in(-1,1)]
+    for i in range(1,5):box((0,(ry(i)-.45+yw)/2,rz(i)-.085),(5.9,yw-ry(i)+.45,.17),FL,None,.01)
+    # curtains between the wall lamps
+    for s in(-1,1):
+        for y in(1.2,3.6,6.0):mesh([(s*(2.86-.06*(k%2)),y+k*.085,z) for k in range(15) for z in(.25,3.2)],[(2*k,2*k+2,2*k+3,2*k+1) for k in range(14)],CU,None,.01,smooth=True)
+        for y in(3.0,5.4,7.8):
+            on=ST<2 or (ST==2 and y>4);lathe([(0,0),(.05,.02),(.11,.20),(.10,.20),(0,.05)],(s*2.84,y,1.95),mat('sl',(1,.85,.6),.5,em=4 if on else 0,ec=(1,.80,.50)),n=24)
+            if on:light('POINT',(s*2.66,y,2.25),9,(1,.84,.62),.08)
+    def seat(x,y,z):
+        box((x,y-.06,z+.44),(.50,.46,.13),RD,None,.05);box((x,y+.22,z+.78),(.50,.12,.66),RD,None,.055,(-.14,0,0));box((x,y+.02,z+.19),(.10,.34,.38),IR,None,.01)
+    for i in range(5):
+        for j in range(8):
+            if j in(3,4):continue
+            x=(j-3.5)*.66;seat(x,ry(i),rz(i))
+            for a in((-1,1) if j in(0,5) else (1,)):box((x+a*.33,ry(i)-.04,rz(i)+.62),(.07,.46,.06),WD,None,.015);box((x+a*.33,ry(i)+.05,rz(i)+.30),(.05,.30,.60),IR,None,.01)
+        for s in(-1,1):ball((s*.60,ry(i)-.33,rz(i)+.04),(.035,.02,.02),mat('al',(1,.8,.5),.5,em=5,ec=(1,.8,.5)),sub=2)
+    mesh([(a*.45,y,z+.006) for y,z in [q for i in range(5) for q in((ry(i)-.45 if i else .2,rz(i)),((ry(i+1)-.45) if i<4 else yw,rz(i)))] for a in(-1,1)],[(2*k,2*k+1,2*k+3,2*k+2) for k in range(9)],mat('ru',(.26,.05,.05),.95,c2=(.18,.035,.035),cs=7,bump=.3))
+    # back wall: door under a green sign, the small window of the projector
+    box((0,yw-.06,.68+1.02),(.92,.05,2.04),WD,None,.01);box((0,yw-.07,2.92),(.50,.05,.17),mat('ex',(.1,.5,.2),.5,em=2.2,ec=(.15,1,.35)),None,.01);box((1.35,yw-.05,2.85),(.46,.04,.32),IR,None,.01);box((1.35,yw-.08,2.85),(.34,.03,.20),mat('pj',(.8,.9,1),.3,em=7,ec=(.85,.93,1)),None,.004)
+    light('AREA',(0,-.9,2.3),30 if ST<3 else 15,(.72,.84,1),2.2,(0,4.5,.5));light('POINT',(0,5.2,3.3),16 if ST<2 else 7,(1,.92,.8),.15)
+    def sit(j,i):
+        x=(j-3.5)*.66;y=ry(i);z=rz(i);K=COAT()[0];person(x,y+.02,z-.52,2.10,*COAT(),rot=-.06,arm=.25)
+        for s in(-1,1):tube([(x+s*.10,y-.02,z+.56),(x+s*.13,y-.46,z+.58),(x+s*.13,y-.50,z+.05)],.075,K)
+    if ST==1:sit(5,2)
+    if ST==2:sit(5,0)
+    if ST==3:person(.20,1.95,0,2.08,*COAT(),rot=-.06,arm=.8)
+    cam((-.62,-.95,2.62),(.16,4.9,.78),20)
 globals()[SET]();sc.render.film_transparent=False;sc.render.filepath=OUT
 if MODE=='mask':
     KK={'s0':(1,0,0),'s1':(0,1,0),'s2':(0,0,1),'s3':(1,1,0)}

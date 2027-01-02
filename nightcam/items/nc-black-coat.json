@@ -1,0 +1,83 @@
+{
+ "id": "nc-black-coat",
+ "n": 30,
+ "ok": false,
+ "style": "nightcam",
+ "title": "Every Night At 4 Somebody Washes One Black Coat 😨 #shorts",
+ "hook": "Every night at four, one machine washes one black coat. Nobody knows whose it is.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "hospital horror",
+  "laundry room horror",
+  "4 am horror"
+ ],
+ "place": "HOSPITAL WATCH",
+ "clock": "03:59",
+ "cams": [
+  {
+   "room": "lift",
+   "name": "ELEVATOR",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "ward",
+   "name": "WARD 3",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "laundry",
+   "name": "LAUNDRY",
+   "seq": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   3
+  ],
+  "name": "WATCH ROOM"
+ },
+ "hot": [
+  "BLACK COAT",
+  "COMING UP",
+  "ASLEEP",
+  "MACHINE",
+  "WEARING",
+  "LAST GUARD"
+ ],
+ "shots": [
+  {
+   "text": "Every night at four, somebody washes one black coat."
+  },
+  {
+   "text": "Camera one. The elevator. Something is coming up."
+  },
+  {
+   "text": "Camera two. Ward three. They should all be asleep."
+  },
+  {
+   "text": "Camera three. The laundry. Look at the open machine."
+  },
+  {
+   "text": "Now somebody is wearing the coat."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "It belongs to the last guard. He wants his chair."
+  }
+ ]
+}

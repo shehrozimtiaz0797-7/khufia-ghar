@@ -23,6 +23,7 @@ Owner: "hn thek hai chala do asy he style mujh grow chaye channels" and "no body
 | lift | 1 doors half open, eyes and fingers, floor -4, 2 the shape stands in the lit cabin, 3 lamps off, close |
 | museum | 0 a tall man in the big painting, 1 the frame is empty, 2 the shape stands in the gallery, 3 lamps off, close |
 | station | 0 empty track, 1 a dark train with one open door (ring [612, 950, 120, 260]), 2 the shape in the door, 3 on the platform, lamps off, close |
+| cinema | seen from the screen: 0 all seats empty, 1 somebody sits in the third row, 2 in the first row, 3 he stands in front of the seats, lamps off, close |
 | desk (camera four) | 0 the watchman from behind, 1 long fingers come from both sides, 2 empty chair, 3 the shape sits in the chair |
 
 ## An item: `nightcam/items/nc-NAME.json` (copy the nearest one)

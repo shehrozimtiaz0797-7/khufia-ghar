@@ -1,0 +1,85 @@
+{
+ "id": "nc-no-tickets",
+ "n": 27,
+ "ok": false,
+ "style": "nightcam",
+ "title": "I Sold 0 Tickets Tonight. One Seat Is Taken 😨 #shorts",
+ "hook": "The old cinema sold no tickets tonight. Somebody is watching anyway.",
+ "keywords": [
+  "security camera horror",
+  "found footage",
+  "night shift horror",
+  "scary cctv",
+  "cinema horror",
+  "movie theater horror",
+  "abandoned place horror"
+ ],
+ "place": "CINEMA WATCH",
+ "clock": "00:12",
+ "cams": [
+  {
+   "room": "stairs",
+   "name": "FIRE STAIRS",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "hallway",
+   "name": "STAFF HALL",
+   "seq": [
+    0,
+    1
+   ]
+  },
+  {
+   "room": "cinema",
+   "name": "SCREEN 1",
+   "seq": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cam4": {
+  "seq": [
+   0,
+   3
+  ],
+  "name": "TICKET DESK"
+ },
+ "hot": [
+  "NO TICKETS",
+  "LOCKED",
+  "CLOSED",
+  "EMPTY SEATS",
+  "FRONT ROW",
+  "MY SEAT"
+ ],
+ "shots": [
+  {
+   "text": "I sold no tickets tonight. But one seat is taken."
+  },
+  {
+   "text": "Camera one. The fire stairs. I locked them at ten."
+  },
+  {
+   "text": "Camera two. The staff hall. I closed every door."
+  },
+  {
+   "text": "Camera three. The cinema. Count the empty seats."
+  },
+  {
+   "text": "Now he wants the front row."
+  },
+  {
+   "text": "And camera four?"
+  },
+  {
+   "text": "The show is over. Now he has my seat."
+  }
+ ]
+}
