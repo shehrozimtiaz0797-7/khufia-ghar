@@ -7,7 +7,7 @@
 <title>Syed Faizan Haider Channels · Live Dashboard</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" as="image" href="faizan-bg.jpg">
+<link rel="preload" as="image" href="faizan-bg2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -201,11 +201,11 @@
   @media (max-width:980px){.tot.rev{grid-column:1/-1}}
   /* 25 Dec owner: no lists of latest uploads on the client page */
   .list{display:none}.card .stats,.card .sched{border-bottom:0}.card{padding-bottom:10px}
-  /* ---- 2 Jan 2027, owner: glass look over his night photo of Kuala Lumpur (faizan-bg.jpg, enlarged from a small picture) ---- */
+  /* ---- 2 Jan 2027, owner: glass look over his night photo of Kuala Lumpur (faizan-bg2.jpg) ---- */
   :root{ --bg:#0b0a0d; --panel:rgba(255,255,255,.075); --panel2:rgba(255,255,255,.07); --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.24); --text:#fff; --muted:rgba(255,255,255,.74); --dim:rgba(255,255,255,.58); --accent:#ffb454; }
   html{background:#0b0a0d}
   body{background:none;min-height:100vh;position:relative}
-  body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:#0b0a0d url(faizan-bg.jpg) 50% 42%/cover no-repeat;filter:brightness(1.18) saturate(1.25);transform:translateZ(0)}
+  body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:#0b0a0d url(faizan-bg2.jpg) 50% 62%/cover no-repeat;filter:brightness(1.18) saturate(1.25);transform:translateZ(0)}
   body::after{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(180deg,rgba(8,7,12,.34) 0,rgba(8,7,12,.10) 26%,rgba(8,7,12,.28) 62%,rgba(8,7,12,.62) 100%);transform:translateZ(0)}
   h1{background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
   h1 small{-webkit-text-fill-color:var(--muted);text-shadow:0 1px 8px rgba(0,0,0,.7)}
@@ -233,19 +233,28 @@
   footer{border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:1}
   header{min-height:min(56vh,520px);align-items:flex-start;margin-bottom:0;padding-bottom:20px}
   @media (max-width:700px){
-    body::before{background-size:168vw auto;background-position:12% 0;filter:brightness(1.3) saturate(1.3)}
-    body::after{background:linear-gradient(180deg,rgba(8,7,12,.30) 0,rgba(8,7,12,0) 34vw,rgba(11,10,13,0) 118vw,#0b0a0d 166vw)}
-    header{min-height:138vw;max-height:620px;flex-wrap:nowrap;flex-direction:column;justify-content:flex-start}.hright{margin-top:auto}
+    body::before{background-size:auto 152vw;background-position:27% 0;filter:brightness(1.3) saturate(1.3)}
+    body::after{background:linear-gradient(180deg,rgba(8,7,12,.30) 0,rgba(8,7,12,0) 34vw,rgba(11,10,13,0) 78vw,rgba(11,10,13,.50) 106vw,rgba(11,10,13,.62) 124vw,#0b0a0d 150vw)}
+    header{min-height:136vw;max-height:600px;flex-wrap:nowrap;flex-direction:column;justify-content:flex-start}.hright{margin-top:auto}
     .hright .clock,.hright .live{padding:8px 12px;font-size:12px}
     .card,.split{border-radius:22px}.tot{border-radius:20px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  /* words in the free sky of the picture */
+  .wrap{position:relative}
+  .say{position:absolute;right:20px;top:150px;width:min(46vw,620px);text-align:right;pointer-events:none}
+  .say .hi{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffcf8f;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+  .say p{margin:10px 0 12px;font-family:Sora,Inter,sans-serif;font-weight:800;font-size:clamp(30px,3.5vw,52px);line-height:1.1;letter-spacing:-.025em;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.65)}
+  .say .sm{font-size:14px;color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.85)}
+  @media (max-width:980px){.totals .tot:last-child{grid-column:1/-1}}
+  @media (max-width:700px){.say{position:static;width:auto;text-align:left;margin:auto 0 14px}.say p{font-size:29px;margin:6px 0 8px}.say .hi{font-size:11.5px}.say .sm{font-size:12.5px}.hright{margin-top:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand"><img class="mark" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23ef4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='22' fill='url(%23g)'/%3E%3Cpath d='M40 31v34l27-17z' fill='%23fff'/%3E%3C/svg%3E"><h1>Syed Faizan Haider Channels <small>Blocky Nightmares + Would You Survive? + Welcome to Duskville · YouTube · Facebook · Instagram · TikTok</small></h1></div>
+    <div class="say"><div class="hi" id="hi">Welcome, Faizan</div><p>The city sleeps.<br>Our stories don’t.</p><div class="sm">3 channels · 4 platforms · new videos every day</div></div>
     <div class="hright"><div class="clock">Malaysia <b id="clock">—</b></div><div class="live"><span class="dot" id="dot"></span><span>Live · updated <b id="ago">—</b></span></div></div>
   </header>
   <div class="err" id="err"></div>
@@ -454,6 +463,9 @@ setInterval(load, 30 * 1000);  // 20 Dec: every 30 s (YouTube data refreshes eve
 setInterval(() => updAgo(), 15 * 1000);
 function tick(){ document.getElementById("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" }); }
 tick(); setInterval(tick, 20 * 1000);
+</script>
+<script>
+(function hi(){const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Kuala_Lumpur'}).format(new Date());document.getElementById('hi').textContent=(h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night')+', Faizan';setTimeout(hi,60000)})();
 </script>
 </body>
 </html>
