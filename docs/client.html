@@ -260,6 +260,46 @@
     header{min-height:150vw;max-height:640px}h1{font-size:19px}h1 small{display:none}.mark{width:44px;height:44px;border-radius:14px}
     .say{position:static;height:auto;padding:0;margin:auto 0 20px}.say p{font-size:clamp(34px,11.2vw,56px);margin:12px 0 18px}.say .hi{font-size:11.5px;letter-spacing:.2em}.say .hi::before,.say .hi::after{width:24px}
     .chips span{font-size:12px;padding:7px 12px}.hright{margin-top:0;justify-content:center;width:100%}}
+  /* 2 Jan, owner: everything close together, less empty space */
+  .wrap{padding-top:14px;padding-bottom:22px}
+  header{min-height:min(50vh,430px);padding-bottom:10px}
+  .say{height:min(50vh,430px);padding:74px 20px 10px}
+  .say p{margin:8px 0 12px;font-size:clamp(38px,5.4vw,78px);line-height:1}
+  .totals{gap:8px;margin-bottom:8px}.tot{padding:10px 14px;border-radius:18px}.tot .v,.tot:first-child .v{font-size:25px;margin-top:2px;line-height:1.15}.tot .d{margin-top:0;font-size:11px}.tot .ic{width:28px;height:28px;font-size:13px;top:10px;right:10px}
+  .split{padding:10px 14px;margin-bottom:10px;border-radius:18px}.split h3{margin-bottom:7px}.sbar{height:9px}.slegend{gap:7px;margin-top:8px}.sl{padding:5px 10px;border-radius:11px;gap:8px}.sl .sw{height:22px;width:7px}.sl .n{font-size:15px;line-height:1.2}.sl .k{line-height:1.2}
+  .sech{margin:8px 2px 6px;font-size:11.5px}
+  .chrow{margin-bottom:12px}.chrow .chgrp{margin:0 2px 6px;font-size:16px;gap:8px}.chrow .chgrp small{margin-left:4px;padding:2px 8px;font-size:10.5px}
+  .rowcards{gap:8px;align-items:stretch}.card{border-radius:18px;padding-bottom:0}
+  .rowcards .head,.head{padding:10px 12px 4px;gap:10px}.card .logo,.card.tt .logo{width:36px;height:36px;border-radius:11px;font-size:13px}.card .logo svg{width:18px;height:18px}.name{font-size:15px;line-height:1.2}.sub{font-size:11.5px;margin-top:0}
+  .rowcards .big,.big{padding:0 12px 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rowcards .big .v,.big .v{font-size:27px;line-height:1.1}.big .l{font-size:11.5px}.delta{margin-left:0;padding:1px 7px;font-size:11px}.big .l{order:2}.big .delta{order:3}
+  .rowcards .stats,.stats{padding:6px 12px 8px;gap:6px}.s{padding:5px 9px;border-radius:10px}.rowcards .s .v,.s .v{font-size:15px;line-height:1.2}.s .k{font-size:9.5px;letter-spacing:.03em;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rowcards .sched,.sched{padding:0 12px 10px;gap:4px;font-size:11px;align-items:center}.sched span{padding:2px 7px;border-radius:7px}
+  footer{margin-top:12px;padding-top:10px;font-size:11px}
+  @media (max-width:700px){
+    .wrap{padding:10px 10px 18px}
+    header{min-height:104vw;max-height:440px;gap:0;padding-bottom:8px}.mark{width:38px;height:38px;border-radius:12px;padding:4px}.brand{gap:10px}h1{font-size:17px}
+    body::before{background-size:auto 122vw;background-position:30% 0}
+    body::after{background:linear-gradient(180deg,rgba(8,7,12,.46) 0,rgba(8,7,12,.06) 30vw,rgba(11,10,13,.24) 58vw,rgba(11,10,13,.5) 84vw,#0b0a0d 121vw)}
+    .say{height:auto;padding:0;margin:auto 0 8px}.say p{font-size:clamp(32px,10.6vw,52px);margin:5px 0 9px}.say .hi{font-size:10.5px}
+    .chips{gap:5px;flex-wrap:nowrap}.chips span{font-size:10.5px;padding:5px 9px;white-space:nowrap}.chips i{width:6px;height:6px;margin-right:5px}
+    .hright{gap:6px}.hright .clock,.hright .live{padding:5px 11px;font-size:11px}
+    .totals{gap:6px;margin-bottom:6px;grid-template-columns:repeat(2,1fr)}.tot,.tot:first-child,.totals .tot:last-child{grid-column:auto;padding:8px 11px;border-radius:14px}.tot .v,.tot:first-child .v{font-size:21px}.tot .d{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tot .k{white-space:nowrap}
+    .split{padding:8px 10px;margin-bottom:6px;border-radius:14px}.slegend{gap:5px;margin-top:7px}.sl{padding:4px 8px}.sl .k{font-size:10px;white-space:nowrap}
+    .rowcards{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.card{border-radius:14px}
+    .rowcards>.card:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center}
+    .rowcards>.card:first-child .big{padding:8px 12px 0 0;flex-direction:column;align-items:flex-end;gap:0}.rowcards>.card:first-child .stats,.rowcards>.card:first-child .sched,.rowcards>.card:first-child .list{grid-column:1/-1}
+    .soc .card .head{padding:8px 8px 2px;gap:7px}.soc .card .logo{width:26px;height:26px;border-radius:8px}.soc .card .logo svg{width:14px;height:14px}.soc .card .name{font-size:12px}.soc .card .sub{display:none}
+    .soc .card .stats{grid-template-columns:1fr;gap:3px;padding:4px 8px 8px}.soc .card .s{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:3px 7px;border-radius:8px}.soc .card .s .v{font-size:12.5px}.soc .card .s .k{font-size:8.5px}
+    .sech{margin:6px 2px 5px;font-size:10.5px;letter-spacing:.04em;white-space:nowrap}.sech small{font-size:10px}.chrow{margin-bottom:10px}
+    .chrow .chgrp{font-size:15px;white-space:nowrap}.chrow .chgrp small{overflow:hidden;text-overflow:ellipsis}
+  }
+  .soc .card .stats{flex:1}.soc .card .s{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  @media (max-width:700px){
+    html,body{overflow-x:clip}
+    header{min-height:88vw}body::before{background-size:auto 112vw}body::after{background:linear-gradient(180deg,rgba(8,7,12,.46) 0,rgba(8,7,12,.06) 26vw,rgba(11,10,13,.22) 48vw,rgba(11,10,13,.5) 72vw,#0b0a0d 111vw)}
+    .soc .card .stats{grid-template-columns:minmax(0,1fr)}.soc .card .s{flex-direction:row;justify-content:space-between}.soc .card .s .k{font-size:8px;letter-spacing:0;min-width:0;flex:0 1 auto}
+    .ytb{display:none}.sech small{display:none}.sech{overflow:hidden}
+  }
 </style>
 </head>
 <body>
@@ -305,7 +345,7 @@ let DUSK = null;
 const CH = [
   { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--blocky)", tag: "4 horror Shorts / day",
     sched: ["7 AM","10 AM","5 PM","7 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
-  { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "4 choose-your-fate horror Shorts / day",
+  { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "4 choice Shorts / day",
     sched: ["8 AM","11 AM","8 PM","10 PM"], url: "https://www.youtube.com/channel/UCgXyut6f66tIalVXFvF7Tqg" },
   { key: "dusk", name: "Welcome to Duskville", short: "DV", color: "var(--dusk)", tag: "4 mystery stories / day",
     sched: ["7 AM","9 AM","11 AM","9 PM"], url: "https://www.youtube.com/channel/UCFkdD-_fozLVEzZ8ik7bzKw" },
@@ -425,9 +465,9 @@ function liveAt(iso){ const d = new Date(iso); if (isNaN(d)) return "SOON"; retu
 function esc(s){ return String(s||"").replace(/[&<>"]/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[m])); }
 function renderSocial(so){
   const P = {
-    facebook: { name: "Facebook", logo: ICON.thumb, c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.videos, "Reels"]] },
-    instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Total views"], [d.posts, "Posts"]] },
-    tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Total views"], [d.videos, "Videos"]] },
+    facebook: { name: "Facebook", logo: ICON.thumb, c: "#1877f2", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Views"], [d.videos, "Reels"]] },
+    instagram: { name: "Instagram", logo: ICON.camera, c: "#e1306c", f: d => [[d.followers, "Followers"], [d.views ?? d.views25, "Views"], [d.posts, "Posts"]] },
+    tiktok: { name: "TikTok", logo: ICON.note, c: "#000000", f: d => [[d.connected ? d.followers : null, "Followers"], [d.connected ? d.views : null, "Views"], [d.videos, "Videos"]] },
   };
   const ORD = ["blocky", "wys", "dusk"], PO = { instagram: 0, facebook: 1, tiktok: 2 };
   const SL = socList(so).sort((x, y) => (ORD.indexOf(x.ch) - ORD.indexOf(y.ch)) || (PO[x.plat] - PO[y.plat]));
