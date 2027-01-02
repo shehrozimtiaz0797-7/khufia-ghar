@@ -265,6 +265,8 @@
   .sech::before{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
   .say .hi{color:#e9c987}.say .hi::before,.say .hi::after{background:linear-gradient(90deg,transparent,#e9c987)}
   .say em{background:linear-gradient(100deg,#fff3d6 0,#f0c469 45%,#c98b2b 100%);-webkit-background-clip:text;background-clip:text}
+  .card .logo.av{position:relative;width:54px;height:54px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.34)}.logo.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media (max-width:700px){.chrow .chgrp{font-size:16px;white-space:nowrap;gap:8px}.chrow .chgrp i{flex:none}.chrow .chgrp small{margin-left:2px;min-width:0;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -326,7 +328,7 @@ const CH = [
     sched: ["8 AM","11 AM","6 PM","8 PM"], url: "https://www.youtube.com/channel/UCs1lPyPxwIF3Kk9BGd4ShmA" },
   { key: "blocky", name: "Blocky Nightmares", short: "BN", color: "var(--blocky)", tag: "4 horror Shorts / day",
     sched: ["7 AM","10 AM","5 PM","7 PM"], url: "https://www.youtube.com/channel/UC95WlWMspzSHq_1D3vmsnHg" },
-  { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "4 choose-your-fate horror Shorts / day",
+  { key: "wys", name: "Would You Survive?", short: "WY", color: "var(--wys)", tag: "4 choice Shorts / day",
     sched: ["8 AM","11 AM","8 PM","10 PM"], url: "https://www.youtube.com/channel/UCgXyut6f66tIalVXFvF7Tqg" },
   { key: "zikr", name: "Zikr Minute", short: "ZM", color: "var(--zikr)", tag: "4 zikr Shorts / day",   // 30 Dec: 6th channel
     sched: ["10 AM","4 PM","9 PM","1 AM"], url: "https://www.youtube.com/channel/UC-IBtw-YbeG_u8P9tfw_Uhg" },
@@ -366,7 +368,7 @@ function buildCards(){
   <div class="chgrp"><i></i>${c.name}<small>${c.tag}</small></div><div class="rowcards">
   <article class="card" style="--c:${c.color}">
     <div class="glow"></div>
-    <div class="head"><div class="logo" title="YouTube">${c.short}</div>
+    <div class="head"><div class="logo av" title="${c.name}">${c.short}<img src="logos/${c.key}.jpg" alt="" onerror="this.remove()"></div>
       <div><div class="name"><a href="${c.url}" target="_blank" style="color:inherit;text-decoration:none">${c.name}</a><span class="ytb">▶ YT</span></div><div class="sub" id="${c.key}-subline">loading…</div></div>
       <div class="tag">${c.tag}</div></div>
     <div class="big"><span class="v" id="${c.key}-views">—</span><span class="delta" id="${c.key}-dv"></span><div class="l">total views</div></div>
